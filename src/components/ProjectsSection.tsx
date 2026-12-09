@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Layers, Sparkles } from "lucide-react";
+import { ArrowUpRight, Bookmark, Layers } from "lucide-react";
 import { projectCategories, ProjectCategory, ProjectItem, projectsData } from "@/data/projects";
 import { ProjectVisual } from "@/components/ProjectVisual";
 import { ProjectModal } from "@/components/ProjectModal";
@@ -76,9 +76,9 @@ export function ProjectsSection({
                   whileHover={{ y: -1 }}
                   whileTap={{ scale: 0.92 }}
                   onClick={() => setActiveCategory(category)}
-                  className={`crayon-btn relative overflow-hidden rounded-full px-4 py-2 font-mono text-xs font-semibold cursor-pointer ${
+                  className={`crayon-btn relative z-0 overflow-hidden rounded-full px-4 py-2 font-mono text-xs font-semibold cursor-pointer ${
                     active
-                      ? "text-white"
+                      ? "bg-[#141414] text-white"
                       : "bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:bg-[#F6C846] hover:text-[#141414]"
                   }`}
                 >
@@ -86,10 +86,10 @@ export function ProjectsSection({
                     <motion.span
                       layoutId="project-filter-pill"
                       transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                      className="absolute inset-0 -z-10 bg-[#141414]"
+                      className="absolute inset-0 z-0 rounded-full bg-[#141414]"
                     />
                   )}
-                  {category}
+                  <span className="relative z-10">{category}</span>
                 </motion.button>
               );
             })}
@@ -110,7 +110,7 @@ export function ProjectsSection({
         {flagshipProjects.length > 0 && (
           <div className="mt-10">
             <div className="mb-4 flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-[#FF6B35]" />
+              <Bookmark className="h-4 w-4 text-[#FF6B35]" />
               <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
                 Flagship Generative AI &amp; Vision Case Studies
               </h3>

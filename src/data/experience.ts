@@ -19,6 +19,7 @@ export interface AchievementItem {
   title: string;
   description: string;
   tags: string[];
+  image?: string;
 }
 
 export const experienceTimeline: TimelineItem[] = [
@@ -110,6 +111,7 @@ export const achievementsData: AchievementItem[] = [
     description:
       "Finalist in 5+ hackathons and ranked 7th at Lenovo LEAP Hackathon with Find Missing People—an AI-powered face-recognition detection system.",
     tags: ["7th Rank", "Lenovo LEAP", "5+ Finalist"],
+    image: "/images/achievements/lenovo-leap.jpg",
   },
   {
     id: "codenicely-traceflow",

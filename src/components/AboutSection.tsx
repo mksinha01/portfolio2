@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Cpu, GraduationCap, Layers, Sparkles } from "lucide-react";
+import { Code2, Cpu, GraduationCap, Layers } from "lucide-react";
 import { profileData } from "@/data/profile";
 
 export function AboutSection() {
@@ -46,7 +46,7 @@ export function AboutSection() {
                       className={`mb-3 inline-flex h-9 w-9 items-center justify-center rounded-lg border-[1.5px] border-[#141414] ${bg} text-[#141414]`}
                     >
                       {idx === 0 ? (
-                        <Sparkles className="h-4 w-4" />
+                        <Code2 className="h-4 w-4" />
                       ) : idx === 1 ? (
                         <Layers className="h-4 w-4" />
                       ) : (

@@ -61,9 +61,9 @@ export const profileData: ProfileData = {
     "B.Tech CSE (Data Science) student building production-style Gen AI and computer vision products: real-time voice agents, RAG-based AI agents, and face-recognition and object-detection systems. Summer Research Fellow at IIT Ropar, former Research Intern at NIT Raipur, and President of Nextronix Robotics Club.",
   availability: "IIT Ropar Fellow '26 · Ex-NIT Raipur Intern · Open to AI Roles",
   location: "Bhilai, India",
-  profileImage: "/images/portrait/angle-front.webp",
-  resumePdfUrl: "/Manoj_Kumar_Sinha_Resume.pdf",
-  resumeFileName: "Manoj_Kumar_Sinha_Resume.pdf",
+  profileImage: null,
+  resumePdfUrl: "/MKSINHA_RESUME.pdf",
+  resumeFileName: "MKSINHA_RESUME.pdf",
   education: {
     degree: "B.Tech (Hons.) CSE — Data Science",
     institution: "Chhattisgarh Swami Vivekanand Technical University (CSVTU), Bhilai",

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { ArrowUpRight, Bot, Cpu, LayoutGrid } from "lucide-react";
+import { ArrowUpRight, Code2, Cpu, LayoutGrid } from "lucide-react";
 import Image from "next/image";
 import { profileData } from "@/data/profile";
 import { ResumeDownloadButton } from "@/components/ResumeDownloadButton";
@@ -149,24 +149,6 @@ export function HeroSection() {
       onMouseLeave={handleMouseLeave}
       className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden pt-24 pb-20 sm:pt-28 sm:pb-24"
     >
-      {/* Floating ambient sketchbook doodles */}
-      <motion.div
-        aria-hidden="true"
-        animate={{ y: [0, -10, 0], rotate: [0, 8, 0] }}
-        transition={{ repeat: Infinity, duration: 5.5, ease: "easeInOut" }}
-        className="pointer-events-none absolute top-28 left-[8%] hidden text-2xl font-bold text-[#FF5D9E] opacity-75 lg:block"
-      >
-        ✦
-      </motion.div>
-      <motion.div
-        aria-hidden="true"
-        animate={{ y: [0, 12, 0], rotate: [0, -12, 0] }}
-        transition={{ repeat: Infinity, duration: 6.2, ease: "easeInOut" }}
-        className="pointer-events-none absolute bottom-32 right-[10%] hidden font-mono text-xl font-bold text-[#2563EB] opacity-75 lg:block"
-      >
-        ✳
-      </motion.div>
-
       <div className="relative mx-auto flex w-full max-w-6xl flex-col items-center px-4 text-center sm:px-8">
         {/* Handwritten "my name is" + double underline */}
         <motion.div
@@ -385,7 +367,7 @@ export function HeroSection() {
               animate={{ y: [0, -6, 0] }}
               transition={{ repeat: Infinity, duration: 4.2, ease: "easeInOut" }}
               whileHover={{ scale: 1.15, rotate: -10 }}
-              title="Manoj Kumar Sinha — AI & Systems"
+              title="Manoj Kumar Sinha — Software & Systems"
               className="relative flex h-16 w-16 cursor-pointer items-center justify-center overflow-hidden rounded-full border-[3px] border-[#FF6B35] bg-[#152039] shadow-[3px_3px_0_#141414]"
             >
               {profileData.profileImage ? (
@@ -398,8 +380,8 @@ export function HeroSection() {
                 />
               ) : (
                 <div className="flex flex-col items-center justify-center text-white">
-                  <Bot className="h-5 w-5 text-[#F6C846]" />
-                  <span className="font-mono text-[9px] font-bold">GEN AI</span>
+                  <Code2 className="h-5 w-5 text-[#F6C846]" />
+                  <span className="font-mono text-[9px] font-bold">MKS</span>
                 </div>
               )}
             </motion.div>

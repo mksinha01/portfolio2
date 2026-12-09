@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
-import { Award, Briefcase, Cpu, Home, LayoutGrid, Menu, Moon, Smile, Sparkles, Sun, User, X } from "lucide-react";
+import { Award, Briefcase, Cpu, Home, Layers, LayoutGrid, Menu, Moon, Smile, Sun, User, X } from "lucide-react";
 import { profileData } from "@/data/profile";
 import { useTheme } from "@/components/ThemeProvider";
 import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
@@ -12,7 +12,7 @@ const navItems = [
   { id: "home", label: "HOME", icon: Home },
   { id: "about", label: "ABOUT", icon: User },
   { id: "projects", label: "CASE STUDY", icon: LayoutGrid },
-  { id: "skills", label: "PLAYGROUND", icon: Sparkles },
+  { id: "skills", label: "PLAYGROUND", icon: Layers },
   { id: "experience", label: "EXPERIENCE", icon: Cpu },
   { id: "achievements", label: "MILESTONES", icon: Award },
 ];
@@ -98,7 +98,7 @@ export function Navbar({ onReplayIntro }: NavbarProps) {
                   href={`#${item.id}`}
                   onClick={() => handleBarClick(item.id)}
                   whileTap={{ scale: 0.94 }}
-                  className={`relative flex items-center gap-2 border-r border-[var(--border-subtle)] px-4 font-mono text-xs font-semibold tracking-wider transition-colors first:border-l ${
+                  className={`relative z-0 flex items-center gap-2 border-r border-[var(--border-subtle)] px-4 font-mono text-xs font-semibold tracking-wider transition-colors first:border-l ${
                     active
                       ? "text-[#141414]"
                       : "text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
@@ -108,7 +108,7 @@ export function Navbar({ onReplayIntro }: NavbarProps) {
                     <motion.span
                       layoutId="crayon-nav-pill"
                       transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                      className="absolute inset-0 -z-10 bg-[#F6C846]"
+                      className="absolute inset-0 z-0 bg-[#F6C846]"
                     />
                   )}
                   {justClicked && (
@@ -116,11 +116,11 @@ export function Navbar({ onReplayIntro }: NavbarProps) {
                       initial={{ scale: 0.5, opacity: 1 }}
                       animate={{ scale: 1.9, opacity: 0 }}
                       transition={{ duration: 0.4 }}
-                      className="pointer-events-none absolute inset-1 -z-10 border-2 border-[#141414]"
+                      className="pointer-events-none absolute inset-1 z-0 border-2 border-[#141414]"
                     />
                   )}
-                  <Icon className="h-3.5 w-3.5" />
-                  <span>{item.label}</span>
+                  <Icon className="relative z-10 h-3.5 w-3.5" />
+                  <span className="relative z-10">{item.label}</span>
                 </motion.a>
               );
             })}
