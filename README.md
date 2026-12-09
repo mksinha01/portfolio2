@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Manoj Kumar Sinha — Personal AI & Robotics Portfolio
 
-## Getting Started
+Personal engineering portfolio for **Manoj Kumar Sinha** — Generative AI Developer | AI Agents | Voice AI | Robotics (`B.Tech Honors, CSVTU UTD Bhilai` · `President, Nextronix Robotics Club`).
 
-First, run the development server:
+Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, and **Lucide React**.
+
+---
+
+## 1. Local Development Setup
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To run lint and a production build check:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 2. Replacing Your Resume PDF, Profile Photo & Project Images
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Replace the Resume PDF
+A clean starter PDF generated from your verified profile details is located at:
+- `public/Manoj_Kumar_Sinha_Resume.pdf`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+To use your official latest resume:
+1. Replace `public/Manoj_Kumar_Sinha_Resume.pdf` with your exported PDF (keep the same filename, or update `resumePdfUrl` and `resumeFileName` in `src/data/profile.ts`).
+2. Confirm your latest reported CGPA (`7.86`) in `src/data/profile.ts` matches your official resume.
 
-## Deploy on Vercel
+### Add Your Profile Photograph
+1. Place your photograph at `public/images/profile.jpg` (or `.png` / `.webp`).
+2. Open `src/data/profile.ts` and change:
+   ```ts
+   profileImage: "/images/profile.jpg",
+   ```
+   When `profileImage` is `null`, the portfolio renders a clean `MKS` geometric monogram emblem.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Replace Project Schematic Visuals with Real Screenshots
+Each project currently renders an original vector schematic clearly marked `Illustrative Schematic`.
+To display a real screenshot or prototype photo:
+1. Place your image under `public/images/projects/<slug>.png` (e.g. `public/images/projects/smart-goggles.png`).
+2. Open `src/data/projects.ts` and set `imagePath: "/images/projects/<slug>.png"` on that project.
+3. Add your real `githubUrl` and `demoUrl` strings in `src/data/projects.ts`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## 3. Adding Projects, Skills & Achievements
+
+All portfolio content lives in modular TypeScript data files under `src/data/`:
+- `src/data/profile.ts` — Name, headline, bio, education, leadership badge, and contact links
+- `src/data/skills.ts` — Skill categories and project cross-links
+- `src/data/projects.ts` — Flagship and engineering projects, architecture steps, challenges, and links
+- `src/data/experience.ts` — Nextronix Robotics Club timeline, events, and achievements
+
+---
+
+## 4. Connecting the Contact Form
+
+By default, submitting the validated contact form uses a reliable `mailto:` fallback to `mksinha77756@gmail.com`.
+
+To enable direct silent form submissions (e.g., via Formspree or your own API endpoint):
+1. Create a `.env.local` file in the project root:
+   ```bash
+   NEXT_PUBLIC_CONTACT_ENDPOINT=https://formspree.io/f/your-form-id
+   ```
+2. Restart the dev server (`npm run dev`). The form will automatically POST JSON payloads (`{ name, email, subject, message }`) to your endpoint and fall back to `mailto:` if unreachable.
+
+---
+
+## 5. Deploying to Vercel
+
+1. Push this repository to GitHub (`github.com/mksinha01`).
+2. Import the repository in [Vercel](https://vercel.com/new).
+3. Keep the default Next.js build settings (`npm run build`).
+4. Optionally add `NEXT_PUBLIC_CONTACT_ENDPOINT` under **Project Settings → Environment Variables**.
+5. Click **Deploy**.

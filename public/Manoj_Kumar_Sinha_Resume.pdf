@@ -1,0 +1,142 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 3762 >>
+stream
+BT
+/F2 18 Tf
+1 0 0 1 50 760 Tm
+(MANOJ KUMAR SINHA) Tj
+/F1 10.5 Tf
+1 0 0 1 50 738 Tm
+(Generative AI Developer  |  AI Agents  |  Voice AI  |  Robotics) Tj
+/F1 9 Tf
+1 0 0 1 50 722 Tm
+(India  |  mksinha77756@gmail.com  |  manoj.300012824032@csvtu.ac.in) Tj
+/F1 9 Tf
+1 0 0 1 50 709 Tm
+(GitHub: github.com/mksinha01   |   LinkedIn: linkedin.com/in/mksinnha) Tj
+/F2 11 Tf
+1 0 0 1 50 687 Tm
+(PROFESSIONAL SUMMARY) Tj
+/F1 9.5 Tf
+1 0 0 1 50 672 Tm
+(B.Tech \(Honors\) student at CSVTU UTD, Bhilai and President of Nextronix Robotics Club.) Tj
+/F1 9.5 Tf
+1 0 0 1 50 659 Tm
+(Focused on building intelligent AI systems connecting Large Language Models, autonomous agents,) Tj
+/F1 9.5 Tf
+1 0 0 1 50 646 Tm
+(real-time voice interfaces, computer vision, and embedded robotics hardware.) Tj
+/F2 11 Tf
+1 0 0 1 50 626 Tm
+(EDUCATION) Tj
+/F2 9.5 Tf
+1 0 0 1 50 611 Tm
+(B.Tech \(Honors\) - University Teaching Department \(UTD\), CSVTU, Bhilai) Tj
+/F1 9.5 Tf
+1 0 0 1 50 598 Tm
+(Latest Reported CGPA: 7.86  \(Confirm against official transcript\)) Tj
+/F2 11 Tf
+1 0 0 1 50 578 Tm
+(LEADERSHIP & ORGANIZATIONAL EXPERIENCE) Tj
+/F2 9.5 Tf
+1 0 0 1 50 563 Tm
+(President - Nextronix Robotics Club, CSVTU UTD, Bhilai) Tj
+/F1 9.5 Tf
+1 0 0 1 50 550 Tm
+(- Leading the student robotics and IoT community and coordinating technical initiatives.) Tj
+/F1 9.5 Tf
+1 0 0 1 50 538 Tm
+(- Organized Arduino Basics Workshop, RC Car Racing, Robo Hurdle, RoboWar, and hackathons.) Tj
+/F1 9.5 Tf
+1 0 0 1 50 526 Tm
+(- Planned KAUSHALYA 2.0 robotics festival events including Robo Sumo, Robo Soccer, Robo Hurdle.) Tj
+/F2 11 Tf
+1 0 0 1 50 506 Tm
+(TECHNICAL SKILLS) Tj
+/F1 9.5 Tf
+1 0 0 1 50 491 Tm
+(Programming: Python, JavaScript, HTML, CSS, Embedded C) Tj
+/F1 9.5 Tf
+1 0 0 1 50 479 Tm
+(Generative AI: LLMs, LangChain, LangGraph, RAG, AI Agents, Prompt Engineering) Tj
+/F1 9.5 Tf
+1 0 0 1 50 467 Tm
+(AI/ML & Vision: Machine Learning, Deep Learning, NLP, Computer Vision, YOLO, OpenCV, ArcFace) Tj
+/F1 9.5 Tf
+1 0 0 1 50 455 Tm
+(Voice AI: Whisper, Speech-to-Text, Text-to-Speech, Real-Time Voice Assistants) Tj
+/F1 9.5 Tf
+1 0 0 1 50 443 Tm
+(Backend & Tools: FastAPI, REST APIs, PostgreSQL, Redis, Docker, Ollama, Git, GitHub, n8n, Make.com) Tj
+/F1 9.5 Tf
+1 0 0 1 50 431 Tm
+(Robotics & Hardware: Raspberry Pi, Arduino, ESP32, Embedded Systems, Sensors & Actuators) Tj
+/F2 11 Tf
+1 0 0 1 50 411 Tm
+(SELECTED PROJECTS) Tj
+/F2 9.5 Tf
+1 0 0 1 50 396 Tm
+(1. Smart Goggles - Blind Vision Assistant \(Python, Raspberry Pi, YOLOv5/v8, OpenCV, OCR, TTS\)) Tj
+/F1 9.5 Tf
+1 0 0 1 50 384 Tm
+(   Assistive computer vision hardware providing real-time scene & text audio feedback.) Tj
+/F2 9.5 Tf
+1 0 0 1 50 370 Tm
+(2. MH2 / Vecna - AI Desktop Assistant \(Python, Whisper, Ollama, Gemini, LLaVA, TTS\)) Tj
+/F1 9.5 Tf
+1 0 0 1 50 358 Tm
+(   Wake-word activated multimodal voice assistant combining speech recognition and local/cloud LLMs.) Tj
+/F2 9.5 Tf
+1 0 0 1 50 344 Tm
+(3. Find Missing People - AI Surveillance Concept \(FastAPI, React, PostgreSQL, OpenCV, ArcFace, Redis\)) Tj
+/F1 9.5 Tf
+1 0 0 1 50 332 Tm
+(   Proposed face-embedding search pipeline matching missing-person queries against CCTV streams.) Tj
+/F2 9.5 Tf
+1 0 0 1 50 318 Tm
+(4. Sarus - AI Lab Assistant Robot \(Raspberry Pi 4, Python, Ollama, LLMs\)) Tj
+/F1 9.5 Tf
+1 0 0 1 50 306 Tm
+(   Locally hosted LLM robotics assistant designed for interactive laboratory support.) Tj
+/F1 9.5 Tf
+1 0 0 1 50 292 Tm
+(5. Additional Builds: Voice-Controlled RPi Robot, AI Class Test Checker \(n8n\), AI YouTube Shorts) Tj
+/F1 9.5 Tf
+1 0 0 1 50 280 Tm
+(   Generator \(OpenAI API, ElevenLabs\), Line-Following Robot \(Arduino\), RC-Drone Hybrid Concept.) Tj
+/F1 8 Tf
+1 0 0 1 50 262 Tm
+(Note: Placeholder resume generated from portfolio profile data. Replace with latest signed PDF.) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+4210
+%%EOF

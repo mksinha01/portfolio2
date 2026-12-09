@@ -1,26 +1,123 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root,
+[data-theme="light"] {
+  --bg-primary: #faf9f6;
+  --bg-secondary: #ffffff;
+  --bg-elevated: #f3f0e8;
+  --bg-glass: rgba(250, 249, 246, 0.94);
+  --border-ink: #141414;
+  --border-subtle: rgba(20, 20, 20, 0.16);
+  --border-strong: #141414;
+  --text-primary: #141414;
+  --text-muted: #52525b;
+  --accent-yellow: #f6c846;
+  --accent-mint: #b5e5cf;
+  --accent-pink: #ff5d9e;
+  --accent-orange: #ff6b35;
+  --accent-blue: #2563eb;
+  --accent-navy: #152039;
+  --grid-line: rgba(20, 20, 20, 0.085);
+  --shadow-hard: 4px 4px 0px #141414;
+  --shadow-hard-sm: 2px 2px 0px #141414;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #0d1017;
+  --bg-secondary: #151a24;
+  --bg-elevated: #1c2331;
+  --bg-glass: rgba(13, 16, 23, 0.92);
+  --border-ink: #e5e7eb;
+  --border-subtle: rgba(229, 231, 235, 0.18);
+  --border-strong: rgba(246, 200, 70, 0.75);
+  --text-primary: #f5f5f4;
+  --text-muted: #a1a1aa;
+  --accent-yellow: #f6c846;
+  --accent-mint: #9de0c2;
+  --accent-pink: #ff5d9e;
+  --accent-orange: #ff6b35;
+  --accent-blue: #527bff;
+  --accent-navy: #1f2d4d;
+  --grid-line: rgba(255, 255, 255, 0.06);
+  --shadow-hard: 4px 4px 0px rgba(246, 200, 70, 0.45);
+  --shadow-hard-sm: 2px 2px 0px rgba(246, 200, 70, 0.45);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --font-display: var(--font-space-grotesk);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-hand: var(--font-caveat);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Ruled notebook horizontal paper lines matching Crayon template */
+.bg-ruled-paper {
+  background-color: var(--bg-primary);
+  background-image: linear-gradient(
+    to bottom,
+    transparent 41px,
+    var(--grid-line) 41px,
+    var(--grid-line) 42px
+  );
+  background-size: 100% 42px;
+}
+
+.crayon-card {
+  background-color: var(--bg-secondary);
+  border: 1.5px solid var(--border-ink);
+  box-shadow: var(--shadow-hard);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.crayon-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--border-ink);
+}
+
+.crayon-btn {
+  border: 1.5px solid var(--border-ink);
+  box-shadow: var(--shadow-hard-sm);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.crayon-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px var(--border-ink);
+}
+
+.crayon-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px var(--border-ink);
+}
+
+.font-hand {
+  font-family: var(--font-caveat), cursive;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 20, 20, 0.22);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 20, 20, 0.45);
 }
