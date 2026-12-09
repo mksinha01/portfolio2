@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Check, Copy, Mail, Send } from "lucide-react";
+import { Check, Copy, Mail, Phone, Send } from "lucide-react";
 import { profileData } from "@/data/profile";
 import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
 
@@ -158,6 +158,38 @@ export function ContactSection() {
                   className="crayon-btn inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--bg-primary)] text-[var(--text-primary)] cursor-pointer"
                 >
                   {copiedKey === "college" ? (
+                    <Check className="h-4 w-4 text-[#16A34A]" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5" />
+                  )}
+                </button>
+              </div>
+
+              {/* Phone */}
+              <div className="crayon-card flex items-center justify-between gap-3 rounded-xl p-4">
+                <a
+                  href={`tel:${profileData.contact.phone}`}
+                  className="flex min-w-0 items-center gap-3.5"
+                >
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#141414] bg-[#B5E5CF] text-[#141414]">
+                    <Phone className="h-4 w-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                      Phone
+                    </p>
+                    <p className="truncate text-sm font-bold text-[var(--text-primary)]">
+                      {profileData.contact.phone}
+                    </p>
+                  </div>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => copyText("phone", profileData.contact.phone)}
+                  aria-label="Copy phone number"
+                  className="crayon-btn inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--bg-primary)] text-[var(--text-primary)] cursor-pointer"
+                >
+                  {copiedKey === "phone" ? (
                     <Check className="h-4 w-4 text-[#16A34A]" />
                   ) : (
                     <Copy className="h-3.5 w-3.5" />

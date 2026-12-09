@@ -105,22 +105,24 @@ export function SkillsSection({ onOpenProject }: SkillsSectionProps) {
                   {category.skills.map((skill) => {
                     const active = selectedSkill?.name === skill.name;
                     return (
-                      <button
+                      <motion.button
                         key={skill.name}
                         type="button"
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.9 }}
                         onClick={() =>
                           setSelectedSkill(
                             active ? null : { name: skill.name, relatedProjects: skill.relatedProjects }
                           )
                         }
-                        className={`rounded-md border px-2.5 py-1 font-mono text-[11px] font-medium transition-all cursor-pointer ${
+                        className={`rounded-md border px-2.5 py-1 font-mono text-[11px] font-medium transition-colors cursor-pointer ${
                           active
                             ? "border-[#141414] bg-[#141414] text-white"
                             : "border-[var(--border-ink)] bg-[var(--bg-primary)] text-[var(--text-primary)] hover:bg-[#F6C846] hover:text-[#141414]"
                         }`}
                       >
                         {skill.name}
-                      </button>
+                      </motion.button>
                     );
                   })}
                 </div>

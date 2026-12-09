@@ -2,17 +2,18 @@
 
 import React, { useEffect, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
-import { Award, Briefcase, Cpu, Download, Home, LayoutGrid, Menu, Moon, Smile, Sparkles, Sun, User, X } from "lucide-react";
+import { Award, Briefcase, Cpu, Home, LayoutGrid, Menu, Moon, Smile, Sparkles, Sun, User, X } from "lucide-react";
 import { profileData } from "@/data/profile";
 import { useTheme } from "@/components/ThemeProvider";
 import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
+import { ResumeDownloadButton } from "@/components/ResumeDownloadButton";
 
 const navItems = [
   { id: "home", label: "HOME", icon: Home },
   { id: "about", label: "ABOUT", icon: User },
   { id: "projects", label: "CASE STUDY", icon: LayoutGrid },
   { id: "skills", label: "PLAYGROUND", icon: Sparkles },
-  { id: "experience", label: "LEADERSHIP", icon: Cpu },
+  { id: "experience", label: "EXPERIENCE", icon: Cpu },
   { id: "achievements", label: "MILESTONES", icon: Award },
 ];
 
@@ -22,6 +23,7 @@ interface NavbarProps {
 
 export function Navbar({ onReplayIntro }: NavbarProps) {
   const [activeId, setActiveId] = useState<string>("home");
+  const [clickedBar, setClickedBar] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
   const { scrollYProgress } = useScroll();
@@ -62,6 +64,12 @@ export function Navbar({ onReplayIntro }: NavbarProps) {
     return () => window.removeEventListener("keydown", handleKey);
   }, []);
 
+  const handleBarClick = (id: string) => {
+    setActiveId(id);
+    setClickedBar(id);
+    setTimeout(() => setClickedBar(null), 420);
+  };
+
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b-[1.5px] border-[var(--border-ink)] bg-[var(--bg-glass)] backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-stretch justify-between px-4 sm:px-6">
@@ -83,11 +91,13 @@ export function Navbar({ onReplayIntro }: NavbarProps) {
             {navItems.map((item) => {
               const Icon = item.icon;
               const active = activeId === item.id;
+              const justClicked = clickedBar === item.id;
               return (
-                <a
+                <motion.a
                   key={item.id}
                   href={`#${item.id}`}
-                  onClick={() => setActiveId(item.id)}
+                  onClick={() => handleBarClick(item.id)}
+                  whileTap={{ scale: 0.94 }}
                   className={`relative flex items-center gap-2 border-r border-[var(--border-subtle)] px-4 font-mono text-xs font-semibold tracking-wider transition-colors first:border-l ${
                     active
                       ? "text-[#141414]"
@@ -101,43 +111,48 @@ export function Navbar({ onReplayIntro }: NavbarProps) {
                       className="absolute inset-0 -z-10 bg-[#F6C846]"
                     />
                   )}
+                  {justClicked && (
+                    <motion.span
+                      initial={{ scale: 0.5, opacity: 1 }}
+                      animate={{ scale: 1.9, opacity: 0 }}
+                      transition={{ duration: 0.4 }}
+                      className="pointer-events-none absolute inset-1 -z-10 border-2 border-[#141414]"
+                    />
+                  )}
                   <Icon className="h-3.5 w-3.5" />
                   <span>{item.label}</span>
-                </a>
+                </motion.a>
               );
             })}
           </nav>
         </div>
 
-        {/* Right: Colored social icons + Resume + Contact */}
+        {/* Right: Colored social icons + Animated Resume + Contact */}
         <div className="hidden items-center gap-2.5 lg:flex">
-          <a
+          <motion.a
             href={profileData.contact.linkedin}
             target="_blank"
             rel="noopener noreferrer"
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.9 }}
             aria-label="LinkedIn Profile"
             className="crayon-btn inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#F6C846] text-[#141414]"
           >
             <LinkedinIcon className="h-4 w-4" />
-          </a>
-          <a
+          </motion.a>
+          <motion.a
             href={profileData.contact.github}
             target="_blank"
             rel="noopener noreferrer"
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.9 }}
             aria-label="GitHub Profile"
             className="crayon-btn inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#FF5D9E] text-white"
           >
             <GithubIcon className="h-4 w-4" />
-          </a>
-          <a
-            href={profileData.resumePdfUrl}
-            download={profileData.resumeFileName}
-            title="Download Resume PDF"
-            aria-label="Download Resume PDF"
-            className="crayon-btn inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#22C55E] text-white"
-          >
-            <Download className="h-4 w-4" />
-          </a>
+          </motion.a>
+
+          <ResumeDownloadButton variant="icon" />
 
           <button
             type="button"
@@ -149,8 +164,10 @@ export function Navbar({ onReplayIntro }: NavbarProps) {
             {theme === "light" ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
           </button>
 
-          <a
+          <motion.a
             href="#contact"
+            onClick={() => handleBarClick("contact")}
+            whileTap={{ scale: 0.94 }}
             className={`crayon-btn inline-flex items-center gap-2 px-4 py-2 font-mono text-xs font-bold tracking-wider ${
               activeId === "contact"
                 ? "bg-[#141414] text-white"
@@ -159,19 +176,12 @@ export function Navbar({ onReplayIntro }: NavbarProps) {
           >
             <Briefcase className="h-3.5 w-3.5 text-[#FF5D9E]" />
             CONTACT
-          </a>
+          </motion.a>
         </div>
 
         {/* Mobile Controls */}
         <div className="flex items-center gap-2 lg:hidden">
-          <a
-            href={profileData.resumePdfUrl}
-            download={profileData.resumeFileName}
-            aria-label="Download Resume"
-            className="crayon-btn inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#22C55E] text-white"
-          >
-            <Download className="h-4 w-4" />
-          </a>
+          <ResumeDownloadButton variant="icon" />
           <button
             type="button"
             onClick={toggleTheme}
@@ -210,7 +220,7 @@ export function Navbar({ onReplayIntro }: NavbarProps) {
                   key={item.id}
                   href={`#${item.id}`}
                   onClick={() => {
-                    setActiveId(item.id);
+                    handleBarClick(item.id);
                     setMobileOpen(false);
                   }}
                   className={`crayon-btn flex items-center gap-2 rounded-lg px-3 py-2.5 font-mono text-xs font-semibold ${

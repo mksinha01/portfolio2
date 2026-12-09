@@ -1,12 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
 
-/**
- * Generates a valid, clean 1-page PDF resume at public/Manoj_Kumar_Sinha_Resume.pdf
- * using only verified profile details. Replace public/Manoj_Kumar_Sinha_Resume.pdf
- * with your own exported PDF whenever ready.
- */
-
 const outputPath = path.join(process.cwd(), "public", "Manoj_Kumar_Sinha_Resume.pdf");
 
 function escapePdfText(text) {
@@ -14,56 +8,55 @@ function escapePdfText(text) {
 }
 
 const lines = [
-  { text: "MANOJ KUMAR SINHA", size: 18, bold: true, gap: 22 },
-  { text: "Generative AI Developer  |  AI Agents  |  Voice AI  |  Robotics", size: 10.5, bold: false, gap: 16 },
-  { text: "India  |  mksinha77756@gmail.com  |  manoj.300012824032@csvtu.ac.in", size: 9, bold: false, gap: 13 },
-  { text: "GitHub: github.com/mksinha01   |   LinkedIn: linkedin.com/in/mksinnha", size: 9, bold: false, gap: 22 },
+  { text: "MANOJ KUMAR SINHA", size: 17, bold: true, gap: 20 },
+  { text: "Gen AI & Agentic AI Developer  |  Voice Agents  |  LLM Automation", size: 10, bold: false, gap: 14 },
+  { text: "+91-6267835219  |  mksinha77756@gmail.com  |  linkedin.com/in/mksinnha  |  github.com/mksinha01", size: 8.5, bold: false, gap: 18 },
 
-  { text: "PROFESSIONAL SUMMARY", size: 11, bold: true, gap: 15 },
-  { text: "B.Tech (Honors) student at CSVTU UTD, Bhilai and President of Nextronix Robotics Club.", size: 9.5, bold: false, gap: 13 },
-  { text: "Focused on building intelligent AI systems connecting Large Language Models, autonomous agents,", size: 9.5, bold: false, gap: 13 },
-  { text: "real-time voice interfaces, computer vision, and embedded robotics hardware.", size: 9.5, bold: false, gap: 20 },
+  { text: "PROFESSIONAL SUMMARY", size: 10.5, bold: true, gap: 13 },
+  { text: "B.Tech CSE (Data Science) student building production-style Gen AI and computer vision products:", size: 9, bold: false, gap: 11 },
+  { text: "real-time voice agents, RAG-based AI agents, and face-recognition/object-detection systems.", size: 9, bold: false, gap: 11 },
+  { text: "Research fellow at IIT Ropar, former research intern at NIT Raipur, and President of Nextronix.", size: 9, bold: false, gap: 17 },
 
-  { text: "EDUCATION", size: 11, bold: true, gap: 15 },
-  { text: "B.Tech (Honors) - University Teaching Department (UTD), CSVTU, Bhilai", size: 9.5, bold: true, gap: 13 },
-  { text: "Latest Reported CGPA: 7.86  (Confirm against official transcript)", size: 9.5, bold: false, gap: 20 },
+  { text: "EDUCATION", size: 10.5, bold: true, gap: 13 },
+  { text: "B.Tech (Hons.) CSE - Data Science, UTD, CSVTU Bhilai  |  CGPA: 7.86 (5th sem)   (2024 - 2028)", size: 9, bold: true, gap: 17 },
 
-  { text: "LEADERSHIP & ORGANIZATIONAL EXPERIENCE", size: 11, bold: true, gap: 15 },
-  { text: "President - Nextronix Robotics Club, CSVTU UTD, Bhilai", size: 9.5, bold: true, gap: 13 },
-  { text: "- Leading the student robotics and IoT community and coordinating technical initiatives.", size: 9.5, bold: false, gap: 12 },
-  { text: "- Organized Arduino Basics Workshop, RC Car Racing, Robo Hurdle, RoboWar, and hackathons.", size: 9.5, bold: false, gap: 12 },
-  { text: "- Planned KAUSHALYA 2.0 robotics festival events including Robo Sumo, Robo Soccer, Robo Hurdle.", size: 9.5, bold: false, gap: 20 },
+  { text: "EXPERIENCE", size: 10.5, bold: true, gap: 13 },
+  { text: "Summer Research Fellow - Vicharanashala Lab, IIT Ropar  (Aug - Sep 2026)", size: 9, bold: true, gap: 11 },
+  { text: "- Selected for IIT Ropar Summership 2026; pursuing Applied AI & MERN stack + open-source work.", size: 8.8, bold: false, gap: 14 },
+  { text: "Research Intern - THINK Lab, NIT Raipur  (Jul 2026)", size: 9, bold: true, gap: 11 },
+  { text: "- Built an open-source bioastronautics dataset (Python, GitHub) on simulated-microgravity research.", size: 8.8, bold: false, gap: 11 },
+  { text: "- Designed n8n workflows integrating OpenAlex, Europe PMC & Groq (Llama-3.3-70B) APIs.", size: 8.8, bold: false, gap: 17 },
 
-  { text: "TECHNICAL SKILLS", size: 11, bold: true, gap: 15 },
-  { text: "Programming: Python, JavaScript, HTML, CSS, Embedded C", size: 9.5, bold: false, gap: 12 },
-  { text: "Generative AI: LLMs, LangChain, LangGraph, RAG, AI Agents, Prompt Engineering", size: 9.5, bold: false, gap: 12 },
-  { text: "AI/ML & Vision: Machine Learning, Deep Learning, NLP, Computer Vision, YOLO, OpenCV, ArcFace", size: 9.5, bold: false, gap: 12 },
-  { text: "Voice AI: Whisper, Speech-to-Text, Text-to-Speech, Real-Time Voice Assistants", size: 9.5, bold: false, gap: 12 },
-  { text: "Backend & Tools: FastAPI, REST APIs, PostgreSQL, Redis, Docker, Ollama, Git, GitHub, n8n, Make.com", size: 9.5, bold: false, gap: 12 },
-  { text: "Robotics & Hardware: Raspberry Pi, Arduino, ESP32, Embedded Systems, Sensors & Actuators", size: 9.5, bold: false, gap: 20 },
+  { text: "PROJECTS", size: 10.5, bold: true, gap: 13 },
+  { text: "AI Avatar Counsellor for Students - LangChain, Pipecat, OpenCV  (2025 - 2026)", size: 9, bold: true, gap: 11 },
+  { text: "- Real-time AI voice avatar for student guidance using Pipecat pipelines & LangChain memory.", size: 8.8, bold: false, gap: 13 },
+  { text: "Drishti AI - Blind Vision Assistant / Smart Goggles - Python, RPi, YOLOv8, OpenCV, OCR, TTS", size: 9, bold: true, gap: 11 },
+  { text: "- Wearable vision assistant combining object detection, OCR, and spoken audio feedback.", size: 8.8, bold: false, gap: 13 },
+  { text: "Find Missing People - AI-Powered Detection System - Python, OpenCV, ArcFace, FastAPI, React, PostgreSQL, Pinecone", size: 9, bold: true, gap: 11 },
+  { text: "- Matches reported identities against CCTV streams with facial embeddings & last-seen alerts.", size: 8.8, bold: false, gap: 13 },
+  { text: "RAG-Based AI Agent for Automated Test Evaluation - LangChain, Python, RAG, Vector DB, LLMs", size: 9, bold: true, gap: 11 },
+  { text: "- Evaluates student answers against reference materials using semantic retrieval & LLM feedback.", size: 8.8, bold: false, gap: 13 },
+  { text: "LiveKit Voice Agent - LiveKit, Pipecat, ElevenLabs, Docker, WebRTC  (2025)", size: 9, bold: true, gap: 11 },
+  { text: "- Real-time WebRTC voice AI agent containerized with Docker for concurrent voice sessions.", size: 8.8, bold: false, gap: 17 },
 
-  { text: "SELECTED PROJECTS", size: 11, bold: true, gap: 15 },
-  { text: "1. Smart Goggles - Blind Vision Assistant (Python, Raspberry Pi, YOLOv5/v8, OpenCV, OCR, TTS)", size: 9.5, bold: true, gap: 12 },
-  { text: "   Assistive computer vision hardware providing real-time scene & text audio feedback.", size: 9.5, bold: false, gap: 14 },
-  { text: "2. MH2 / Vecna - AI Desktop Assistant (Python, Whisper, Ollama, Gemini, LLaVA, TTS)", size: 9.5, bold: true, gap: 12 },
-  { text: "   Wake-word activated multimodal voice assistant combining speech recognition and local/cloud LLMs.", size: 9.5, bold: false, gap: 14 },
-  { text: "3. Find Missing People - AI Surveillance Concept (FastAPI, React, PostgreSQL, OpenCV, ArcFace, Redis)", size: 9.5, bold: true, gap: 12 },
-  { text: "   Proposed face-embedding search pipeline matching missing-person queries against CCTV streams.", size: 9.5, bold: false, gap: 14 },
-  { text: "4. Sarus - AI Lab Assistant Robot (Raspberry Pi 4, Python, Ollama, LLMs)", size: 9.5, bold: true, gap: 12 },
-  { text: "   Locally hosted LLM robotics assistant designed for interactive laboratory support.", size: 9.5, bold: false, gap: 14 },
-  { text: "5. Additional Builds: Voice-Controlled RPi Robot, AI Class Test Checker (n8n), AI YouTube Shorts", size: 9.5, bold: false, gap: 12 },
-  { text: "   Generator (OpenAI API, ElevenLabs), Line-Following Robot (Arduino), RC-Drone Hybrid Concept.", size: 9.5, bold: false, gap: 18 },
+  { text: "TECHNICAL SKILLS", size: 10.5, bold: true, gap: 13 },
+  { text: "Gen AI & Agents: LangChain, LlamaIndex, RAG, Tool-Calling Agents, Agno, OpenAI/Gemini/Groq, HF, ChromaDB", size: 8.8, bold: false, gap: 11 },
+  { text: "Voice AI: LiveKit, Pipecat, ElevenLabs, WebRTC, Whisper, Speech Recognition & TTS", size: 8.8, bold: false, gap: 11 },
+  { text: "Automation & DevOps: n8n, Docker, REST APIs, Slack/Instagram APIs, Git/GitHub, Azure, GCP", size: 8.8, bold: false, gap: 11 },
+  { text: "ML & Programming: Python, C/C++, PyTorch, TensorFlow, Scikit-learn, OpenCV, Pandas, NumPy, Arduino, RPi", size: 8.8, bold: false, gap: 17 },
 
-  { text: "Note: Placeholder resume generated from portfolio profile data. Replace with latest signed PDF.", size: 8, bold: false, gap: 12 },
+  { text: "LEADERSHIP & HACKATHONS", size: 10.5, bold: true, gap: 13 },
+  { text: "- Leadership: President, Nextronix Robotics Club (2025-Present), 100+ students; Core Member, Programmers' Paradise.", size: 8.8, bold: false, gap: 11 },
+  { text: "- Hackathons: 5+ finalist; 7th at Lenovo LEAP Hackathon (Find Missing People); TraceFlow AI at CodeNicely (Aug 2026).", size: 8.8, bold: false, gap: 11 },
 ];
 
 let streamOps = ["BT"];
-let y = 760;
+let y = 762;
 
 for (const item of lines) {
   const font = item.bold ? "/F2" : "/F1";
   streamOps.push(`${font} ${item.size} Tf`);
-  streamOps.push(`1 0 0 1 50 ${y} Tm`);
+  streamOps.push(`1 0 0 1 46 ${y} Tm`);
   streamOps.push(`(${escapePdfText(item.text)}) Tj`);
   y -= item.gap;
 }
@@ -99,5 +92,4 @@ pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xre
 
 fs.mkdirSync(path.dirname(outputPath), { recursive: true });
 fs.writeFileSync(outputPath, pdf, "utf8");
-console.log(`Generated resume PDF at ${outputPath} (${Buffer.byteLength(pdf, "utf8")} bytes)`);
-
+console.log(`Updated resume PDF at ${outputPath} (${Buffer.byteLength(pdf, "utf8")} bytes)`);

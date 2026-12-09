@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Download, ExternalLink, Eye, FileText, X } from "lucide-react";
 import { profileData } from "@/data/profile";
+import { ResumeDownloadButton } from "@/components/ResumeDownloadButton";
 
 export function ResumeSection() {
   const [viewerOpen, setViewerOpen] = useState(false);
@@ -34,20 +35,13 @@ export function ResumeSection() {
                 Want to know more about my technical journey?
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-[#27272A] sm:text-base">
-                Download or preview my resume covering B.Tech (Honors) at CSVTU UTD Bhilai,
-                Generative AI &amp; robotics projects, and Nextronix Robotics Club leadership.
+                Download or preview my resume covering IIT Ropar Summership 2026, NIT Raipur
+                THINK Lab, real-time voice agents, and Nextronix Robotics Club leadership.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3.5">
-              <a
-                href={profileData.resumePdfUrl}
-                download={profileData.resumeFileName}
-                className="crayon-btn inline-flex items-center gap-2 rounded-lg bg-[#141414] px-6 py-3.5 font-mono text-xs font-bold tracking-wider text-white"
-              >
-                <Download className="h-4 w-4 text-[#F6C846]" />
-                DOWNLOAD RESUME
-              </a>
+              <ResumeDownloadButton variant="resume" label="DOWNLOAD RESUME" />
 
               <button
                 type="button"

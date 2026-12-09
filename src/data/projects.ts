@@ -60,17 +60,17 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "smart-goggles",
     number: "01",
-    title: "Smart Goggles – Blind Vision Assistant",
-    tagline: "Wearable edge computer vision & OCR audio guide for visually impaired navigation",
+    title: "Drishti AI – Blind Vision Assistant / Smart Goggles",
+    tagline: "Wearable edge computer vision & OCR audio guide for visually impaired navigation (2025 – 2026)",
     tier: "flagship",
     categories: ["Computer Vision", "Voice AI", "Robotics & Embedded"],
-    status: "Hardware Prototype",
+    status: "Hardware Prototype · 2025–2026",
     overview:
-      "An assistive wearable vision system built on Raspberry Pi combining real-time YOLO object detection, OpenCV frame preprocessing, optical character recognition (OCR), and speech synthesis to translate visual surroundings into spoken audio cues.",
+      "AI-powered wearable vision assistant for visually impaired users built on Raspberry Pi, combining real-time YOLOv8 object detection, OpenCV preprocessing, optical character recognition (OCR), and audio TTS feedback to describe surroundings.",
     problem:
       "Visually impaired individuals face daily barriers navigating unfamiliar indoor and outdoor spaces, identifying nearby obstacles, and reading printed signage or labels independently without bulky or cloud-dependent hardware.",
     solution:
-      "Engineered a wearable Raspberry Pi vision pipeline that captures live camera frames, runs YOLOv5/YOLOv8 object detection alongside OCR text extraction, filters redundant detections, and delivers concise real-time Text-to-Speech (TTS) audio feedback.",
+      "Engineered a wearable Raspberry Pi vision pipeline that captures live camera frames, runs YOLOv8 object detection alongside OCR text extraction, filters redundant detections, and delivers concise real-time Text-to-Speech (TTS) audio feedback.",
     architecture: [
       {
         layer: "01 / Capture",
@@ -79,7 +79,7 @@ export const projectsData: ProjectItem[] = [
       },
       {
         layer: "02 / Perception",
-        title: "YOLOv5 / YOLOv8 + OCR",
+        title: "YOLOv8 + OCR",
         detail: "Detects obstacles and everyday objects in real time while extracting readable text from signs and documents.",
       },
       {
@@ -89,8 +89,8 @@ export const projectsData: ProjectItem[] = [
       },
       {
         layer: "04 / Output",
-        title: "Offline TTS Audio Feedback",
-        detail: "Converts concise scene summaries and OCR text into clear spoken cues through wearable audio output.",
+        title: "Audio TTS Feedback",
+        detail: "Converts concise scene summaries and OCR text into clear spoken cues to improve environmental awareness.",
       },
     ],
     challenges: [
@@ -98,54 +98,53 @@ export const projectsData: ProjectItem[] = [
       "Preventing repetitive audio clutter so the wearer hears meaningful spatial updates rather than constant frame-by-frame alerts.",
       "Handling variable lighting and motion blur during mobile camera capture before OCR and detection.",
     ],
-    stack: ["Python", "Raspberry Pi", "YOLOv5/YOLOv8", "OpenCV", "OCR", "TTS"],
+    stack: ["Python", "Raspberry Pi", "YOLOv8", "OpenCV", "OCR", "TTS"],
     imagePath: null,
     visualVariant: "smart-goggles",
     githubUrl: null,
     demoUrl: null,
   },
   {
-    slug: "mh2-vecna",
+    slug: "ai-avatar-counsellor",
     number: "02",
-    title: "MH2 / Vecna – AI Desktop Assistant",
-    tagline: "Wake-word multimodal voice assistant bridging Whisper, Ollama, Gemini & LLaVA",
+    title: "AI Avatar Counsellor for Students",
+    tagline: "Real-time AI voice & vision avatar for career, academic, and wellbeing guidance (2025 – 2026)",
     tier: "flagship",
-    categories: ["Generative AI & Agents", "Voice AI"],
-    status: "Active Development",
+    categories: ["Generative AI & Agents", "Voice AI", "Computer Vision"],
+    status: "Built · 2025–2026",
     overview:
-      "A voice-activated multimodal desktop assistant capable of hands-free wake-word detection, natural speech transcription, screen/visual context understanding via LLaVA, hybrid local-and-cloud LLM reasoning (Ollama + Gemini), and spoken responses.",
+      "Real-time AI voice avatar built with LangChain, Pipecat, and OpenCV for student career, academic, and wellbeing guidance—integrating low-latency Pipecat voice pipelines with LangChain conversational memory.",
     problem:
-      "Standard text chat interfaces require constant context switching, while typical voice assistants lack visual screen awareness, flexible local LLM privacy, and extensible developer workflows.",
+      "Students often hesitate or lack immediate access to personalized academic, career, and wellbeing guidance, while text-only chatbots feel impersonal and forget multi-turn context.",
     solution:
-      "Designed a modular Python voice loop integrating wake-word listening, Whisper Speech-to-Text, intelligent routing between local Ollama models and Gemini/LLaVA multimodal models, and responsive TTS output.",
+      "Integrated Pipecat real-time audio pipelines with LangChain memory and OpenCV visual awareness so students can hold natural, context-aware spoken sessions with an interactive AI avatar.",
     architecture: [
       {
-        layer: "01 / Trigger",
-        title: "Wake-Word & Audio Capture",
-        detail: "Continuously monitors microphone stream locally and activates capture cleanly upon wake-word detection.",
+        layer: "01 / Perception",
+        title: "Pipecat Audio + OpenCV",
+        detail: "Streams real-time voice input and camera presence cues into the session pipeline.",
       },
       {
-        layer: "02 / Speech",
-        title: "Whisper STT Engine",
-        detail: "Transcribes spoken commands accurately into structured natural-language queries.",
+        layer: "02 / Memory",
+        title: "LangChain Context",
+        detail: "Maintains structured student profile and multi-turn conversation history across sessions.",
       },
       {
         layer: "03 / Reasoning",
-        title: "Ollama + Gemini + LLaVA",
-        detail: "Routes text and visual/screen context across local Ollama LLMs, Gemini API, and LLaVA multimodal vision.",
+        title: "Guidance Agent",
+        detail: "Generates empathetic, structured academic, career, and wellbeing guidance.",
       },
       {
-        layer: "04 / Response",
-        title: "Action Execution & TTS",
-        detail: "Synthesizes concise spoken replies via Text-to-Speech while executing desktop assistant tasks.",
+        layer: "04 / Avatar",
+        title: "Synchronized Voice Output",
+        detail: "Delivers low-latency spoken responses driven by the Pipecat pipeline.",
       },
     ],
     challenges: [
-      "Minimizing end-to-end turn latency across wake-word capture, Whisper transcription, LLM generation, and TTS playback.",
-      "Coordinating multimodal context payloads cleanly between local models (Ollama/LLaVA) and cloud APIs (Gemini).",
-      "Handling microphone state transitions so assistant speech does not re-trigger wake-word listening.",
+      "Keeping conversational turn latency low across audio streaming, LLM reasoning, and avatar response.",
+      "Preserving long-horizon student context in LangChain memory without drifting off-topic.",
     ],
-    stack: ["Python", "Whisper", "Ollama", "Gemini API", "LLaVA", "TTS"],
+    stack: ["LangChain", "Pipecat", "OpenCV", "Python", "Voice AI"],
     imagePath: null,
     visualVariant: "mh2-vecna",
     githubUrl: null,
@@ -154,17 +153,17 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "find-missing-people",
     number: "03",
-    title: "Find Missing People – AI Surveillance Concept",
-    tagline: "Proposed face-embedding search architecture matching missing-person queries across CCTV streams",
+    title: "Find Missing People – AI-Powered Detection System",
+    tagline: "7th Rank at Lenovo LEAP Hackathon · Face-recognition tracking across CCTV streams (2026)",
     tier: "flagship",
     categories: ["Computer Vision", "Generative AI & Agents"],
-    status: "Concept / In Development",
+    status: "7th Rank · Lenovo LEAP Hackathon 2026",
     overview:
-      "A proposed full-stack computer vision search system designed to index facial embeddings from CCTV video feeds and match reported missing-person photographs with timestamped candidate alerts.",
+      "Face-recognition-based missing person tracking system matching reported identities against CCTV streams using ArcFace facial embeddings, real-time OpenCV detection, Pinecone vector search, and automated last-seen alerts.",
     problem:
       "Manual review of hours of multi-camera CCTV footage during missing-person investigations is slow, error-prone, and severely delays critical early search response.",
     solution:
-      "Architected a decoupled backend pipeline using OpenCV frame sampling, ArcFace facial embeddings, vector similarity indexing, FastAPI endpoints, Redis queuing, PostgreSQL metadata persistence, and a React investigator dashboard.",
+      "Architected a full-stack pipeline using OpenCV frame sampling, ArcFace facial embeddings, Pinecone vector similarity indexing, FastAPI endpoints, PostgreSQL case records, and a React dashboard with automated last-seen alerts.",
     architecture: [
       {
         layer: "01 / Ingestion",
@@ -173,43 +172,206 @@ export const projectsData: ProjectItem[] = [
       },
       {
         layer: "02 / Embeddings",
-        title: "ArcFace Vectorization",
-        detail: "Generates high-dimensional facial embeddings and stores/queries similarity vectors in Pinecone.",
+        title: "ArcFace + Pinecone",
+        detail: "Generates 512-D ArcFace embeddings and queries vector similarity in real time.",
       },
       {
         layer: "03 / Backend",
-        title: "FastAPI + Redis + PostgreSQL",
-        detail: "Coordinates async matching jobs via Redis, persists case records in PostgreSQL, and exposes REST endpoints.",
+        title: "FastAPI + PostgreSQL",
+        detail: "Coordinates matching jobs, stores reported cases, and fires automated last-seen alerts.",
       },
       {
         layer: "04 / Review UI",
         title: "React Operator Dashboard",
-        detail: "Presents ranked candidate matches with camera timestamps for human verification before action.",
+        detail: "Presents ranked candidate matches with camera timestamps for human verification.",
       },
     ],
     challenges: [
       "Maintaining embedding matching reliability across low-resolution surveillance angles, occlusion, and lighting shifts.",
-      "Designing a queue-backed FastAPI + Redis ingestion pipeline capable of processing multiple camera feeds asynchronously.",
-      "Building human-in-the-loop verification thresholds to reduce false-positive matches in sensitive investigations.",
+      "Building fast similarity lookup with low false-positive alert thresholds.",
     ],
-    stack: ["FastAPI", "React", "PostgreSQL", "Redis", "OpenCV", "ArcFace", "Pinecone"],
+    stack: ["Python", "OpenCV", "ArcFace", "FastAPI", "React", "PostgreSQL", "Pinecone"],
     imagePath: null,
     visualVariant: "find-missing",
     githubUrl: null,
     demoUrl: null,
   },
   {
-    slug: "sarus-lab-robot",
+    slug: "livekit-voice-agent",
     number: "04",
+    title: "LiveKit Voice Agent",
+    tagline: "Dockerised WebRTC real-time voice AI agent with Pipecat & ElevenLabs TTS (2025)",
+    tier: "engineering",
+    categories: ["Voice AI", "Generative AI & Agents"],
+    status: "Built & Dockerised · 2025",
+    overview:
+      "Real-time voice AI agent built using WebRTC communication through LiveKit, Pipecat audio pipelines, and ElevenLabs TTS—containerized with Docker for scalable concurrent voice sessions.",
+    problem:
+      "Standard HTTP request/response voice bots suffer from awkward turn pauses and break down under concurrent multi-user audio sessions.",
+    solution:
+      "Connected LiveKit WebRTC rooms with Pipecat streaming audio pipelines and ElevenLabs neural TTS inside Docker containers to support responsive concurrent voice sessions.",
+    architecture: [
+      {
+        layer: "01 / Transport",
+        title: "LiveKit WebRTC",
+        detail: "Handles ultra-low-latency bidirectional audio rooms and concurrent user connections.",
+      },
+      {
+        layer: "02 / Pipeline",
+        title: "Pipecat Audio Graph",
+        detail: "Streams VAD, speech recognition, LLM turns, and interruption handling.",
+      },
+      {
+        layer: "03 / Synthesis",
+        title: "ElevenLabs TTS + Docker",
+        detail: "Streams natural voice audio back over WebRTC inside reproducible Docker containers.",
+      },
+    ],
+    challenges: [
+      "Handling full-duplex voice barge-in/interruptions smoothly over WebRTC.",
+      "Packaging audio workers cleanly in Docker for concurrent session isolation.",
+    ],
+    stack: ["LiveKit", "Pipecat", "ElevenLabs", "Docker", "WebRTC"],
+    imagePath: null,
+    visualVariant: "mh2-vecna",
+    githubUrl: null,
+    demoUrl: null,
+  },
+  {
+    slug: "ai-class-test-checker",
+    number: "05",
+    title: "RAG-Based AI Agent for Automated Test Evaluation",
+    tagline: "Retrieval-augmented AI agent evaluating student answers against reference materials (2025 – 2026)",
+    tier: "engineering",
+    categories: ["Generative AI & Agents", "Automation"],
+    status: "Built · 2025–2026",
+    overview:
+      "Retrieval-augmented AI agent built with LangChain, Python, Vector Databases, and n8n automation to evaluate student answers against reference course materials and generate contextual feedback.",
+    problem:
+      "Grading descriptive class assessments manually consumes significant instructor time and lacks consistent rubric-grounded explanations.",
+    solution:
+      "Combined semantic vector retrieval over reference materials with LangChain LLM assessment and n8n workflow triggers to automate answer checking and structured feedback.",
+    architecture: [
+      {
+        layer: "01 / Retrieval",
+        title: "Vector DB Semantic Search",
+        detail: "Retrieves exact reference passages matching each exam question.",
+      },
+      {
+        layer: "02 / Evaluation",
+        title: "LangChain LLM Agent",
+        detail: "Compares student answers against retrieved ground truth and grading rubrics.",
+      },
+      {
+        layer: "03 / Automation",
+        title: "Feedback & Score Report",
+        detail: "Outputs contextual explanations and automated marks via n8n workflows.",
+      },
+    ],
+    challenges: [
+      "Grounding LLM scoring strictly in retrieved reference material to prevent hallucinated deductions.",
+      "Enforcing structured feedback schemas across varied descriptive answer lengths.",
+    ],
+    stack: ["LangChain", "Python", "RAG", "Vector Database", "LLMs", "n8n"],
+    imagePath: null,
+    visualVariant: "test-checker",
+    githubUrl: null,
+    demoUrl: null,
+  },
+  {
+    slug: "traceflow-ai",
+    number: "06",
+    title: "TraceFlow AI – Graph-Based AML Fraud Detection",
+    tagline: "Presented at CodeNicely Hackathon, Raipur (Aug 2026) · NetworkX + Isolation Forest",
+    tier: "engineering",
+    categories: ["Generative AI & Agents", "Automation"],
+    status: "CodeNicely Hackathon · Aug 2026",
+    overview:
+      "Graph-based Anti-Money Laundering (AML) transaction anomaly detection system combining NetworkX transaction graph topology with Isolation Forest unsupervised anomaly scoring, presented at CodeNicely Hackathon in Raipur.",
+    problem:
+      "Illicit money-laundering rings split transactions across layered accounts and mule networks that evade simple single-transaction threshold rules.",
+    solution:
+      "Constructed directed transaction graphs with NetworkX to extract structural flow features and fed them into Isolation Forest models to flag suspicious cyclical and fan-out laundering patterns.",
+    architecture: [
+      {
+        layer: "01 / Graph",
+        title: "NetworkX Flow Graph",
+        detail: "Models accounts and fund transfers as directed weighted graphs.",
+      },
+      {
+        layer: "02 / Features",
+        title: "Topological Centrality",
+        detail: "Computes cycle, degree, and velocity metrics across multi-hop transfer chains.",
+      },
+      {
+        layer: "03 / Scoring",
+        title: "Isolation Forest Detector",
+        detail: "Ranks anomalous transaction clusters for compliance investigation.",
+      },
+    ],
+    challenges: [
+      "Extracting discriminative multi-hop graph features without flagging legitimate high-volume merchant hubs.",
+      "Designing clear visual traceability for flagged laundering rings during hackathon presentation.",
+    ],
+    stack: ["Python", "NetworkX", "Isolation Forest", "Scikit-learn", "Pandas"],
+    imagePath: null,
+    visualVariant: "find-missing",
+    githubUrl: null,
+    demoUrl: null,
+  },
+  {
+    slug: "mh2-vecna",
+    number: "07",
+    title: "MH2 / Vecna – AI Desktop Assistant",
+    tagline: "Wake-word multimodal voice assistant bridging Whisper, Ollama, Gemini & LLaVA",
+    tier: "engineering",
+    categories: ["Generative AI & Agents", "Voice AI"],
+    status: "Active Development",
+    overview:
+      "A voice-activated multimodal desktop assistant capable of hands-free wake-word detection, Whisper speech transcription, visual screen understanding via LLaVA, hybrid local/cloud LLM reasoning (Ollama + Gemini), and spoken TTS replies.",
+    problem:
+      "Standard text chat interfaces require constant context switching, while typical voice assistants lack screen awareness and local LLM privacy.",
+    solution:
+      "Designed a modular Python voice loop integrating wake-word listening, Whisper STT, routing between local Ollama/LLaVA models and Gemini API, and TTS audio responses.",
+    architecture: [
+      {
+        layer: "01 / Trigger",
+        title: "Wake-Word & Whisper STT",
+        detail: "Monitors microphone locally and transcribes spoken commands.",
+      },
+      {
+        layer: "02 / Reasoning",
+        title: "Ollama + Gemini + LLaVA",
+        detail: "Routes text and screen/visual context across local and cloud models.",
+      },
+      {
+        layer: "03 / Response",
+        title: "Desktop Action & TTS",
+        detail: "Executes assistant commands and speaks concise answers.",
+      },
+    ],
+    challenges: [
+      "Minimizing end-to-end turn latency across wake-word capture, Whisper STT, LLM generation, and TTS.",
+      "Coordinating multimodal context cleanly between local Ollama/LLaVA and Gemini API.",
+    ],
+    stack: ["Python", "Whisper", "Ollama", "Gemini API", "LLaVA", "TTS"],
+    imagePath: null,
+    visualVariant: "mh2-vecna",
+    githubUrl: null,
+    demoUrl: null,
+  },
+  {
+    slug: "sarus-lab-robot",
+    number: "08",
     title: "Sarus – AI Lab Assistant Robot",
     tagline: "Raspberry Pi 4 robotics platform running locally hosted LLMs via Ollama",
     tier: "engineering",
     categories: ["Robotics & Embedded", "Generative AI & Agents"],
     status: "Prototype / Exploration",
     overview:
-      "An intelligent robotics lab assistant built on Raspberry Pi 4 that explores running locally hosted language models via Ollama directly on edge hardware to answer lab queries and assist makers without constant cloud reliance.",
+      "An intelligent robotics lab assistant built on Raspberry Pi 4 that explores running locally hosted language models via Ollama directly on edge hardware to answer lab queries without constant cloud reliance.",
     problem:
-      "Hardware and robotics labs often need quick reference support for pinouts, components, and safety checklists in environments where offline privacy or intermittent connectivity matters.",
+      "Hardware and robotics labs often need quick reference support for pinouts, components, and safety checklists in environments where offline privacy matters.",
     solution:
       "Integrated lightweight local LLM serving with Ollama on Raspberry Pi 4 and Python orchestration to create an interactive physical lab companion.",
     architecture: [
@@ -221,7 +383,7 @@ export const projectsData: ProjectItem[] = [
       {
         layer: "02 / Local LLM",
         title: "Ollama Runtime",
-        detail: "Hosts quantized open-weight language models locally for offline lab reasoning.",
+        detail: "Hosts quantized open-weight language models locally for offline reasoning.",
       },
       {
         layer: "03 / Interface",
@@ -231,7 +393,7 @@ export const projectsData: ProjectItem[] = [
     ],
     challenges: [
       "Managing RAM and CPU thermal headroom when running quantized LLMs locally on Raspberry Pi 4.",
-      "Keeping prompt templates compact so local model inference remains responsive.",
+      "Keeping prompt templates compact so local inference remains responsive.",
     ],
     stack: ["Raspberry Pi 4", "Python", "LLMs", "Ollama"],
     imagePath: null,
@@ -241,7 +403,7 @@ export const projectsData: ProjectItem[] = [
   },
   {
     slug: "voice-controlled-rpi-robot",
-    number: "05",
+    number: "09",
     title: "Voice-Controlled Raspberry Pi Robot",
     tagline: "Spoken-command robotic actuation pipeline on Raspberry Pi",
     tier: "engineering",
@@ -252,7 +414,7 @@ export const projectsData: ProjectItem[] = [
     problem:
       "Controlling mobile hardware platforms typically requires handheld RC transmitters or manual GUI consoles, limiting hands-free operation in lab testing.",
     solution:
-      "Built a speech recognition command parser on Raspberry Pi that validates recognized directional/action intents and translates them into GPIO motor driver signals.",
+      "Built a speech recognition command parser on Raspberry Pi that validates recognized directional intents and translates them into GPIO motor driver signals.",
     architecture: [
       {
         layer: "01 / Audio Input",
@@ -267,7 +429,7 @@ export const projectsData: ProjectItem[] = [
       {
         layer: "03 / Actuation",
         title: "Raspberry Pi GPIO & Motors",
-        detail: "Drives chassis motors smoothly according to validated directional instructions.",
+        detail: "Drives chassis motors smoothly according to validated instructions.",
       },
     ],
     challenges: [
@@ -281,49 +443,8 @@ export const projectsData: ProjectItem[] = [
     demoUrl: null,
   },
   {
-    slug: "ai-class-test-checker",
-    number: "06",
-    title: "AI Class Test Checker Agent",
-    tagline: "Automated n8n + LLM workflow for rubric-guided student answer evaluation",
-    tier: "engineering",
-    categories: ["Automation", "Generative AI & Agents"],
-    status: "Automation Concept",
-    overview:
-      "An AI workflow automation system built with n8n and Large Language Models to evaluate student test responses against structured instructor rubrics and generate feedback.",
-    problem:
-      "Grading descriptive class assessments manually consumes significant instructor time and delays actionable feedback for students.",
-    solution:
-      "Designed an automated n8n agent workflow that ingests submissions, evaluates answers step-by-step against predefined rubric criteria using LLMs, and outputs structured scores and explanations.",
-    architecture: [
-      {
-        layer: "01 / Trigger",
-        title: "n8n Submission Webhook",
-        detail: "Receives student response batches and matching question rubrics.",
-      },
-      {
-        layer: "02 / Evaluation",
-        title: "LLM Grading Agent",
-        detail: "Scores answers against key rubric points and drafts constructive feedback.",
-      },
-      {
-        layer: "03 / Output",
-        title: "Structured Grade Report",
-        detail: "Logs marks, justifications, and flagged edge cases for instructor review.",
-      },
-    ],
-    challenges: [
-      "Enforcing consistent rubric adherence and structured JSON scoring outputs across varied student phrasing.",
-      "Flagging ambiguous or borderline answers for human educator review rather than silent auto-grading.",
-    ],
-    stack: ["n8n", "LLMs", "AI Agents", "Automation"],
-    imagePath: null,
-    visualVariant: "test-checker",
-    githubUrl: null,
-    demoUrl: null,
-  },
-  {
     slug: "ai-youtube-shorts",
-    number: "07",
+    number: "10",
     title: "AI YouTube Shorts Generator",
     tagline: "Automated script-to-voiceover short-form content pipeline using OpenAI API & ElevenLabs",
     tier: "engineering",
@@ -334,7 +455,7 @@ export const projectsData: ProjectItem[] = [
     problem:
       "Producing frequent short-form educational or tech explainer videos requires repetitive scripting, pacing edits, and voiceover recording.",
     solution:
-      "Automated topic-to-script generation via the OpenAI API, followed by expressive voiceover rendering through ElevenLabs and Python media pipeline assembly.",
+      "Automated topic-to-script generation via the OpenAI API, followed by expressive voiceover rendering through ElevenLabs and Python media assembly.",
     architecture: [
       {
         layer: "01 / Scripting",
@@ -353,7 +474,7 @@ export const projectsData: ProjectItem[] = [
       },
     ],
     challenges: [
-      "Prompting concise scripts that fit strict short-form duration limits without losing technical clarity.",
+      "Prompting concise scripts that fit strict short-form duration limits without losing clarity.",
       "Synchronizing generated narration timing cleanly across automated script chunks.",
     ],
     stack: ["OpenAI API", "ElevenLabs", "Python", "Automation"],
@@ -364,7 +485,7 @@ export const projectsData: ProjectItem[] = [
   },
   {
     slug: "line-following-robot",
-    number: "08",
+    number: "11",
     title: "Line-Following Robot",
     tagline: "Autonomous Arduino mobile robot using IR sensor arrays & closed-loop motor control",
     tier: "engineering",
@@ -390,11 +511,11 @@ export const projectsData: ProjectItem[] = [
       {
         layer: "03 / Drive",
         title: "Motor Driver & Chassis",
-        detail: "Executes differential wheel speeds for stable cornering and straight runs.",
+        detail: "Executes differential wheel speeds for stable cornering.",
       },
     ],
     challenges: [
-      "Tuning sensor thresholds and motor PWM response across varying ambient lighting and track curvature.",
+      "Tuning sensor thresholds and motor PWM response across varying ambient lighting.",
       "Preventing overshooting on tight bends through responsive turning states.",
     ],
     stack: ["Arduino", "IR Sensors", "Motor Driver", "Embedded C"],
@@ -405,7 +526,7 @@ export const projectsData: ProjectItem[] = [
   },
   {
     slug: "rc-drone-hybrid",
-    number: "09",
+    number: "12",
     title: "RC-Drone Hybrid Vehicle",
     tagline: "Experimental all-terrain robotics concept combining ground & aerial mobility",
     tier: "engineering",
@@ -414,7 +535,7 @@ export const projectsData: ProjectItem[] = [
     overview:
       "An experimental robotics architecture exploring a hybrid platform that merges remote-controlled ground vehicle traversal with drone-inspired propulsion and embedded electronics.",
     problem:
-      "Conventional ground rovers struggle with steep obstacles while multi-rotor drones consume high battery power during continuous hovering over long missions.",
+      "Conventional ground rovers struggle with steep obstacles while multi-rotor drones consume high battery power during continuous hovering.",
     solution:
       "Explored an all-terrain hybrid frame and embedded control layout combining ground drive efficiency with auxiliary aerial/hybrid actuation concepts.",
     architecture: [
@@ -435,7 +556,7 @@ export const projectsData: ProjectItem[] = [
       },
     ],
     challenges: [
-      "Managing weight-to-thrust trade-offs when combining ground wheels/drive components with aerial rotors.",
+      "Managing weight-to-thrust trade-offs when combining ground drive components with aerial rotors.",
       "Designing safe mode switching and power isolation between ground and flight subsystems.",
     ],
     stack: ["Robotics", "Embedded Systems", "Electronics"],
@@ -445,4 +566,3 @@ export const projectsData: ProjectItem[] = [
     demoUrl: null,
   },
 ];
-

@@ -10,8 +10,7 @@ export interface ProfileData {
   availability: string;
   location: string;
   /**
-   * Drop your photo into `public/images/profile.jpg` and set this to
-   * `"/images/profile.jpg"` to replace the geometric MKS monogram frame.
+   * Uses the extracted transparent front portrait by default inside the circular badge.
    */
   profileImage: string | null;
   resumePdfUrl: string;
@@ -21,6 +20,7 @@ export interface ProfileData {
     institution: string;
     shortInstitution: string;
     department: string;
+    period: string;
     cgpa: string;
     cgpaNote: string;
   };
@@ -30,6 +30,7 @@ export interface ProfileData {
     campus: string;
   };
   contact: {
+    phone: string;
     email: string;
     collegeEmail: string;
     github: string;
@@ -52,32 +53,33 @@ export const profileData: ProfileData = {
   name: "Manoj Kumar Sinha",
   shortName: "Manoj",
   brandMark: "MKS.",
-  title: "Generative AI Developer | AI Agents | Voice AI | Robotics",
-  positioningTags: ["AI Engineer", "Agentic AI", "Voice AI", "Robotics"],
-  heroHeadline: "Building the Future with Generative AI.",
-  heroTagline: "Building Intelligent Systems That Connect AI With The Real World.",
+  title: "Gen AI & Agentic AI Developer | Voice Agents | LLM Automation",
+  positioningTags: ["Gen AI & Agents", "Voice AI (LiveKit/Pipecat)", "Computer Vision", "Robotics"],
+  heroHeadline: "Building Intelligent Systems That Connect AI With The Real World.",
+  heroTagline: "Building production-style Gen AI, real-time voice agents, and computer vision products.",
   heroDescription:
-    "I'm Manoj, a developer passionate about building intelligent applications using Generative AI, Large Language Models, autonomous agents, voice interfaces, and robotics. I enjoy transforming ideas into practical systems that solve real-world problems.",
-  availability: "Open to AI Engineering Internships & Research Collaboration",
+    "B.Tech CSE (Data Science) student building production-style Gen AI and computer vision products: real-time voice agents, RAG-based AI agents, and face-recognition and object-detection systems. Summer Research Fellow at IIT Ropar, former Research Intern at NIT Raipur, and President of Nextronix Robotics Club.",
+  availability: "IIT Ropar Fellow '26 · Ex-NIT Raipur Intern · Open to AI Roles",
   location: "Bhilai, India",
-  profileImage: null,
+  profileImage: "/images/portrait/angle-front.webp",
   resumePdfUrl: "/Manoj_Kumar_Sinha_Resume.pdf",
   resumeFileName: "Manoj_Kumar_Sinha_Resume.pdf",
   education: {
-    degree: "B.Tech (Honors)",
+    degree: "B.Tech (Hons.) CSE — Data Science",
     institution: "Chhattisgarh Swami Vivekanand Technical University (CSVTU), Bhilai",
-    shortInstitution: "CSVTU, Bhilai",
+    shortInstitution: "UTD, CSVTU Bhilai",
     department: "University Teaching Department (UTD)",
-    // Verify against your latest official transcript / resume PDF before publishing
+    period: "2024 – 2028",
     cgpa: "7.86",
-    cgpaNote: "Latest reported CGPA",
+    cgpaNote: "CGPA (5th sem)",
   },
   leadershipRole: {
     role: "President",
     organization: "Nextronix Robotics Club",
-    campus: "CSVTU UTD, Bhilai",
+    campus: "CSVTU UTD, Bhilai (2025 – Present)",
   },
   contact: {
+    phone: "+91-6267835219",
     email: "mksinha77756@gmail.com",
     collegeEmail: "manoj.300012824032@csvtu.ac.in",
     github: "https://github.com/mksinha01",
@@ -86,27 +88,26 @@ export const profileData: ProfileData = {
     linkedinHandle: "linkedin.com/in/mksinnha",
   },
   about: {
-    eyebrow: "02 // ABOUT & ENGINEERING STORY",
-    headline: "From Embedded Hardware & Robotics to Generative AI & Autonomous Agents.",
+    eyebrow: "02 // my story",
+    headline: "From Robotics & Hardware Labs to Research Fellowships & Real-Time Gen AI Systems.",
     paragraphs: [
-      "My engineering path began with hands-on electronics, microcontrollers, and autonomous robots—wiring sensors on Arduino and Raspberry Pi to interact reliably with the physical world. Working close to hardware taught me latency constraints, reliability, and systems thinking from the ground up.",
-      "That foundation naturally led me into Artificial Intelligence and Generative AI. Today, I focus on Large Language Models, LangChain and LangGraph agent workflows, Retrieval-Augmented Generation (RAG), real-time voice pipelines with Whisper and TTS, and edge computer vision with YOLO and OpenCV.",
-      "What excites me most is bridging software intelligence with physical embodiment—whether it is wearable assistive vision for the visually impaired, locally hosted LLM assistants on Raspberry Pi, or multi-step AI automation workflows. Alongside building, I serve as President of the Nextronix Robotics Club at CSVTU UTD, mentoring peers and organizing technical robotics competitions and workshops.",
+      "I am a B.Tech (Hons.) CSE — Data Science student at UTD, CSVTU Bhilai (2024–2028) building practical Generative AI, voice AI, computer vision, and robotics products. My journey started in hardware and embedded systems—wiring sensors on Arduino and Raspberry Pi—which shaped how I engineer reliable low-latency software today.",
+      "In 2026, I was selected as a Summer Research Fellow at Vicharanashala Lab, IIT Ropar (Summership 2026) and worked as a Research Intern at THINK Lab, NIT Raipur—where I built an open-source bioastronautics dataset and designed n8n + Groq (Llama-3.3-70B) literature extraction workflows integrating OpenAlex and Europe PMC.",
+      "Across hackathons and independent builds, I ship real-time voice agents with LiveKit, Pipecat, and ElevenLabs, RAG evaluation agents, assistive vision wearables (Drishti AI / Smart Goggles), and face-recognition surveillance pipelines (7th at Lenovo LEAP Hackathon)—while serving as President of Nextronix Robotics Club and Core Member of Programmers' Paradise.",
     ],
     focusAreas: [
       {
-        title: "Generative AI & Agentic Systems",
-        detail: "LLM orchestration, RAG pipelines, prompt engineering, and autonomous multi-step workflows.",
+        title: "Gen AI & Agentic Workflows",
+        detail: "LangChain, LlamaIndex, LangGraph, RAG, Agno, tool-calling agents & n8n/Groq automation.",
       },
       {
-        title: "Real-Time Voice & Multimodal AI",
-        detail: "Wake-word activation, Whisper STT, vision-language models (LLaVA/Gemini), and low-latency TTS.",
+        title: "Real-Time Voice AI",
+        detail: "WebRTC voice agents built with LiveKit, Pipecat audio pipelines, Whisper STT & ElevenLabs TTS.",
       },
       {
-        title: "Edge Vision & Physical Robotics",
-        detail: "Deploying YOLO, OpenCV, OCR, and local LLMs (Ollama) onto Raspberry Pi and embedded hardware.",
+        title: "Computer Vision & Robotics",
+        detail: "YOLOv8, OpenCV, OCR, ArcFace embeddings, Raspberry Pi, Arduino & embedded prototypes.",
       },
     ],
   },
 };
-

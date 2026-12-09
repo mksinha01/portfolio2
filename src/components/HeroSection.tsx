@@ -1,10 +1,20 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { ArrowUpRight, Bot, Cpu, Download, LayoutGrid } from "lucide-react";
+import { ArrowUpRight, Bot, Cpu, LayoutGrid } from "lucide-react";
 import Image from "next/image";
 import { profileData } from "@/data/profile";
+import { ResumeDownloadButton } from "@/components/ResumeDownloadButton";
+
+const emptySubscribe = () => () => {};
+function useIsMounted() {
+  return useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+}
 
 /**
  * Pixel-block geometric letterforms for "MANOJ" (5x7 grid per glyph).
@@ -50,6 +60,7 @@ function PixelWordmark({ fill }: { fill: string }) {
 }
 
 export function HeroSection() {
+  const mounted = useIsMounted();
   const stageRef = useRef<HTMLDivElement | null>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
 
@@ -198,28 +209,36 @@ export function HeroSection() {
         >
           {/* Top-left parallax sticker pill: MADE THINGS */}
           <motion.div
-            style={{ x: parallaxXSlow, y: parallaxYSlow }}
-            whileHover={{ scale: 1.09, rotate: -2 }}
-            whileTap={{ scale: 0.94 }}
-            initial={{ opacity: 0, y: -14, rotate: -10 }}
-            animate={{ opacity: 1, y: 0, rotate: -7 }}
-            transition={{ duration: 0.5, delay: 0.28 }}
-            className="absolute -top-6 left-2 z-20 hidden cursor-pointer rounded-full border border-white/80 bg-[#B5E5CF] px-4 py-1.5 font-mono text-[11px] font-bold tracking-[0.14em] text-[#141414] shadow-[0_8px_18px_rgba(20,20,20,0.14)] sm:left-4 sm:block"
+            style={mounted ? { x: parallaxXSlow, y: parallaxYSlow } : undefined}
+            className="absolute -top-6 left-2 z-20 hidden sm:left-4 sm:block"
           >
-            MADE THINGS
+            <motion.div
+              whileHover={{ scale: 1.09, rotate: -2 }}
+              whileTap={{ scale: 0.94 }}
+              initial={{ opacity: 0, y: -14, rotate: -10 }}
+              animate={{ opacity: 1, y: 0, rotate: -7 }}
+              transition={{ duration: 0.5, delay: 0.28 }}
+              className="cursor-pointer rounded-full border border-white/80 bg-[#B5E5CF] px-4 py-1.5 font-mono text-[11px] font-bold tracking-[0.14em] text-[#141414] shadow-[0_8px_18px_rgba(20,20,20,0.14)]"
+            >
+              MADE THINGS
+            </motion.div>
           </motion.div>
 
           {/* Top-right parallax sticker pill: SWEAT THE DETAILS */}
           <motion.div
-            style={{ x: parallaxXFast, y: parallaxYFast }}
-            whileHover={{ scale: 1.09, rotate: 2 }}
-            whileTap={{ scale: 0.94 }}
-            initial={{ opacity: 0, y: -14, rotate: 10 }}
-            animate={{ opacity: 1, y: 0, rotate: 7 }}
-            transition={{ duration: 0.5, delay: 0.34 }}
-            className="absolute -top-3 right-1 z-20 hidden cursor-pointer rounded-full border border-[#F6C846]/65 bg-[#152039] px-4 py-1.5 font-mono text-[11px] font-bold tracking-[0.14em] text-white shadow-[0_10px_22px_rgba(20,20,20,0.24)] sm:right-3 sm:block"
+            style={mounted ? { x: parallaxXFast, y: parallaxYFast } : undefined}
+            className="absolute -top-3 right-1 z-20 hidden sm:right-3 sm:block"
           >
-            SWEAT THE DETAILS
+            <motion.div
+              whileHover={{ scale: 1.09, rotate: 2 }}
+              whileTap={{ scale: 0.94 }}
+              initial={{ opacity: 0, y: -14, rotate: 10 }}
+              animate={{ opacity: 1, y: 0, rotate: 7 }}
+              transition={{ duration: 0.5, delay: 0.34 }}
+              className="cursor-pointer rounded-full border border-[#F6C846]/65 bg-[#152039] px-4 py-1.5 font-mono text-[11px] font-bold tracking-[0.14em] text-white shadow-[0_10px_22px_rgba(20,20,20,0.24)]"
+            >
+              SWEAT THE DETAILS
+            </motion.div>
           </motion.div>
 
           {/* Interactive SVG Wordmark + Sketch Frame + Mouse-Driven X-Ray Box */}
@@ -287,7 +306,7 @@ export function HeroSection() {
           {/* Bottom-left yellow sticky note + curved arrow */}
           <div className="mt-3 flex items-center justify-center gap-6 sm:mt-0 sm:block">
             <motion.div
-              style={{ x: parallaxXFast, y: parallaxYSlow }}
+              style={mounted ? { x: parallaxXFast, y: parallaxYSlow } : undefined}
               whileHover={{ scale: 1.07, rotate: 1 }}
               className="flex items-center gap-2 sm:absolute sm:-bottom-10 sm:left-0"
             >
@@ -313,7 +332,7 @@ export function HeroSection() {
 
             {/* Bottom-right mint sticky note + curved arrow */}
             <motion.div
-              style={{ x: parallaxXSlow, y: parallaxYFast }}
+              style={mounted ? { x: parallaxXSlow, y: parallaxYFast } : undefined}
               whileHover={{ scale: 1.07, rotate: -1 }}
               className="flex items-center gap-2 sm:absolute sm:-bottom-10 sm:right-4"
             >
@@ -359,41 +378,50 @@ export function HeroSection() {
         <div className="relative mt-8 flex w-full items-center justify-center">
           {/* Left floating orange-ring circular badge */}
           <motion.div
-            style={{ x: parallaxXSlow, y: parallaxYFast }}
-            animate={{ y: [0, -6, 0] }}
-            transition={{ repeat: Infinity, duration: 4.2, ease: "easeInOut" }}
-            whileHover={{ scale: 1.15, rotate: -10 }}
-            title="Manoj Kumar Sinha — AI & Systems"
-            className="absolute -top-6 left-2 hidden h-16 w-16 cursor-pointer overflow-hidden rounded-full border-[3px] border-[#FF6B35] bg-[#152039] shadow-[3px_3px_0_#141414] md:flex md:items-center md:justify-center lg:left-12"
+            style={mounted ? { x: parallaxXSlow, y: parallaxYFast } : undefined}
+            className="absolute -top-6 left-2 hidden md:block lg:left-12"
           >
-            {profileData.profileImage ? (
-              <Image
-                src={profileData.profileImage}
-                alt={profileData.name}
-                fill
-                className="object-cover"
-              />
-            ) : (
-              <div className="flex flex-col items-center justify-center text-white">
-                <Bot className="h-5 w-5 text-[#F6C846]" />
-                <span className="font-mono text-[9px] font-bold">GEN AI</span>
-              </div>
-            )}
+            <motion.div
+              animate={{ y: [0, -6, 0] }}
+              transition={{ repeat: Infinity, duration: 4.2, ease: "easeInOut" }}
+              whileHover={{ scale: 1.15, rotate: -10 }}
+              title="Manoj Kumar Sinha — AI & Systems"
+              className="relative flex h-16 w-16 cursor-pointer items-center justify-center overflow-hidden rounded-full border-[3px] border-[#FF6B35] bg-[#152039] shadow-[3px_3px_0_#141414]"
+            >
+              {profileData.profileImage ? (
+                <Image
+                  src={profileData.profileImage}
+                  alt={profileData.name}
+                  fill
+                  unoptimized
+                  className="bg-[#FAF9F6] object-cover object-top scale-[1.85] translate-y-2"
+                />
+              ) : (
+                <div className="flex flex-col items-center justify-center text-white">
+                  <Bot className="h-5 w-5 text-[#F6C846]" />
+                  <span className="font-mono text-[9px] font-bold">GEN AI</span>
+                </div>
+              )}
+            </motion.div>
           </motion.div>
 
           {/* Right floating orange-ring circular badge */}
           <motion.div
-            style={{ x: parallaxXFast, y: parallaxYSlow }}
-            animate={{ y: [0, 6, 0] }}
-            transition={{ repeat: Infinity, duration: 4.8, ease: "easeInOut" }}
-            whileHover={{ scale: 1.15, rotate: 10 }}
-            title="Nextronix Robotics Club — CSVTU UTD"
-            className="absolute top-6 right-2 hidden h-16 w-16 cursor-pointer items-center justify-center rounded-full border-[3px] border-[#FF6B35] bg-[#F6C846] text-[#141414] shadow-[3px_3px_0_#141414] md:flex lg:right-12"
+            style={mounted ? { x: parallaxXFast, y: parallaxYSlow } : undefined}
+            className="absolute top-6 right-2 hidden md:block lg:right-12"
           >
-            <div className="flex flex-col items-center justify-center">
-              <Cpu className="h-5 w-5" />
-              <span className="font-mono text-[9px] font-bold">ROBOT</span>
-            </div>
+            <motion.div
+              animate={{ y: [0, 6, 0] }}
+              transition={{ repeat: Infinity, duration: 4.8, ease: "easeInOut" }}
+              whileHover={{ scale: 1.15, rotate: 10 }}
+              title="Nextronix Robotics Club — CSVTU UTD"
+              className="flex h-16 w-16 cursor-pointer items-center justify-center rounded-full border-[3px] border-[#FF6B35] bg-[#F6C846] text-[#141414] shadow-[3px_3px_0_#141414]"
+            >
+              <div className="flex flex-col items-center justify-center">
+                <Cpu className="h-5 w-5" />
+                <span className="font-mono text-[9px] font-bold">ROBOT</span>
+              </div>
+            </motion.div>
           </motion.div>
 
           {/* Main editorial headline with interactive spinning target & flower SVGs */}
@@ -452,8 +480,8 @@ export function HeroSection() {
           className="mt-5 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)] sm:text-base"
         >
           <span className="font-semibold text-[var(--text-primary)]">{profileData.name}</span> —{" "}
-          {profileData.title}. B.Tech (Honors) at CSVTU UTD, Bhilai &amp; President of Nextronix
-          Robotics Club.
+          {profileData.title}. {profileData.education.degree} at{" "}
+          {profileData.education.shortInstitution} ({profileData.education.period}).
         </motion.p>
 
         {/* Action buttons */}
@@ -463,32 +491,27 @@ export function HeroSection() {
           transition={{ duration: 0.45, delay: 0.5 }}
           className="mt-8 flex flex-wrap items-center justify-center gap-3.5"
         >
-          <a
+          <motion.a
             href="#contact"
+            whileTap={{ scale: 0.94 }}
             className="crayon-btn inline-flex items-center gap-3 bg-[#141414] pr-5 pl-2 py-2 font-mono text-xs font-bold tracking-wider text-white"
           >
             <span className="inline-flex h-8 w-8 items-center justify-center bg-[#2563EB] text-white">
               <ArrowUpRight className="h-4 w-4" />
             </span>
             CONTACT ME
-          </a>
+          </motion.a>
 
-          <a
+          <motion.a
             href="#projects"
+            whileTap={{ scale: 0.94 }}
             className="crayon-btn inline-flex items-center gap-2 bg-[#F6C846] px-5 py-3 font-mono text-xs font-bold tracking-wider text-[#141414]"
           >
             <LayoutGrid className="h-4 w-4" />
             CASE STUDIES
-          </a>
+          </motion.a>
 
-          <a
-            href={profileData.resumePdfUrl}
-            download={profileData.resumeFileName}
-            className="crayon-btn inline-flex items-center gap-2 bg-[var(--bg-secondary)] px-5 py-3 font-mono text-xs font-bold tracking-wider text-[var(--text-primary)]"
-          >
-            <Download className="h-4 w-4 text-[#2563EB]" />
-            RESUME PDF
-          </a>
+          <ResumeDownloadButton variant="hero" label="RESUME PDF" />
         </motion.div>
 
         <p className="mt-4 font-mono text-[10px] uppercase tracking-widest text-[var(--text-muted)]">

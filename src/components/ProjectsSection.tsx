@@ -58,38 +58,52 @@ export function ProjectsSection({
           </p>
         </div>
 
-        {/* Filter bar */}
-        <div
-          role="tablist"
-          aria-label="Filter projects by category"
-          className="mt-7 flex flex-wrap gap-2"
-        >
-          {projectCategories.map((category) => {
-            const active = activeCategory === category;
-            return (
-              <button
-                key={category}
-                role="tab"
-                aria-selected={active}
-                type="button"
-                onClick={() => setActiveCategory(category)}
-                className={`crayon-btn relative overflow-hidden rounded-full px-4 py-2 font-mono text-xs font-semibold cursor-pointer ${
-                  active
-                    ? "text-white"
-                    : "bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:bg-[#F6C846] hover:text-[#141414]"
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="project-filter-pill"
-                    transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                    className="absolute inset-0 -z-10 bg-[#141414]"
-                  />
-                )}
-                {category}
-              </button>
-            );
-          })}
+        {/* Filter bar with tactile click pop & live count */}
+        <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
+          <div
+            role="tablist"
+            aria-label="Filter projects by category"
+            className="flex flex-wrap gap-2"
+          >
+            {projectCategories.map((category) => {
+              const active = activeCategory === category;
+              return (
+                <motion.button
+                  key={category}
+                  role="tab"
+                  aria-selected={active}
+                  type="button"
+                  whileHover={{ y: -1 }}
+                  whileTap={{ scale: 0.92 }}
+                  onClick={() => setActiveCategory(category)}
+                  className={`crayon-btn relative overflow-hidden rounded-full px-4 py-2 font-mono text-xs font-semibold cursor-pointer ${
+                    active
+                      ? "text-white"
+                      : "bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:bg-[#F6C846] hover:text-[#141414]"
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="project-filter-pill"
+                      transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                      className="absolute inset-0 -z-10 bg-[#141414]"
+                    />
+                  )}
+                  {category}
+                </motion.button>
+              );
+            })}
+          </div>
+
+          <motion.span
+            key={activeCategory}
+            initial={{ scale: 0.85, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ type: "spring", stiffness: 340, damping: 20 }}
+            className="rounded-md border border-[#141414] bg-[#B5E5CF] px-3 py-1 font-mono text-[11px] font-bold text-[#141414] shadow-[2px_2px_0_#141414]"
+          >
+            {`SHOWING ${filteredProjects.length} ${filteredProjects.length === 1 ? "PROJECT" : "PROJECTS"}`}
+          </motion.span>
         </div>
 
         {/* Tier 1: Flagship Case Studies */}

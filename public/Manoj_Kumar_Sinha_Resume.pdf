@@ -15,114 +15,111 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
 endobj
 6 0 obj
-<< /Length 3762 >>
+<< /Length 3755 >>
 stream
 BT
-/F2 18 Tf
-1 0 0 1 50 760 Tm
+/F2 17 Tf
+1 0 0 1 46 762 Tm
 (MANOJ KUMAR SINHA) Tj
-/F1 10.5 Tf
-1 0 0 1 50 738 Tm
-(Generative AI Developer  |  AI Agents  |  Voice AI  |  Robotics) Tj
-/F1 9 Tf
-1 0 0 1 50 722 Tm
-(India  |  mksinha77756@gmail.com  |  manoj.300012824032@csvtu.ac.in) Tj
-/F1 9 Tf
-1 0 0 1 50 709 Tm
-(GitHub: github.com/mksinha01   |   LinkedIn: linkedin.com/in/mksinnha) Tj
-/F2 11 Tf
-1 0 0 1 50 687 Tm
+/F1 10 Tf
+1 0 0 1 46 742 Tm
+(Gen AI & Agentic AI Developer  |  Voice Agents  |  LLM Automation) Tj
+/F1 8.5 Tf
+1 0 0 1 46 728 Tm
+(+91-6267835219  |  mksinha77756@gmail.com  |  linkedin.com/in/mksinnha  |  github.com/mksinha01) Tj
+/F2 10.5 Tf
+1 0 0 1 46 710 Tm
 (PROFESSIONAL SUMMARY) Tj
-/F1 9.5 Tf
-1 0 0 1 50 672 Tm
-(B.Tech \(Honors\) student at CSVTU UTD, Bhilai and President of Nextronix Robotics Club.) Tj
-/F1 9.5 Tf
-1 0 0 1 50 659 Tm
-(Focused on building intelligent AI systems connecting Large Language Models, autonomous agents,) Tj
-/F1 9.5 Tf
-1 0 0 1 50 646 Tm
-(real-time voice interfaces, computer vision, and embedded robotics hardware.) Tj
-/F2 11 Tf
-1 0 0 1 50 626 Tm
+/F1 9 Tf
+1 0 0 1 46 697 Tm
+(B.Tech CSE \(Data Science\) student building production-style Gen AI and computer vision products:) Tj
+/F1 9 Tf
+1 0 0 1 46 686 Tm
+(real-time voice agents, RAG-based AI agents, and face-recognition/object-detection systems.) Tj
+/F1 9 Tf
+1 0 0 1 46 675 Tm
+(Research fellow at IIT Ropar, former research intern at NIT Raipur, and President of Nextronix.) Tj
+/F2 10.5 Tf
+1 0 0 1 46 658 Tm
 (EDUCATION) Tj
-/F2 9.5 Tf
-1 0 0 1 50 611 Tm
-(B.Tech \(Honors\) - University Teaching Department \(UTD\), CSVTU, Bhilai) Tj
-/F1 9.5 Tf
-1 0 0 1 50 598 Tm
-(Latest Reported CGPA: 7.86  \(Confirm against official transcript\)) Tj
-/F2 11 Tf
-1 0 0 1 50 578 Tm
-(LEADERSHIP & ORGANIZATIONAL EXPERIENCE) Tj
-/F2 9.5 Tf
-1 0 0 1 50 563 Tm
-(President - Nextronix Robotics Club, CSVTU UTD, Bhilai) Tj
-/F1 9.5 Tf
-1 0 0 1 50 550 Tm
-(- Leading the student robotics and IoT community and coordinating technical initiatives.) Tj
-/F1 9.5 Tf
-1 0 0 1 50 538 Tm
-(- Organized Arduino Basics Workshop, RC Car Racing, Robo Hurdle, RoboWar, and hackathons.) Tj
-/F1 9.5 Tf
-1 0 0 1 50 526 Tm
-(- Planned KAUSHALYA 2.0 robotics festival events including Robo Sumo, Robo Soccer, Robo Hurdle.) Tj
-/F2 11 Tf
-1 0 0 1 50 506 Tm
+/F2 9 Tf
+1 0 0 1 46 645 Tm
+(B.Tech \(Hons.\) CSE - Data Science, UTD, CSVTU Bhilai  |  CGPA: 7.86 \(5th sem\)   \(2024 - 2028\)) Tj
+/F2 10.5 Tf
+1 0 0 1 46 628 Tm
+(EXPERIENCE) Tj
+/F2 9 Tf
+1 0 0 1 46 615 Tm
+(Summer Research Fellow - Vicharanashala Lab, IIT Ropar  \(Aug - Sep 2026\)) Tj
+/F1 8.8 Tf
+1 0 0 1 46 604 Tm
+(- Selected for IIT Ropar Summership 2026; pursuing Applied AI & MERN stack + open-source work.) Tj
+/F2 9 Tf
+1 0 0 1 46 590 Tm
+(Research Intern - THINK Lab, NIT Raipur  \(Jul 2026\)) Tj
+/F1 8.8 Tf
+1 0 0 1 46 579 Tm
+(- Built an open-source bioastronautics dataset \(Python, GitHub\) on simulated-microgravity research.) Tj
+/F1 8.8 Tf
+1 0 0 1 46 568 Tm
+(- Designed n8n workflows integrating OpenAlex, Europe PMC & Groq \(Llama-3.3-70B\) APIs.) Tj
+/F2 10.5 Tf
+1 0 0 1 46 551 Tm
+(PROJECTS) Tj
+/F2 9 Tf
+1 0 0 1 46 538 Tm
+(AI Avatar Counsellor for Students - LangChain, Pipecat, OpenCV  \(2025 - 2026\)) Tj
+/F1 8.8 Tf
+1 0 0 1 46 527 Tm
+(- Real-time AI voice avatar for student guidance using Pipecat pipelines & LangChain memory.) Tj
+/F2 9 Tf
+1 0 0 1 46 514 Tm
+(Drishti AI - Blind Vision Assistant / Smart Goggles - Python, RPi, YOLOv8, OpenCV, OCR, TTS) Tj
+/F1 8.8 Tf
+1 0 0 1 46 503 Tm
+(- Wearable vision assistant combining object detection, OCR, and spoken audio feedback.) Tj
+/F2 9 Tf
+1 0 0 1 46 490 Tm
+(Find Missing People - AI-Powered Detection System - Python, OpenCV, ArcFace, FastAPI, React, PostgreSQL, Pinecone) Tj
+/F1 8.8 Tf
+1 0 0 1 46 479 Tm
+(- Matches reported identities against CCTV streams with facial embeddings & last-seen alerts.) Tj
+/F2 9 Tf
+1 0 0 1 46 466 Tm
+(RAG-Based AI Agent for Automated Test Evaluation - LangChain, Python, RAG, Vector DB, LLMs) Tj
+/F1 8.8 Tf
+1 0 0 1 46 455 Tm
+(- Evaluates student answers against reference materials using semantic retrieval & LLM feedback.) Tj
+/F2 9 Tf
+1 0 0 1 46 442 Tm
+(LiveKit Voice Agent - LiveKit, Pipecat, ElevenLabs, Docker, WebRTC  \(2025\)) Tj
+/F1 8.8 Tf
+1 0 0 1 46 431 Tm
+(- Real-time WebRTC voice AI agent containerized with Docker for concurrent voice sessions.) Tj
+/F2 10.5 Tf
+1 0 0 1 46 414 Tm
 (TECHNICAL SKILLS) Tj
-/F1 9.5 Tf
-1 0 0 1 50 491 Tm
-(Programming: Python, JavaScript, HTML, CSS, Embedded C) Tj
-/F1 9.5 Tf
-1 0 0 1 50 479 Tm
-(Generative AI: LLMs, LangChain, LangGraph, RAG, AI Agents, Prompt Engineering) Tj
-/F1 9.5 Tf
-1 0 0 1 50 467 Tm
-(AI/ML & Vision: Machine Learning, Deep Learning, NLP, Computer Vision, YOLO, OpenCV, ArcFace) Tj
-/F1 9.5 Tf
-1 0 0 1 50 455 Tm
-(Voice AI: Whisper, Speech-to-Text, Text-to-Speech, Real-Time Voice Assistants) Tj
-/F1 9.5 Tf
-1 0 0 1 50 443 Tm
-(Backend & Tools: FastAPI, REST APIs, PostgreSQL, Redis, Docker, Ollama, Git, GitHub, n8n, Make.com) Tj
-/F1 9.5 Tf
-1 0 0 1 50 431 Tm
-(Robotics & Hardware: Raspberry Pi, Arduino, ESP32, Embedded Systems, Sensors & Actuators) Tj
-/F2 11 Tf
-1 0 0 1 50 411 Tm
-(SELECTED PROJECTS) Tj
-/F2 9.5 Tf
-1 0 0 1 50 396 Tm
-(1. Smart Goggles - Blind Vision Assistant \(Python, Raspberry Pi, YOLOv5/v8, OpenCV, OCR, TTS\)) Tj
-/F1 9.5 Tf
-1 0 0 1 50 384 Tm
-(   Assistive computer vision hardware providing real-time scene & text audio feedback.) Tj
-/F2 9.5 Tf
-1 0 0 1 50 370 Tm
-(2. MH2 / Vecna - AI Desktop Assistant \(Python, Whisper, Ollama, Gemini, LLaVA, TTS\)) Tj
-/F1 9.5 Tf
-1 0 0 1 50 358 Tm
-(   Wake-word activated multimodal voice assistant combining speech recognition and local/cloud LLMs.) Tj
-/F2 9.5 Tf
-1 0 0 1 50 344 Tm
-(3. Find Missing People - AI Surveillance Concept \(FastAPI, React, PostgreSQL, OpenCV, ArcFace, Redis\)) Tj
-/F1 9.5 Tf
-1 0 0 1 50 332 Tm
-(   Proposed face-embedding search pipeline matching missing-person queries against CCTV streams.) Tj
-/F2 9.5 Tf
-1 0 0 1 50 318 Tm
-(4. Sarus - AI Lab Assistant Robot \(Raspberry Pi 4, Python, Ollama, LLMs\)) Tj
-/F1 9.5 Tf
-1 0 0 1 50 306 Tm
-(   Locally hosted LLM robotics assistant designed for interactive laboratory support.) Tj
-/F1 9.5 Tf
-1 0 0 1 50 292 Tm
-(5. Additional Builds: Voice-Controlled RPi Robot, AI Class Test Checker \(n8n\), AI YouTube Shorts) Tj
-/F1 9.5 Tf
-1 0 0 1 50 280 Tm
-(   Generator \(OpenAI API, ElevenLabs\), Line-Following Robot \(Arduino\), RC-Drone Hybrid Concept.) Tj
-/F1 8 Tf
-1 0 0 1 50 262 Tm
-(Note: Placeholder resume generated from portfolio profile data. Replace with latest signed PDF.) Tj
+/F1 8.8 Tf
+1 0 0 1 46 401 Tm
+(Gen AI & Agents: LangChain, LlamaIndex, RAG, Tool-Calling Agents, Agno, OpenAI/Gemini/Groq, HF, ChromaDB) Tj
+/F1 8.8 Tf
+1 0 0 1 46 390 Tm
+(Voice AI: LiveKit, Pipecat, ElevenLabs, WebRTC, Whisper, Speech Recognition & TTS) Tj
+/F1 8.8 Tf
+1 0 0 1 46 379 Tm
+(Automation & DevOps: n8n, Docker, REST APIs, Slack/Instagram APIs, Git/GitHub, Azure, GCP) Tj
+/F1 8.8 Tf
+1 0 0 1 46 368 Tm
+(ML & Programming: Python, C/C++, PyTorch, TensorFlow, Scikit-learn, OpenCV, Pandas, NumPy, Arduino, RPi) Tj
+/F2 10.5 Tf
+1 0 0 1 46 351 Tm
+(LEADERSHIP & HACKATHONS) Tj
+/F1 8.8 Tf
+1 0 0 1 46 338 Tm
+(- Leadership: President, Nextronix Robotics Club \(2025-Present\), 100+ students; Core Member, Programmers' Paradise.) Tj
+/F1 8.8 Tf
+1 0 0 1 46 327 Tm
+(- Hackathons: 5+ finalist; 7th at Lenovo LEAP Hackathon \(Find Missing People\); TraceFlow AI at CodeNicely \(Aug 2026\).) Tj
 ET
 endstream
 endobj
@@ -138,5 +135,5 @@ xref
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-4210
+4203
 %%EOF

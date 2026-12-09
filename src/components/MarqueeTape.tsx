@@ -4,16 +4,14 @@ import React from "react";
 import { motion } from "framer-motion";
 
 const ITEMS = [
-  "GENERATIVE AI",
-  "AI AGENTS",
-  "VOICE AI",
-  "WHISPER + TTS",
-  "COMPUTER VISION",
-  "YOLOv8 + OCR",
-  "RASPBERRY PI",
-  "LANGGRAPH + RAG",
-  "NEXTRONIX ROBOTICS",
-  "OLLAMA + GEMINI",
+  "IIT ROPAR SUMMER FELLOW '26",
+  "NIT RAIPUR RESEARCH INTERN",
+  "LIVEKIT + PIPECAT VOICE AI",
+  "LANGCHAIN + RAG AGENTS",
+  "DRISHTI AI / SMART GOGGLES",
+  "7TH @ LENOVO LEAP HACKATHON",
+  "TRACEFLOW AI @ CODENICELY",
+  "NEXTRONIX ROBOTICS PRESIDENT",
 ];
 
 export function MarqueeTape() {
@@ -25,7 +23,7 @@ export function MarqueeTape() {
         transition={{
           repeat: Infinity,
           ease: "linear",
-          duration: 24,
+          duration: 28,
         }}
       >
         {[...ITEMS, ...ITEMS].map((item, index) => (
@@ -48,4 +46,3 @@ export function MarqueeTape() {
     </div>
   );
 }
-
