@@ -32,15 +32,15 @@ export interface ProjectItem {
    */
   imagePath: string | null;
   visualVariant:
-    | "smart-goggles"
-    | "mh2-vecna"
-    | "find-missing"
-    | "sarus-robot"
-    | "voice-robot"
-    | "test-checker"
-    | "shorts-gen"
-    | "line-follower"
-    | "rc-drone";
+  | "smart-goggles"
+  | "mh2-vecna"
+  | "find-missing"
+  | "sarus-robot"
+  | "voice-robot"
+  | "test-checker"
+  | "shorts-gen"
+  | "line-follower"
+  | "rc-drone";
   /** Replace `null` with your actual GitHub repository URL when ready */
   githubUrl: string | null;
   /** Replace `null` with your actual live demo or video walkthrough URL when ready */
@@ -101,7 +101,7 @@ export const projectsData: ProjectItem[] = [
     stack: ["Python", "Raspberry Pi", "YOLOv8", "OpenCV", "OCR", "TTS"],
     imagePath: "/images/projects/smart-goggles.jpg",
     visualVariant: "smart-goggles",
-    githubUrl: null,
+    githubUrl: "https://github.com/mksinha01/DRISHTI",
     demoUrl: null,
   },
   {
@@ -147,7 +147,7 @@ export const projectsData: ProjectItem[] = [
     stack: ["LangChain", "Pipecat", "OpenCV", "Python", "Voice AI"],
     imagePath: "/images/projects/ai-avatar-counsellor.jpg",
     visualVariant: "mh2-vecna",
-    githubUrl: null,
+    githubUrl: "https://github.com/mksinha01/AI_AVATAR-XP",
     demoUrl: null,
   },
   {
@@ -193,7 +193,7 @@ export const projectsData: ProjectItem[] = [
     stack: ["Python", "OpenCV", "ArcFace", "FastAPI", "React", "PostgreSQL", "Pinecone"],
     imagePath: "/images/projects/find-missing-people.jpg",
     visualVariant: "find-missing",
-    githubUrl: null,
+    githubUrl: "https://github.com/mksinha01/FIND--MISSING-PEP",
     demoUrl: null,
   },
   {
@@ -234,7 +234,7 @@ export const projectsData: ProjectItem[] = [
     stack: ["LiveKit", "Pipecat", "ElevenLabs", "Docker", "WebRTC"],
     imagePath: "/images/projects/livekit-voice-agent.jpg",
     visualVariant: "mh2-vecna",
-    githubUrl: null,
+    githubUrl: "https://github.com/mksinha01/AI-Voice-Sales-Bot",
     demoUrl: null,
   },
   {
@@ -320,131 +320,8 @@ export const projectsData: ProjectItem[] = [
     demoUrl: null,
   },
   {
-    slug: "mh2-vecna",
-    number: "07",
-    title: "MH2 / Vecna – AI Desktop Assistant",
-    tagline: "Wake-word multimodal voice assistant bridging Whisper, Ollama, Gemini & LLaVA",
-    tier: "engineering",
-    categories: ["Generative AI & Agents", "Voice AI"],
-    status: "Active Development",
-    overview:
-      "A voice-activated multimodal desktop assistant capable of hands-free wake-word detection, Whisper speech transcription, visual screen understanding via LLaVA, hybrid local/cloud LLM reasoning (Ollama + Gemini), and spoken TTS replies.",
-    problem:
-      "Standard text chat interfaces require constant context switching, while typical voice assistants lack screen awareness and local LLM privacy.",
-    solution:
-      "Designed a modular Python voice loop integrating wake-word listening, Whisper STT, routing between local Ollama/LLaVA models and Gemini API, and TTS audio responses.",
-    architecture: [
-      {
-        layer: "01 / Trigger",
-        title: "Wake-Word & Whisper STT",
-        detail: "Monitors microphone locally and transcribes spoken commands.",
-      },
-      {
-        layer: "02 / Reasoning",
-        title: "Ollama + Gemini + LLaVA",
-        detail: "Routes text and screen/visual context across local and cloud models.",
-      },
-      {
-        layer: "03 / Response",
-        title: "Desktop Action & TTS",
-        detail: "Executes assistant commands and speaks concise answers.",
-      },
-    ],
-    challenges: [
-      "Minimizing end-to-end turn latency across wake-word capture, Whisper STT, LLM generation, and TTS.",
-      "Coordinating multimodal context cleanly between local Ollama/LLaVA and Gemini API.",
-    ],
-    stack: ["Python", "Whisper", "Ollama", "Gemini API", "LLaVA", "TTS"],
-    imagePath: "/images/projects/mh2-vecna.jpg",
-    visualVariant: "mh2-vecna",
-    githubUrl: null,
-    demoUrl: null,
-  },
-  {
-    slug: "sarus-lab-robot",
-    number: "08",
-    title: "Sarus – AI Lab Assistant Robot",
-    tagline: "Raspberry Pi 4 robotics platform running locally hosted LLMs via Ollama",
-    tier: "engineering",
-    categories: ["Robotics & Embedded", "Generative AI & Agents"],
-    status: "Prototype / Exploration",
-    overview:
-      "An intelligent robotics lab assistant built on Raspberry Pi 4 that explores running locally hosted language models via Ollama directly on edge hardware to answer lab queries without constant cloud reliance.",
-    problem:
-      "Hardware and robotics labs often need quick reference support for pinouts, components, and safety checklists in environments where offline privacy matters.",
-    solution:
-      "Integrated lightweight local LLM serving with Ollama on Raspberry Pi 4 and Python orchestration to create an interactive physical lab companion.",
-    architecture: [
-      {
-        layer: "01 / Edge Host",
-        title: "Raspberry Pi 4 Compute",
-        detail: "Serves as the self-contained robot controller and local inference host.",
-      },
-      {
-        layer: "02 / Local LLM",
-        title: "Ollama Runtime",
-        detail: "Hosts quantized open-weight language models locally for offline reasoning.",
-      },
-      {
-        layer: "03 / Interface",
-        title: "Python Robot Bridge",
-        detail: "Connects user interaction, prompt context, and hardware state responses.",
-      },
-    ],
-    challenges: [
-      "Managing RAM and CPU thermal headroom when running quantized LLMs locally on Raspberry Pi 4.",
-      "Keeping prompt templates compact so local inference remains responsive.",
-    ],
-    stack: ["Raspberry Pi 4", "Python", "LLMs", "Ollama"],
-    imagePath: "/images/projects/sarus-robot.jpg",
-    visualVariant: "sarus-robot",
-    githubUrl: null,
-    demoUrl: null,
-  },
-  {
-    slug: "voice-controlled-rpi-robot",
-    number: "09",
-    title: "Voice-Controlled Raspberry Pi Robot",
-    tagline: "Spoken-command robotic actuation pipeline on Raspberry Pi",
-    tier: "engineering",
-    categories: ["Voice AI", "Robotics & Embedded"],
-    status: "Hardware Build",
-    overview:
-      "A robotic platform that maps natural spoken voice commands into safe, deterministic hardware movement and motor actuation via Python on Raspberry Pi.",
-    problem:
-      "Controlling mobile hardware platforms typically requires handheld RC transmitters or manual GUI consoles, limiting hands-free operation in lab testing.",
-    solution:
-      "Built a speech recognition command parser on Raspberry Pi that validates recognized directional intents and translates them into GPIO motor driver signals.",
-    architecture: [
-      {
-        layer: "01 / Audio Input",
-        title: "Speech Recognition",
-        detail: "Captures spoken commands and parses core navigation intents.",
-      },
-      {
-        layer: "02 / Command Guard",
-        title: "Python Intent Mapper",
-        detail: "Validates recognized commands against safe movement states and timeouts.",
-      },
-      {
-        layer: "03 / Actuation",
-        title: "Raspberry Pi GPIO & Motors",
-        detail: "Drives chassis motors smoothly according to validated instructions.",
-      },
-    ],
-    challenges: [
-      "Filtering ambient room noise so unintended speech does not trigger motor actuation.",
-      "Implementing clean stop safeguards when command recognition confidence is low.",
-    ],
-    stack: ["Python", "Raspberry Pi", "Speech Recognition", "Robotics"],
-    imagePath: "/images/projects/voice-robot.jpg",
-    visualVariant: "voice-robot",
-    githubUrl: null,
-    demoUrl: null,
-  },
-  {
     slug: "ai-youtube-shorts",
-    number: "10",
+    number: "07",
     title: "AI YouTube Shorts Generator",
     tagline: "Automated script-to-voiceover short-form content pipeline using OpenAI API & ElevenLabs",
     tier: "engineering",
@@ -485,7 +362,7 @@ export const projectsData: ProjectItem[] = [
   },
   {
     slug: "line-following-robot",
-    number: "11",
+    number: "08",
     title: "Line-Following Robot",
     tagline: "Autonomous Arduino mobile robot using IR sensor arrays & closed-loop motor control",
     tier: "engineering",
@@ -521,47 +398,6 @@ export const projectsData: ProjectItem[] = [
     stack: ["Arduino", "IR Sensors", "Motor Driver", "Embedded C"],
     imagePath: "/images/projects/line-follower.jpg",
     visualVariant: "line-follower",
-    githubUrl: null,
-    demoUrl: null,
-  },
-  {
-    slug: "rc-drone-hybrid",
-    number: "12",
-    title: "RC-Drone Hybrid Vehicle",
-    tagline: "Experimental all-terrain robotics concept combining ground & aerial mobility",
-    tier: "engineering",
-    categories: ["Robotics & Embedded"],
-    status: "Experimental Concept",
-    overview:
-      "An experimental robotics architecture exploring a hybrid platform that merges remote-controlled ground vehicle traversal with drone-inspired propulsion and embedded electronics.",
-    problem:
-      "Conventional ground rovers struggle with steep obstacles while multi-rotor drones consume high battery power during continuous hovering.",
-    solution:
-      "Explored an all-terrain hybrid frame and embedded control layout combining ground drive efficiency with auxiliary aerial/hybrid actuation concepts.",
-    architecture: [
-      {
-        layer: "01 / Control",
-        title: "Embedded Flight/Drive Controller",
-        detail: "Coordinates radio receiver channels across ground and aerial actuator modes.",
-      },
-      {
-        layer: "02 / Power",
-        title: "Power Distribution & ESCs",
-        detail: "Balances high-current propulsion demands with chassis drive electronics.",
-      },
-      {
-        layer: "03 / Airframe",
-        title: "Hybrid Mechanical Layout",
-        detail: "Integrates lightweight structural framing for dual-mode mobility exploration.",
-      },
-    ],
-    challenges: [
-      "Managing weight-to-thrust trade-offs when combining ground drive components with aerial rotors.",
-      "Designing safe mode switching and power isolation between ground and flight subsystems.",
-    ],
-    stack: ["Robotics", "Embedded Systems", "Electronics"],
-    imagePath: null,
-    visualVariant: "rc-drone",
     githubUrl: null,
     demoUrl: null,
   },

@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Bookmark, Layers } from "lucide-react";
+import { GithubIcon } from "@/components/BrandIcons";
 import { projectCategories, ProjectCategory, ProjectItem, projectsData } from "@/data/projects";
 import { ProjectVisual } from "@/components/ProjectVisual";
 import { ProjectModal } from "@/components/ProjectModal";
@@ -76,11 +77,10 @@ export function ProjectsSection({
                   whileHover={{ y: -1 }}
                   whileTap={{ scale: 0.92 }}
                   onClick={() => setActiveCategory(category)}
-                  className={`crayon-btn relative z-0 overflow-hidden rounded-full px-4 py-2 font-mono text-xs font-semibold cursor-pointer ${
-                    active
+                  className={`crayon-btn relative z-0 overflow-hidden rounded-full px-4 py-2 font-mono text-xs font-semibold cursor-pointer ${active
                       ? "bg-[#141414] text-white"
                       : "bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:bg-[#F6C846] hover:text-[#141414]"
-                  }`}
+                    }`}
                 >
                   {active && (
                     <motion.span
@@ -144,9 +144,8 @@ export function ProjectsSection({
                     <div>
                       <div className="flex items-center justify-between gap-2">
                         <span
-                          className={`rounded-md border border-[#141414] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#141414] ${
-                            flagshipStickers[idx % flagshipStickers.length]
-                          }`}
+                          className={`rounded-md border border-[#141414] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#141414] ${flagshipStickers[idx % flagshipStickers.length]
+                            }`}
                         >
                           {`${project.number} // FLAGSHIP`}
                         </span>
@@ -175,12 +174,26 @@ export function ProjectsSection({
                         ))}
                       </div>
 
-                      <div className="mt-4 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3.5 font-mono text-xs font-bold text-[var(--text-primary)]">
-                        <span>OPEN CASE STUDY</span>
-                        <ArrowUpRight className="h-4 w-4 text-[#2563EB] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        <div className="mt-4 flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3.5 font-mono text-xs font-bold text-[var(--text-primary)]">
+                          <span className="inline-flex items-center gap-1">
+                            OPEN CASE STUDY
+                            <ArrowUpRight className="h-4 w-4 text-[#2563EB] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                          </span>
+                          {project.githubUrl && (
+                            <a
+                              href={project.githubUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              className="crayon-btn inline-flex items-center gap-1.5 rounded-md bg-[#F6C846] px-2.5 py-1 text-[10px] font-bold text-[#141414]"
+                            >
+                              <GithubIcon className="h-3 w-3" />
+                              REPO
+                            </a>
+                          )}
+                        </div>
                       </div>
                     </div>
-                  </div>
                 </motion.article>
               ))}
             </div>
@@ -250,12 +263,26 @@ export function ProjectsSection({
                           </span>
                         ))}
                       </div>
-                      <div className="mt-4 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3 font-mono text-xs font-bold text-[var(--text-primary)]">
-                        <span>VIEW DETAILS</span>
-                        <ArrowUpRight className="h-3.5 w-3.5 text-[#2563EB]" />
+                        <div className="mt-4 flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3 font-mono text-xs font-bold text-[var(--text-primary)]">
+                          <span className="inline-flex items-center gap-1">
+                            VIEW DETAILS
+                            <ArrowUpRight className="h-3.5 w-3.5 text-[#2563EB]" />
+                          </span>
+                          {project.githubUrl && (
+                            <a
+                              href={project.githubUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              className="crayon-btn inline-flex items-center gap-1.5 rounded-md bg-[#F6C846] px-2.5 py-1 text-[10px] font-bold text-[#141414]"
+                            >
+                              <GithubIcon className="h-3 w-3" />
+                              REPO
+                            </a>
+                          )}
+                        </div>
                       </div>
                     </div>
-                  </div>
                 </motion.article>
               ))}
             </div>
