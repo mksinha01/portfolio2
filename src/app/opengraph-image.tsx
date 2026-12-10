@@ -69,13 +69,13 @@ export default function OpenGraphImage() {
         >
           <div
             style={{
-              fontSize: "64px",
+              fontSize: "60px",
               fontWeight: 800,
               lineHeight: 1.12,
               letterSpacing: "-0.02em",
             }}
           >
-            I build voice AI agents and computer vision systems.
+            I build Generative AI agents, RAG pipelines &amp; vision systems.
           </div>
           <div
             style={{
@@ -90,7 +90,7 @@ export default function OpenGraphImage() {
 
         {/* Bottom Badges */}
         <div style={{ display: "flex", gap: "14px", alignItems: "center" }}>
-          {["LiveKit Voice AI", "TFLite / YOLOv8n", "SCRFD + ArcFace + FAISS", "FastAPI + React"].map(
+          {["Gen AI & LLMs", "AI Agents & RAG", "SCRFD + ArcFace + FAISS", "LiveKit + FastAPI"].map(
             (item) => (
               <div
                 key={item}

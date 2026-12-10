@@ -294,7 +294,7 @@ export function HeroSection() {
               className="flex items-center gap-2 sm:absolute sm:-bottom-10 sm:left-0"
             >
               <span className="inline-block -rotate-2 border border-[#141414]/20 bg-[#F6C846] px-4 py-1.5 font-hand text-xl font-bold text-[#141414] shadow-[0_6px_14px_rgba(20,20,20,0.12)] sm:text-2xl">
-                Voice AI &amp; Vision
+                Gen AI &amp; Agents
               </span>
               <svg width="34" height="30" viewBox="0 0 34 30" fill="none" className="-mt-6 hidden sm:block">
                 <path
@@ -414,7 +414,7 @@ export function HeroSection() {
             transition={{ duration: 0.5, delay: 0.38 }}
             className="max-w-3xl font-[family-name:var(--font-display)] text-3xl font-bold leading-[1.18] tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-[3.35rem]"
           >
-            I build voice AI agents{" "}
+            I build Generative AI{" "}
             <motion.span
               whileHover={{ scale: 1.25, rotate: 90 }}
               transition={{ type: "spring", stiffness: 300, damping: 14 }}
@@ -427,7 +427,7 @@ export function HeroSection() {
                 <circle cx="20" cy="20" r="4" fill="#16A34A" />
               </svg>
             </motion.span>{" "}
-            and computer vision systems.{" "}
+            agents, RAG &amp; vision systems.{" "}
             <motion.span
               animate={{ rotate: 360 }}
               transition={{ repeat: Infinity, duration: 16, ease: "linear" }}

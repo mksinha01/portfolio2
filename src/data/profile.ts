@@ -47,13 +47,13 @@ export const profileData: ProfileData = {
   name: "Manoj Kumar Sinha",
   shortName: "Manoj",
   brandMark: "MKS.",
-  title: "Voice AI Agents & Computer Vision Systems",
-  positioningTags: ["LiveKit Voice AI", "Edge Computer Vision", "RAG & Agents", "Android / Kotlin"],
-  heroHeadline: "I build voice AI agents and computer vision systems.",
+  title: "Generative AI Developer — AI Agents, RAG & Computer Vision",
+  positioningTags: ["Generative AI & LLMs", "AI Agents & RAG", "Computer Vision", "Real-Time Voice AI"],
+  heroHeadline: "I build Generative AI agents, RAG pipelines & vision systems.",
   heroTagline:
     "B.Tech CSE (Data Science), CSVTU Bhilai · IIT Ropar Summership 2026 · Open to 6-month internships",
   heroDescription:
-  "B.Tech CSE (Data Science) student at UTD, CSVTU Bhilai building full-duplex LiveKit voice agents, on-device TensorFlow Lite vision apps, and edge face-recognition pipelines. Completed IIT Ropar's Summership 2026 and Research Internship at NIT Raipur; President of Nextronix Robotics Club.",
+    "B.Tech CSE (Data Science) student at UTD, CSVTU Bhilai building LLM-powered applications, agentic RAG workflows, edge computer vision pipelines, and real-time multimodal voice interfaces. Completed IIT Ropar's Summership 2026 and Research Internship at NIT Raipur; President of Nextronix Robotics Club.",
   availability: "OPEN TO 6-MONTH INTERNSHIPS · IIT ROPAR SUMMERSHIP '26",
   location: "Bhilai, India",
   profileImage: null,
@@ -81,20 +81,20 @@ export const profileData: ProfileData = {
   },
   about: {
     eyebrow: "02 // my story",
-    headline: "From Robotics & Hardware Labs to Voice AI Agents & Edge Computer Vision.",
+    headline: "From Robotics & Hardware Labs to Generative AI, Agents & Edge Computer Vision.",
     paragraphs: [
-      "I am a B.Tech (Hons.) CSE — Data Science student at UTD, CSVTU Bhilai (2024–2028) focused on real-time voice agents, edge computer vision, and practical AI systems. Working close to hardware and Android native services early on shaped how I think about latency, offline fallbacks, and reliability.",
+      "I am a B.Tech (Hons.) CSE — Data Science student at UTD, CSVTU Bhilai (2024–2028) focused on Generative AI, autonomous agents, edge computer vision, and real-time voice interfaces. Working close to hardware and Android native services early on shaped how I think about latency, offline fallbacks, and reliability.",
       "In 2026, I completed IIT Ropar's Summership 2026 as a Summer Research Fellow at Vicharanashala Lab (Applied AI, MERN stack, and open-source work) and served as a Research Intern at THINK Lab, NIT Raipur—where I published an open-source simulated-microgravity bioastronautics dataset and automated literature extraction with n8n, OpenAlex, Europe PMC, and Groq (Llama-3.3-70B).",
-      "My recent builds include Drishti (an Android Kotlin + LiveKit + TFLite YOLOv8n companion for the visually impaired), MindfulU / AI_AVATAR-XP (React + LiveKit + Beyond Presence avatars), FIND-MISSING-PEP (edge SCRFD + ArcFace + ByteTrack + FAISS surveillance, 7th at Lenovo LEAP Hackathon), and an interactive multilingual LiveKit AI Voice Sales Bot—alongside leading Nextronix Robotics Club.",
+      "My recent builds include Drishti (an Android Kotlin + LiveKit + TFLite YOLOv8n companion for the visually impaired), MindfulU / AI_AVATAR-XP (React + LiveKit + Beyond Presence avatars), FIND-MISSING-PEP (edge SCRFD + ArcFace + ByteTrack + FAISS surveillance, 7th at Lenovo LEAP Hackathon), a RAG Test Evaluator, TraceFlow AI, and a multilingual LiveKit AI Voice Sales Bot—alongside leading Nextronix Robotics Club.",
     ],
     focusAreas: [
       {
-        title: "Real-Time Voice AI",
-        detail: "Full-duplex WebRTC agents using LiveKit, Deepgram, Cartesia, Silero VAD, Gemini & Edge TTS.",
+        title: "Generative AI & Agents",
+        detail: "LLM orchestration, RAG pipelines, LangChain, LlamaIndex, Groq, Gemini & tool-calling agents.",
       },
       {
-        title: "Edge Vision & Biometrics",
-        detail: "On-device TFLite (YOLOv8n), SCRFD, ArcFace, ByteTrack, OpenCV & FAISS vector search.",
+        title: "Computer Vision & Voice",
+        detail: "On-device TFLite (YOLOv8n), SCRFD, ArcFace, ByteTrack, FAISS & LiveKit WebRTC agents.",
       },
       {
         title: "Full-Stack & Automation",

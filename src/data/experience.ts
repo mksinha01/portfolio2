@@ -148,9 +148,9 @@ export const achievementsData: AchievementItem[] = [
   {
     id: "cross-domain-builds",
     category: "Engineering Breadth",
-    title: "Voice AI, Edge Vision & Full-Stack Builds",
+    title: "Gen AI Agents, Edge Vision & Full-Stack Builds",
     description:
-      "Shipped projects spanning LiveKit WebRTC voice agents, Android Kotlin + TFLite vision companions, and React + FastAPI + PostgreSQL applications.",
-    tags: ["LiveKit", "TFLite / ArcFace", "FastAPI + React"],
+      "Shipped projects spanning RAG evaluation workflows, multimodal LiveKit WebRTC agents, Android Kotlin + TFLite vision companions, and React + FastAPI + PostgreSQL systems.",
+    tags: ["Gen AI & RAG", "TFLite / ArcFace", "LiveKit + FastAPI"],
   },
 ];
