@@ -6,8 +6,9 @@ import { ArrowUpRight, Code2, Cpu, LayoutGrid } from "lucide-react";
 import Image from "next/image";
 import { profileData } from "@/data/profile";
 import { ResumeDownloadButton } from "@/components/ResumeDownloadButton";
+import { VisitorCounter } from "@/components/VisitorCounter";
 
-const emptySubscribe = () => () => {};
+const emptySubscribe = () => () => { };
 function useIsMounted() {
   return useSyncExternalStore(
     emptySubscribe,
@@ -293,7 +294,7 @@ export function HeroSection() {
               className="flex items-center gap-2 sm:absolute sm:-bottom-10 sm:left-0"
             >
               <span className="inline-block -rotate-2 border border-[#141414]/20 bg-[#F6C846] px-4 py-1.5 font-hand text-xl font-bold text-[#141414] shadow-[0_6px_14px_rgba(20,20,20,0.12)] sm:text-2xl">
-                GenAI &amp; Robotics
+                Voice AI &amp; Vision
               </span>
               <svg width="34" height="30" viewBox="0 0 34 30" fill="none" className="-mt-6 hidden sm:block">
                 <path
@@ -413,7 +414,7 @@ export function HeroSection() {
             transition={{ duration: 0.5, delay: 0.38 }}
             className="max-w-3xl font-[family-name:var(--font-display)] text-3xl font-bold leading-[1.18] tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-[3.35rem]"
           >
-            I build AI systems that{" "}
+            I build voice AI agents{" "}
             <motion.span
               whileHover={{ scale: 1.25, rotate: 90 }}
               transition={{ type: "spring", stiffness: 300, damping: 14 }}
@@ -426,7 +427,7 @@ export function HeroSection() {
                 <circle cx="20" cy="20" r="4" fill="#16A34A" />
               </svg>
             </motion.span>{" "}
-            connect with the real world.{" "}
+            and computer vision systems.{" "}
             <motion.span
               animate={{ rotate: 360 }}
               transition={{ repeat: Infinity, duration: 16, ease: "linear" }}
@@ -461,9 +462,7 @@ export function HeroSection() {
           transition={{ duration: 0.45, delay: 0.45 }}
           className="mt-5 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)] sm:text-base"
         >
-          <span className="font-semibold text-[var(--text-primary)]">{profileData.name}</span> —{" "}
-          {profileData.title}. {profileData.education.degree} at{" "}
-          {profileData.education.shortInstitution} ({profileData.education.period}).
+          {profileData.heroTagline}
         </motion.p>
 
         {/* Action buttons */}
@@ -496,9 +495,12 @@ export function HeroSection() {
           <ResumeDownloadButton variant="hero" label="RESUME PDF" />
         </motion.div>
 
-        <p className="mt-4 font-mono text-[10px] uppercase tracking-widest text-[var(--text-muted)]">
-          Move your cursor anywhere to glide the X-Ray box across &ldquo;MANOJ&rdquo;
-        </p>
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+          <VisitorCounter />
+          <p className="font-mono text-[10px] uppercase tracking-widest text-[var(--text-muted)]">
+            Move cursor across &ldquo;MANOJ&rdquo; to slide the X-Ray box
+          </p>
+        </div>
       </div>
     </section>
   );

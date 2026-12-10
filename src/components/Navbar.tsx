@@ -17,75 +17,67 @@ const navItems = [
   { id: "achievements", label: "MILESTONES", icon: Award },
 ];
 
-interface NavbarProps {
-  onReplayIntro?: () => void;
-}
+  export function Navbar() {
+    const [activeId, setActiveId] = useState<string>("home");
+    const [clickedBar, setClickedBar] = useState<string | null>(null);
+    const [mobileOpen, setMobileOpen] = useState(false);
+    const { theme, toggleTheme } = useTheme();
+    const { scrollYProgress } = useScroll();
+    const scaleX = useSpring(scrollYProgress, { stiffness: 220, damping: 28 });
 
-export function Navbar({ onReplayIntro }: NavbarProps) {
-  const [activeId, setActiveId] = useState<string>("home");
-  const [clickedBar, setClickedBar] = useState<string | null>(null);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const { theme, toggleTheme } = useTheme();
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 220, damping: 28 });
+    useEffect(() => {
+      const allIds = [...navItems.map((i) => i.id), "contact"];
+      const sections = allIds
+        .map((id) => document.getElementById(id))
+        .filter((el): el is HTMLElement => el !== null);
 
-  useEffect(() => {
-    const allIds = [...navItems.map((i) => i.id), "contact"];
-    const sections = allIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
+      if (sections.length === 0) return;
 
-    if (sections.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length > 0 && visible[0].target.id) {
-          setActiveId(visible[0].target.id);
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+          if (visible.length > 0 && visible[0].target.id) {
+            setActiveId(visible[0].target.id);
+          }
+        },
+        {
+          rootMargin: "-25% 0px -58% 0px",
+          threshold: [0.1, 0.25, 0.5],
         }
-      },
-      {
-        rootMargin: "-25% 0px -58% 0px",
-        threshold: [0.1, 0.25, 0.5],
-      }
-    );
+      );
 
-    sections.forEach((sec) => observer.observe(sec));
-    return () => observer.disconnect();
-  }, []);
+      sections.forEach((sec) => observer.observe(sec));
+      return () => observer.disconnect();
+    }, []);
 
-  useEffect(() => {
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileOpen(false);
+    useEffect(() => {
+      const handleKey = (e: KeyboardEvent) => {
+        if (e.key === "Escape") setMobileOpen(false);
+      };
+      window.addEventListener("keydown", handleKey);
+      return () => window.removeEventListener("keydown", handleKey);
+    }, []);
+
+    const handleBarClick = (id: string) => {
+      setActiveId(id);
+      setClickedBar(id);
+      setTimeout(() => setClickedBar(null), 420);
     };
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-  }, []);
 
-  const handleBarClick = (id: string) => {
-    setActiveId(id);
-    setClickedBar(id);
-    setTimeout(() => setClickedBar(null), 420);
-  };
-
-  return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b-[1.5px] border-[var(--border-ink)] bg-[var(--bg-glass)] backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-stretch justify-between px-4 sm:px-6">
-        {/* Left: Pink smiley badge + Crayon segmented tab bar */}
-        <div className="flex items-stretch">
-          <motion.button
-            type="button"
-            onClick={onReplayIntro}
-            whileHover={{ rotate: 18, scale: 1.08 }}
-            whileTap={{ scale: 0.9 }}
-            title="Replay 'Oh, hello!' intro"
-            aria-label="Replay Oh hello intro animation"
-            className="my-auto mr-3 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-[1.5px] border-[#141414] bg-[#FF5D9E] text-white shadow-[2px_2px_0_#141414] cursor-pointer"
-          >
-            <Smile className="h-5 w-5" />
-          </motion.button>
+    return (
+      <header className="fixed inset-x-0 top-0 z-50 border-b-[1.5px] border-[var(--border-ink)] bg-[var(--bg-glass)] backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-7xl items-stretch justify-between px-4 sm:px-6">
+          {/* Left: Pink smiley badge + Crayon segmented tab bar */}
+          <div className="flex items-stretch">
+          <a
+              href="#home"
+              aria-label="Manoj Kumar Sinha Home"
+              className="my-auto mr-3 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-[1.5px] border-[#141414] bg-[#FF5D9E] text-white shadow-[2px_2px_0_#141414] transition-transform hover:scale-105"
+            >
+              <Smile className="h-5 w-5" />
+          </a>
 
           <nav aria-label="Primary Navigation" className="hidden items-stretch lg:flex">
             {navItems.map((item) => {
@@ -98,11 +90,10 @@ export function Navbar({ onReplayIntro }: NavbarProps) {
                   href={`#${item.id}`}
                   onClick={() => handleBarClick(item.id)}
                   whileTap={{ scale: 0.94 }}
-                  className={`relative z-0 flex items-center gap-2 border-r border-[var(--border-subtle)] px-4 font-mono text-xs font-semibold tracking-wider transition-colors first:border-l ${
-                    active
+                  className={`relative z-0 flex items-center gap-2 border-r border-[var(--border-subtle)] px-4 font-mono text-xs font-semibold tracking-wider transition-colors first:border-l ${active
                       ? "text-[#141414]"
                       : "text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
-                  }`}
+                    }`}
                 >
                   {active && (
                     <motion.span
@@ -168,11 +159,10 @@ export function Navbar({ onReplayIntro }: NavbarProps) {
             href="#contact"
             onClick={() => handleBarClick("contact")}
             whileTap={{ scale: 0.94 }}
-            className={`crayon-btn inline-flex items-center gap-2 px-4 py-2 font-mono text-xs font-bold tracking-wider ${
-              activeId === "contact"
+            className={`crayon-btn inline-flex items-center gap-2 px-4 py-2 font-mono text-xs font-bold tracking-wider ${activeId === "contact"
                 ? "bg-[#141414] text-white"
                 : "bg-[var(--bg-secondary)] text-[var(--text-primary)]"
-            }`}
+              }`}
           >
             <Briefcase className="h-3.5 w-3.5 text-[#FF5D9E]" />
             CONTACT
@@ -202,14 +192,15 @@ export function Navbar({ onReplayIntro }: NavbarProps) {
         </div>
       </div>
 
-      {/* Scroll-linked multi-color progress line */}
-      <motion.div
-        style={{ scaleX }}
-        className="h-[3px] w-full origin-left bg-gradient-to-r from-[#FF5D9E] via-[#F6C846] to-[#2563EB]"
-      />
+      {/* Scroll-linked multi-color progress line */ }
+    <motion.div
+      style={{ scaleX }}
+      className="h-[3px] w-full origin-left bg-gradient-to-r from-[#FF5D9E] via-[#F6C846] to-[#2563EB]"
+    />
 
-      {/* Mobile Drawer */}
-      {mobileOpen && (
+    {/* Mobile Drawer */ }
+    {
+      mobileOpen && (
         <div className="border-t-[1.5px] border-[var(--border-ink)] bg-[var(--bg-primary)] px-4 py-4 lg:hidden">
           <nav className="grid grid-cols-2 gap-2" aria-label="Mobile Navigation">
             {navItems.map((item) => {
@@ -223,11 +214,10 @@ export function Navbar({ onReplayIntro }: NavbarProps) {
                     handleBarClick(item.id);
                     setMobileOpen(false);
                   }}
-                  className={`crayon-btn flex items-center gap-2 rounded-lg px-3 py-2.5 font-mono text-xs font-semibold ${
-                    active
+                  className={`crayon-btn flex items-center gap-2 rounded-lg px-3 py-2.5 font-mono text-xs font-semibold ${active
                       ? "bg-[#F6C846] text-[#141414]"
                       : "bg-[var(--bg-secondary)] text-[var(--text-primary)]"
-                  }`}
+                    }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
                   {item.label}
@@ -243,7 +233,8 @@ export function Navbar({ onReplayIntro }: NavbarProps) {
             </a>
           </nav>
         </div>
-      )}
-    </header>
+      )
+    }
+    </header >
   );
-}
+  }

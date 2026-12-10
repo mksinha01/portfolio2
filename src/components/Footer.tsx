@@ -2,6 +2,7 @@ import React from "react";
 import { Mail } from "lucide-react";
 import { profileData } from "@/data/profile";
 import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
+import { VisitorCounter } from "@/components/VisitorCounter";
 
 export function Footer() {
   return (
@@ -15,7 +16,7 @@ export function Footer() {
             </span>
           </p>
           <p className="mt-1 font-mono text-xs text-[var(--text-muted)]">
-            Generative AI Developer · AI Agents · Voice AI · Robotics · CSVTU UTD, Bhilai
+            {profileData.heroTagline}
           </p>
         </div>
 
@@ -30,41 +31,42 @@ export function Footer() {
             CASE STUDY
           </a>
           <a href="#experience" className="hover:underline">
-            LEADERSHIP
+            EXPERIENCE
           </a>
           <a href="#contact" className="hover:underline">
             CONTACT
           </a>
         </div>
 
-        <div className="flex items-center gap-2.5">
-          <a
-            href={profileData.contact.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            className="crayon-btn inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#FF5D9E] text-white"
-          >
-            <GithubIcon className="h-4 w-4" />
-          </a>
-          <a
-            href={profileData.contact.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className="crayon-btn inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#F6C846] text-[#141414]"
-          >
-            <LinkedinIcon className="h-4 w-4" />
-          </a>
-          <a
-            href={`mailto:${profileData.contact.email}`}
-            aria-label="Email Manoj"
-            className="crayon-btn inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#B5E5CF] text-[#141414]"
-          >
-            <Mail className="h-4 w-4" />
-          </a>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <VisitorCounter />
+            <a
+              href={profileData.contact.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="crayon-btn inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#FF5D9E] text-white"
+            >
+              <GithubIcon className="h-4 w-4" />
+            </a>
+            <a
+              href={profileData.contact.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="crayon-btn inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#F6C846] text-[#141414]"
+            >
+              <LinkedinIcon className="h-4 w-4" />
+            </a>
+            <a
+              href={`mailto:${profileData.contact.email}`}
+              aria-label="Email Manoj"
+              className="crayon-btn inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#B5E5CF] text-[#141414]"
+            >
+              <Mail className="h-4 w-4" />
+            </a>
+          </div>
         </div>
-      </div>
     </footer>
   );
 }

@@ -7,6 +7,10 @@ export interface TimelineItem {
   badgeColor: string;
   summary: string;
   highlights: string[];
+  link?: {
+    label: string;
+    url: string;
+  };
   events?: {
     name: string;
     detail: string;
@@ -31,11 +35,11 @@ export const experienceTimeline: TimelineItem[] = [
     location: "IIT Ropar (Summership 2026)",
     badgeColor: "bg-[#BAE6FD]",
     summary:
-      "Selected for IIT Ropar's Summership 2026 at Vicharanashala Lab—combining Applied AI research coursework, full-stack MERN engineering, and open-source project contributions.",
+    "Selected for IIT Ropar's Summership 2026 at Vicharanashala Lab—completed coursework in Applied AI and the MERN stack while contributing to an open-source project.",
     highlights: [
       "Selected for IIT Ropar's competitive Summership 2026 cohort.",
-      "Pursued Applied AI and MERN stack engineering coursework at Vicharanashala Lab.",
-      "Contributed directly to an active open-source research/engineering codebase.",
+      "Completed Applied AI and MERN stack engineering coursework at Vicharanashala Lab.",
+      "Contributed to an open-source project during the fellowship.",
     ],
   },
   {
@@ -48,9 +52,13 @@ export const experienceTimeline: TimelineItem[] = [
     summary:
       "Conducted research automation and dataset engineering at THINK Lab, NIT Raipur—building an open-source bioastronautics dataset and automated LLM literature extraction pipelines.",
     highlights: [
-      "Built an open-source bioastronautics dataset (Python, GitHub) from a systematic review of simulated-microgravity research.",
+      "Built an open-source bioastronautics dataset (Python, GitHub) from a systematic review of simulated-microgravity and RPM research.",
       "Designed n8n workflows integrating OpenAlex, Europe PMC, and Groq (Llama-3.3-70B) APIs to automate literature discovery and structured data extraction.",
     ],
+    link: {
+      label: "View BioAstronautics-Dataset on GitHub",
+      url: "https://github.com/mksinha01/BioAstronautics-Dataset",
+    },
   },
   {
     id: "nextronix-president",
@@ -60,7 +68,7 @@ export const experienceTimeline: TimelineItem[] = [
     location: "CSVTU UTD, Bhilai",
     badgeColor: "bg-[#F6C846]",
     summary:
-      "Leading the student robotics and IoT community at CSVTU UTD—running hands-on workshops for 100+ students, mentoring hardware/AI builds, and organizing large-scale robotics competitions.",
+    "Leading the student robotics and IoT community at CSVTU UTD—running hands-on workshops for 100+ students, mentoring hardware/AI builds, and organizing campus competitions.",
     highlights: [
       "Led technical workshops for 100+ students and organized campus hackathons.",
       "Serving as Core Member at Programmers' Paradise alongside leading Nextronix Robotics Club.",
@@ -93,7 +101,7 @@ export const achievementsData: AchievementItem[] = [
     category: "Research Fellowship",
     title: "Summer Research Fellow — IIT Ropar (2026)",
     description:
-      "Selected for IIT Ropar's Summership 2026 at Vicharanashala Lab, advancing Applied AI, MERN development, and open-source contributions.",
+    "Selected for IIT Ropar's Summership 2026 at Vicharanashala Lab; completed Applied AI and MERN coursework and contributed to open-source work.",
     tags: ["IIT Ropar", "Vicharanashala Lab", "Applied AI"],
   },
   {
@@ -101,15 +109,15 @@ export const achievementsData: AchievementItem[] = [
     category: "Research Internship",
     title: "Research Intern — THINK Lab, NIT Raipur (Jul 2026)",
     description:
-      "Built an open-source simulated-microgravity bioastronautics dataset in Python and automated academic literature extraction with n8n + Groq Llama-3.3-70B.",
-    tags: ["NIT Raipur", "Bioastronautics", "Groq + n8n"],
+    "Published an open-source simulated-microgravity bioastronautics dataset in Python and automated academic literature extraction with n8n + Groq Llama-3.3-70B.",
+    tags: ["NIT Raipur", "BioAstronautics-Dataset", "Groq + n8n"],
   },
   {
     id: "lenovo-leap-hackathon",
     category: "Hackathon Award",
     title: "7th Rank — Lenovo LEAP Hackathon (5+ Finalist)",
     description:
-      "Finalist in 5+ hackathons and ranked 7th at Lenovo LEAP Hackathon with Find Missing People—an AI-powered face-recognition detection system.",
+    "Finalist in 5+ hackathons and ranked 7th at Lenovo LEAP Hackathon with FIND-MISSING-PEP—an edge SCRFD + ArcFace + FAISS missing-person detection system.",
     tags: ["7th Rank", "Lenovo LEAP", "5+ Finalist"],
     image: "/images/achievements/lenovo-leap.jpg",
   },
@@ -132,9 +140,9 @@ export const achievementsData: AchievementItem[] = [
   {
     id: "cross-domain-builds",
     category: "Engineering Breadth",
-    title: "12+ AI, Voice, Vision & Robotics Projects",
+    title: "Voice AI, Edge Vision & Full-Stack Builds",
     description:
-      "Shipped end-to-end systems spanning WebRTC voice agents (LiveKit/Pipecat), RAG agents, Drishti AI / Smart Goggles, and embedded hardware.",
-    tags: ["Voice AI", "RAG Agents", "Robotics"],
+    "Shipped projects spanning LiveKit WebRTC voice agents, Android Kotlin + TFLite vision companions, and React + FastAPI + PostgreSQL applications.",
+    tags: ["LiveKit", "TFLite / ArcFace", "FastAPI + React"],
   },
 ];

@@ -83,7 +83,7 @@ export function AboutSection() {
                   </div>
                 </div>
                 <span className="rounded-md border border-[#141414] bg-[#B5E5CF] px-2.5 py-1 font-mono text-xs font-bold text-[#141414]">
-                  CGPA {profileData.education.cgpa} (5th sem)
+                  {profileData.education.period}
                 </span>
               </div>
 
@@ -98,12 +98,6 @@ export function AboutSection() {
                   <span className="font-mono text-xs text-[var(--text-muted)]">Department</span>
                   <span className="text-right font-medium text-[var(--text-primary)]">
                     {profileData.education.department}
-                  </span>
-                </div>
-                <div className="flex items-start justify-between gap-4">
-                  <span className="font-mono text-xs text-[var(--text-muted)]">Batch</span>
-                  <span className="text-right font-medium text-[var(--text-primary)]">
-                    {profileData.education.period}
                   </span>
                 </div>
                 <div className="flex items-start justify-between gap-4">

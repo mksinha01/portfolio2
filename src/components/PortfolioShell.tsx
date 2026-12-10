@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { IntroSplash } from "@/components/IntroSplash";
 import { CreativeCursorFX } from "@/components/CreativeCursorFX";
 import { MarqueeTape } from "@/components/MarqueeTape";
 import { Navbar } from "@/components/Navbar";
@@ -16,7 +15,6 @@ import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
 
 export function PortfolioShell() {
-  const [showIntro, setShowIntro] = useState(true);
   const [selectedProjectSlug, setSelectedProjectSlug] = useState<string | null>(null);
 
   const handleOpenProjectFromSkill = (slug: string) => {
@@ -30,8 +28,7 @@ export function PortfolioShell() {
   return (
     <div className="relative min-h-screen bg-ruled-paper">
       <CreativeCursorFX />
-      <IntroSplash visible={showIntro} onFinish={() => setShowIntro(false)} />
-      <Navbar onReplayIntro={() => setShowIntro(true)} />
+      <Navbar />
       <main>
         <HeroSection />
         <MarqueeTape />

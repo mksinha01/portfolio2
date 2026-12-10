@@ -26,27 +26,34 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
-  title: "Manoj Kumar Sinha — Generative AI Developer | AI Agents | Voice AI | Robotics",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://manojsinha.cv"),
+  title: "Manoj Kumar Sinha — Voice AI Agents & Computer Vision Systems",
   description:
-    "Creative technical portfolio of Manoj Kumar Sinha (B.Tech Honors, CSVTU UTD Bhilai; President, Nextronix Robotics Club). Building Generative AI systems, autonomous agents, voice AI, computer vision, and robotics.",
+  "B.Tech CSE (Data Science), CSVTU Bhilai · IIT Ropar Summership 2026 · Open to 6-month internships. Building LiveKit voice AI agents, on-device TFLite vision, and edge face-recognition systems.",
   keywords: [
     "Manoj Kumar Sinha",
-    "Generative AI Developer",
-    "AI Agents",
-    "Voice AI",
-    "Robotics",
-    "LangGraph",
-    "RAG",
+    "Voice AI Agents",
     "Computer Vision",
-    "CSVTU",
+    "LiveKit",
+    "TensorFlow Lite",
+    "ArcFace",
+    "FAISS",
+    "CSVTU Bhilai",
+    "IIT Ropar",
     "Nextronix Robotics Club",
   ],
   authors: [{ name: "Manoj Kumar Sinha", url: "https://github.com/mksinha01" }],
   openGraph: {
-    title: "Manoj Kumar Sinha — Generative AI Developer | AI Agents | Voice AI | Robotics",
+    title: "Manoj Kumar Sinha — Voice AI Agents & Computer Vision Systems",
     description:
-      "I build intelligent AI systems that connect Large Language Models, autonomous agents, voice interfaces, and real-world hardware.",
+    "B.Tech CSE (Data Science), CSVTU Bhilai · IIT Ropar Summership 2026 · Open to 6-month internships.",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Manoj Kumar Sinha — Voice AI Agents & Computer Vision Systems",
+    description:
+      "B.Tech CSE (Data Science), CSVTU Bhilai · IIT Ropar Summership 2026 · Open to 6-month internships.",
   },
 };
 

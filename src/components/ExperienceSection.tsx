@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Calendar, CheckCircle2, Cpu, Users } from "lucide-react";
+import { Calendar, CheckCircle2, Cpu, ExternalLink, Users } from "lucide-react";
 import { experienceTimeline } from "@/data/experience";
 
 export function ExperienceSection() {
@@ -59,6 +59,18 @@ export function ExperienceSection() {
                       </li>
                     ))}
                   </ul>
+
+                  {item.link && (
+                    <a
+                      href={item.link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="crayon-btn mt-5 inline-flex items-center gap-2 rounded-lg bg-[#B5E5CF] px-4 py-2 font-mono text-xs font-bold text-[#141414]"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" />
+                      {item.link.label}
+                    </a>
+                  )}
                 </div>
 
                 {/* Optional right events block */}

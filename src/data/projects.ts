@@ -20,85 +20,77 @@ export interface ProjectItem {
   tier: "flagship" | "engineering";
   categories: Exclude<ProjectCategory, "All">[];
   status: string;
+  metricHighlight?: string;
   overview: string;
   problem: string;
   solution: string;
   architecture: ArchitectureStep[];
   challenges: string[];
   stack: string[];
-  /**
-   * Drop a real screenshot at `public/images/projects/<slug>.png` and set
-   * `imagePath: "/images/projects/<slug>.png"` to override the SVG schematic.
-   */
   imagePath: string | null;
   visualVariant:
-  | "smart-goggles"
+    | "smart-goggles"
   | "mh2-vecna"
   | "find-missing"
-  | "sarus-robot"
-  | "voice-robot"
   | "test-checker"
   | "shorts-gen"
-  | "line-follower"
-  | "rc-drone";
-  /** Replace `null` with your actual GitHub repository URL when ready */
-  githubUrl: string | null;
-  /** Replace `null` with your actual live demo or video walkthrough URL when ready */
-  demoUrl: string | null;
+  | "line-follower";
+githubUrl: string | null;
+demoUrl: string | null;
 }
 
 export const projectCategories: ProjectCategory[] = [
   "All",
-  "Generative AI & Agents",
   "Voice AI",
   "Computer Vision",
-  "Robotics & Embedded",
+  "Generative AI & Agents",
   "Automation",
+  "Robotics & Embedded",
 ];
 
 export const projectsData: ProjectItem[] = [
   {
     slug: "smart-goggles",
     number: "01",
-    title: "Drishti AI – Blind Vision Assistant / Smart Goggles",
-    tagline: "Wearable edge computer vision & OCR audio guide for visually impaired navigation (2025 – 2026)",
+    title: "Drishti AI – Voice & Vision Companion",
+    tagline: "Android Kotlin + LiveKit Voice Agent + On-device TFLite YOLOv8n & optional ESP32-CAM streaming",
     tier: "flagship",
     categories: ["Computer Vision", "Voice AI", "Robotics & Embedded"],
-    status: "Hardware Prototype · 2025–2026",
+    status: "Android + Edge Repo · 2025–2026",
+    metricHighlight: "24/7 Foreground Service · Offline LocalTTS Safety Alerts",
     overview:
-      "AI-powered wearable vision assistant for visually impaired users built on Raspberry Pi, combining real-time YOLOv8 object detection, OpenCV preprocessing, optical character recognition (OCR), and audio TTS feedback to describe surroundings.",
+    "A voice-first assistive companion for visually impaired users built as an Android Native (Kotlin) foreground service paired with a LiveKit Voice Agent, on-device TensorFlow Lite (YOLOv8n) obstacle detection, OCR reading mode, FallDetector, and optional ESP32-CAM Wi-Fi MJPEG streaming.",
     problem:
-      "Visually impaired individuals face daily barriers navigating unfamiliar indoor and outdoor spaces, identifying nearby obstacles, and reading printed signage or labels independently without bulky or cloud-dependent hardware.",
+    "Visually impaired individuals need continuous obstacle awareness, scene Q&A, navigation cues, and printed text reading without relying purely on heavy cloud round-trips or manual screen taps.",
     solution:
-      "Engineered a wearable Raspberry Pi vision pipeline that captures live camera frames, runs YOLOv8 object detection alongside OCR text extraction, filters redundant detections, and delivers concise real-time Text-to-Speech (TTS) audio feedback.",
+    "Built an Android Kotlin client with CameraX / ESP32-CAM MJPEG ingestion, on-device TFLite YOLOv8n detection + LocalTTS for immediate offline safety alerts, and a LiveKit WebRTC agent (`livekit-agents` with OpenAI, Sarvam, Silero, Google, and Groq plugins) for conversational scene Q&A and navigation.",
     architecture: [
       {
         layer: "01 / Capture",
-        title: "Camera Module + OpenCV",
-        detail: "Captures live wearer POV frames with adaptive resizing and frame-rate throttling for edge thermal stability.",
+        title: "CameraX / ESP32-CAM MJPEG",
+        detail: "Streams phone camera frames or optional ESP32-CAM Wi-Fi hotspot video into the Android service.",
       },
       {
-        layer: "02 / Perception",
-        title: "YOLOv8 + OCR",
-        detail: "Detects obstacles and everyday objects in real time while extracting readable text from signs and documents.",
+        layer: "02 / Edge Vision",
+        title: "TFLite (YOLOv8n) + OCR",
+        detail: "Runs on-device obstacle detection and text reading directly on Android with low-latency offline LocalTTS.",
       },
       {
-        layer: "03 / Filtering",
-        title: "Scene Priority Logic",
-        detail: "Deduplicates repeated detections and prioritizes urgent proximity objects before spoken narration.",
+        layer: "03 / Voice Agent",
+        title: "LiveKit + Sarvam / Gemini / Groq",
+        detail: "WebRTC voice channel handles conversational scene Q&A, navigation state switching, and multi-language queries.",
       },
       {
-        layer: "04 / Output",
-        title: "Audio TTS Feedback",
-        detail: "Converts concise scene summaries and OCR text into clear spoken cues to improve environmental awareness.",
+        layer: "04 / Safety",
+        title: "FallDetector & AlertSender",
+        detail: "Monitors fall triggers and dispatches location emergency alerts via SMS, WhatsApp, or Call.",
       },
     ],
     challenges: [
-      "Balancing inference latency and memory constraints while running computer vision models on Raspberry Pi edge hardware.",
-      "Preventing repetitive audio clutter so the wearer hears meaningful spatial updates rather than constant frame-by-frame alerts.",
-      "Handling variable lighting and motion blur during mobile camera capture before OCR and detection.",
+      "Splitting urgent offline safety narration (LocalTTS + TFLite) from conversational WebRTC voice turns so obstacles are announced without cloud delay.",
+      "Managing Android foreground service lifecycle, mode switching (Assistive, Navigation, Reading), and optional ESP32-CAM MJPEG streams cleanly.",
     ],
-    stack: ["Python", "Raspberry Pi", "YOLOv8", "OpenCV", "OCR", "TTS"],
+    stack: ["Kotlin (Android)", "LiveKit Agents", "TensorFlow Lite", "YOLOv8n", "ESP32-CAM", "Sarvam / Gemini / Groq"],
     imagePath: "/images/projects/smart-goggles.jpg",
     visualVariant: "smart-goggles",
     githubUrl: "https://github.com/mksinha01/DRISHTI",
@@ -107,90 +99,92 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "ai-avatar-counsellor",
     number: "02",
-    title: "AI Avatar Counsellor for Students",
-    tagline: "Real-time AI voice & vision avatar for career, academic, and wellbeing guidance (2025 – 2026)",
+    title: "AI Avatar Counsellor (MindfulU)",
+    tagline: "Interactive student wellness & career counseling platform with LiveKit WebRTC & Beyond Presence avatars",
     tier: "flagship",
-    categories: ["Generative AI & Agents", "Voice AI", "Computer Vision"],
-    status: "Built · 2025–2026",
+    categories: ["Voice AI", "Generative AI & Agents"],
+    status: "Live Demo · 2025–2026",
+    metricHighlight: "Sub-second LiveKit WebRTC Audio & Video Streaming",
     overview:
-      "Real-time AI voice avatar built with LangChain, Pipecat, and OpenCV for student career, academic, and wellbeing guidance—integrating low-latency Pipecat voice pipelines with LangChain conversational memory.",
+    "Full-stack student counseling and wellness web platform built with React 18, TypeScript, Vite, Tailwind CSS, and shadcn/ui—connecting students to interactive 3D/video counselor personas powered by LiveKit WebRTC, Beyond Presence avatars, Firebase Auth, and n8n workflow automation.",
     problem:
-      "Students often hesitate or lack immediate access to personalized academic, career, and wellbeing guidance, while text-only chatbots feel impersonal and forget multi-turn context.",
+    "Over 80% of struggling students hesitate to visit campus counseling centers due to stigma and scheduling friction, while plain text chatbots feel impersonal during sensitive discussions.",
     solution:
-      "Integrated Pipecat real-time audio pipelines with LangChain memory and OpenCV visual awareness so students can hold natural, context-aware spoken sessions with an interactive AI avatar.",
+    "Built a browser-based counseling portal featuring specialized AI counselor personas over LiveKit WebRTC and Beyond Presence interactive avatars, backed by Firebase Authentication, React Query state management, and n8n automation.",
     architecture: [
       {
-        layer: "01 / Perception",
-        title: "Pipecat Audio + OpenCV",
-        detail: "Streams real-time voice input and camera presence cues into the session pipeline.",
+        layer: "01 / Frontend",
+        title: "React 18 + TypeScript + shadcn/ui",
+        detail: "Responsive Vite + Tailwind web app with persona selection and session controls.",
       },
       {
-        layer: "02 / Memory",
-        title: "LangChain Context",
-        detail: "Maintains structured student profile and multi-turn conversation history across sessions.",
+        layer: "02 / Auth",
+        title: "Firebase Auth",
+        detail: "Manages private student sign-in and session access boundaries.",
       },
       {
-        layer: "03 / Reasoning",
-        title: "Guidance Agent",
-        detail: "Generates empathetic, structured academic, career, and wellbeing guidance.",
+        layer: "03 / Avatar RTC",
+        title: "LiveKit + Beyond Presence",
+        detail: "Delivers sub-second bidirectional WebRTC audio and interactive video avatar rendering.",
       },
       {
-        layer: "04 / Avatar",
-        title: "Synchronized Voice Output",
-        detail: "Delivers low-latency spoken responses driven by the Pipecat pipeline.",
+        layer: "04 / Workflows",
+        title: "n8n Automation",
+        detail: "Handles ephemeral session lifecycle triggers without storing raw video/audio on disk.",
       },
     ],
     challenges: [
-      "Keeping conversational turn latency low across audio streaming, LLM reasoning, and avatar response.",
-      "Preserving long-horizon student context in LangChain memory without drifting off-topic.",
+      "Synchronizing LiveKit WebRTC media tracks cleanly with Beyond Presence avatar state inside React.",
+      "Designing ephemeral stream processing and ethical guardrails for sensitive student wellbeing conversations.",
     ],
-    stack: ["LangChain", "Pipecat", "OpenCV", "Python", "Voice AI"],
+    stack: ["React 18", "TypeScript", "Vite", "Tailwind CSS", "shadcn/ui", "LiveKit", "Beyond Presence", "Firebase", "n8n"],
     imagePath: "/images/projects/ai-avatar-counsellor.jpg",
     visualVariant: "mh2-vecna",
     githubUrl: "https://github.com/mksinha01/AI_AVATAR-XP",
-    demoUrl: null,
+    demoUrl: "https://ai-avatar-xp.vercel.app",
   },
   {
     slug: "find-missing-people",
     number: "03",
-    title: "Find Missing People – AI-Powered Detection System",
-    tagline: "7th Rank at Lenovo LEAP Hackathon · Face-recognition tracking across CCTV streams (2026)",
+    title: "Find Missing People (FIND-MISSING-PEP)",
+    tagline: "Edge-native missing-person CCTV detection using SCRFD, ArcFace, ByteTrack & FAISS (7th Rank, Lenovo LEAP)",
     tier: "flagship",
     categories: ["Computer Vision", "Generative AI & Agents"],
     status: "7th Rank · Lenovo LEAP Hackathon 2026",
+    metricHighlight: "Microsecond FAISS IndexFlatIP Lookup · M-of-N Temporal Verification",
     overview:
-      "Face-recognition-based missing person tracking system matching reported identities against CCTV streams using ArcFace facial embeddings, real-time OpenCV detection, Pinecone vector search, and automated last-seen alerts.",
+    "Edge-native missing-person detection and CCTV surveillance network deploying SCRFD face detection, ArcFace embeddings, and ByteTrack tracking on edge nodes—paired with FAISS (`IndexFlatIP`) similarity search, FastAPI, PostgreSQL, Redis, React, and an Android (Kotlin) app.",
     problem:
-      "Manual review of hours of multi-camera CCTV footage during missing-person investigations is slow, error-prone, and severely delays critical early search response.",
+    "Over 99% of urban CCTV footage goes unreviewed in real time, and streaming raw multi-camera RTSP video to cloud servers causes prohibitive bandwidth costs and single points of failure.",
     solution:
-      "Architected a full-stack pipeline using OpenCV frame sampling, ArcFace facial embeddings, Pinecone vector similarity indexing, FastAPI endpoints, PostgreSQL case records, and a React dashboard with automated last-seen alerts.",
+    "Designed an edge monitoring agent with a circular video ring buffer, M-of-N temporal verification to suppress false positives, an offline-first SQLite WAL queue, and a FastAPI + PostgreSQL + Redis + FAISS backend feeding a React dashboard and Jetpack Compose Android client.",
     architecture: [
       {
-        layer: "01 / Ingestion",
-        title: "CCTV Stream & OpenCV",
-        detail: "Samples video frames, detects candidate faces, and normalizes alignment before embedding extraction.",
+        layer: "01 / Edge Node",
+        title: "SCRFD + ByteTrack + OpenCV",
+        detail: "Subsamples RTSP/webcam feeds (1–2 FPS) with M-of-N temporal verification and SQLite WAL offline resilience.",
       },
       {
-        layer: "02 / Embeddings",
-        title: "ArcFace + Pinecone",
-        detail: "Generates 512-D ArcFace embeddings and queries vector similarity in real time.",
+        layer: "02 / Biometrics",
+        title: "ArcFace (InsightFace) + FAISS",
+        detail: "Extracts ONNX facial embeddings and runs SIMD-accelerated `IndexFlatIP` dot-product matching in microseconds.",
       },
       {
         layer: "03 / Backend",
-        title: "FastAPI + PostgreSQL",
-        detail: "Coordinates matching jobs, stores reported cases, and fires automated last-seen alerts.",
+        title: "FastAPI + PostgreSQL + Redis",
+        detail: "Coordinates case records, async match alerts, and TLS-encrypted edge-to-cloud ingestion.",
       },
       {
-        layer: "04 / Review UI",
-        title: "React Operator Dashboard",
-        detail: "Presents ranked candidate matches with camera timestamps for human verification.",
+        layer: "04 / Clients",
+        title: "React Web + Android Kotlin",
+        detail: "Surfaces verified last-seen alerts across investigator web and mobile dashboards.",
       },
     ],
     challenges: [
-      "Maintaining embedding matching reliability across low-resolution surveillance angles, occlusion, and lighting shifts.",
-      "Building fast similarity lookup with low false-positive alert thresholds.",
+      "Eliminating single-frame false positives across low-resolution CCTV feeds via M-of-N temporal verification.",
+      "Guaranteeing zero lost detections during network outages using an offline-first SQLite WAL queue on edge PCs.",
     ],
-    stack: ["Python", "OpenCV", "ArcFace", "FastAPI", "React", "PostgreSQL", "Pinecone"],
+    stack: ["Python", "FastAPI", "OpenCV", "SCRFD", "ArcFace", "ByteTrack", "FAISS", "PostgreSQL", "Redis", "React", "Android (Kotlin)", "Docker"],
     imagePath: "/images/projects/find-missing-people.jpg",
     visualVariant: "find-missing",
     githubUrl: "https://github.com/mksinha01/FIND--MISSING-PEP",
@@ -199,39 +193,45 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "livekit-voice-agent",
     number: "04",
-    title: "LiveKit Voice Agent",
-    tagline: "Dockerised WebRTC real-time voice AI agent with Pipecat & ElevenLabs TTS (2025)",
-    tier: "engineering",
+    title: "AI Voice Sales Bot (SaaS Closer)",
+    tagline: "Multilingual full-duplex WebRTC voice agent powered by LiveKit, Gemini 2.0 Flash, Deepgram, Cartesia & Edge TTS",
+    tier: "flagship",
     categories: ["Voice AI", "Generative AI & Agents"],
     status: "Built & Dockerised · 2025",
+    metricHighlight: "4 Languages (EN / HI / TE / Hinglish) · Real-Time Data-Channel Transcripts",
     overview:
-      "Real-time voice AI agent built using WebRTC communication through LiveKit, Pipecat audio pipelines, and ElevenLabs TTS—containerized with Docker for scalable concurrent voice sessions.",
+    "An interactive, low-latency, full-duplex conversational voice application that pitches SaaS products, handles objections, and classifies call outcomes across English, Hindi, Hinglish, and Telugu—powered by LiveKit, Google Gemini 2.0 Flash, Deepgram, Cartesia, Edge TTS, Silero VAD, LangChain, and FastAPI.",
     problem:
-      "Standard HTTP request/response voice bots suffer from awkward turn pauses and break down under concurrent multi-user audio sessions.",
+    "Traditional voice bots suffer from awkward turn pauses, lack live transcript visibility, and struggle to extract structured sales outcomes across multilingual customer calls.",
     solution:
-      "Connected LiveKit WebRTC rooms with Pipecat streaming audio pipelines and ElevenLabs neural TTS inside Docker containers to support responsive concurrent voice sessions.",
+    "Built a LiveKit WebRTC voice worker with Silero VAD, Deepgram STT, Cartesia / Edge TTS, and Gemini 2.0 Flash, streaming instant transcripts over WebRTC data channels while running LangChain post-call structured extraction into a FastAPI + SQLite dashboard.",
     architecture: [
       {
         layer: "01 / Transport",
-        title: "LiveKit WebRTC",
-        detail: "Handles ultra-low-latency bidirectional audio rooms and concurrent user connections.",
+        title: "LiveKit WebRTC + Silero VAD",
+        detail: "Handles low-latency bidirectional audio rooms, interruption detection, and instant transcript data channels.",
       },
       {
-        layer: "02 / Pipeline",
-        title: "Pipecat Audio Graph",
-        detail: "Streams VAD, speech recognition, LLM turns, and interruption handling.",
+        layer: "02 / Speech & LLM",
+        title: "Deepgram + Gemini 2.0 Flash",
+        detail: "Streams speech recognition into Gemini 2.0 Flash with Cartesia and Edge TTS synthesis.",
       },
       {
-        layer: "03 / Synthesis",
-        title: "ElevenLabs TTS + Docker",
-        detail: "Streams natural voice audio back over WebRTC inside reproducible Docker containers.",
+        layer: "03 / Intelligence",
+        title: "LangChain Post-Call Parser",
+        detail: "Extracts executive summaries, objections, next steps, and 6-tier sales status outcomes.",
+      },
+      {
+        layer: "04 / Platform",
+        title: "FastAPI + Docker + Caddy",
+        detail: "Serves call history, audio playback, and custom SaaS prompt studio in Docker containers.",
       },
     ],
     challenges: [
-      "Handling full-duplex voice barge-in/interruptions smoothly over WebRTC.",
-      "Packaging audio workers cleanly in Docker for concurrent session isolation.",
+      "Coordinating zero-polling WebRTC data-channel transcripts with full-duplex barge-in across 4 languages.",
+      "Enforcing strict 6-class structured post-call sales outcome extraction with LangChain + Pydantic.",
     ],
-    stack: ["LiveKit", "Pipecat", "ElevenLabs", "Docker", "WebRTC"],
+    stack: ["LiveKit", "Gemini 2.0 Flash", "Deepgram", "Cartesia", "Edge TTS", "Silero VAD", "LangChain", "FastAPI", "Docker"],
     imagePath: "/images/projects/livekit-voice-agent.jpg",
     visualVariant: "mh2-vecna",
     githubUrl: "https://github.com/mksinha01/AI-Voice-Sales-Bot",
@@ -323,16 +323,16 @@ export const projectsData: ProjectItem[] = [
     slug: "ai-youtube-shorts",
     number: "07",
     title: "AI YouTube Shorts Generator",
-    tagline: "Automated script-to-voiceover short-form content pipeline using OpenAI API & ElevenLabs",
+    tagline: "Automated script-to-voiceover short-form content pipeline using OpenAI API & Edge/Neural TTS",
     tier: "engineering",
     categories: ["Automation", "Generative AI & Agents", "Voice AI"],
     status: "Automation Workflow",
     overview:
-      "A Python content generation pipeline integrating OpenAI language models for concise scriptwriting with ElevenLabs neural voice synthesis to automate short-form video narration production.",
+    "A Python content generation pipeline integrating OpenAI language models for concise scriptwriting with neural voice synthesis to automate short-form video narration production.",
     problem:
       "Producing frequent short-form educational or tech explainer videos requires repetitive scripting, pacing edits, and voiceover recording.",
     solution:
-      "Automated topic-to-script generation via the OpenAI API, followed by expressive voiceover rendering through ElevenLabs and Python media assembly.",
+    "Automated topic-to-script generation via the OpenAI API, followed by automated voiceover rendering and Python media assembly.",
     architecture: [
       {
         layer: "01 / Scripting",
@@ -341,7 +341,7 @@ export const projectsData: ProjectItem[] = [
       },
       {
         layer: "02 / Voiceover",
-        title: "ElevenLabs Speech Synthesis",
+        title: "Neural Speech Synthesis",
         detail: "Renders natural narration audio clips aligned to script segments.",
       },
       {
@@ -354,7 +354,7 @@ export const projectsData: ProjectItem[] = [
       "Prompting concise scripts that fit strict short-form duration limits without losing clarity.",
       "Synchronizing generated narration timing cleanly across automated script chunks.",
     ],
-    stack: ["OpenAI API", "ElevenLabs", "Python", "Automation"],
+    stack: ["OpenAI API", "Python", "TTS", "Automation"],
     imagePath: "/images/projects/youtube-shorts.jpg",
     visualVariant: "shorts-gen",
     githubUrl: null,
