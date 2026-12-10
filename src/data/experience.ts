@@ -24,6 +24,10 @@ export interface AchievementItem {
   description: string;
   tags: string[];
   image?: string;
+  link?: {
+    label: string;
+    url: string;
+  };
 }
 
 export const experienceTimeline: TimelineItem[] = [
@@ -35,7 +39,7 @@ export const experienceTimeline: TimelineItem[] = [
     location: "IIT Ropar (Summership 2026)",
     badgeColor: "bg-[#BAE6FD]",
     summary:
-    "Selected for IIT Ropar's Summership 2026 at Vicharanashala Lab—completed coursework in Applied AI and the MERN stack while contributing to an open-source project.",
+      "Selected for IIT Ropar's Summership 2026 at Vicharanashala Lab—completed coursework in Applied AI and the MERN stack while contributing to an open-source project.",
     highlights: [
       "Selected for IIT Ropar's competitive Summership 2026 cohort.",
       "Completed Applied AI and MERN stack engineering coursework at Vicharanashala Lab.",
@@ -57,7 +61,7 @@ export const experienceTimeline: TimelineItem[] = [
     ],
     link: {
       label: "View BioAstronautics-Dataset on GitHub",
-      url: "https://github.com/mksinha01/BioAstronautics-Dataset",
+      url: "https://github.com/Shreyansh4Ai/BioAstronautics-Dataset",
     },
   },
   {
@@ -68,7 +72,7 @@ export const experienceTimeline: TimelineItem[] = [
     location: "CSVTU UTD, Bhilai",
     badgeColor: "bg-[#F6C846]",
     summary:
-    "Leading the student robotics and IoT community at CSVTU UTD—running hands-on workshops for 100+ students, mentoring hardware/AI builds, and organizing campus competitions.",
+      "Leading the student robotics and IoT community at CSVTU UTD—running hands-on workshops for 100+ students, mentoring hardware/AI builds, and organizing campus competitions.",
     highlights: [
       "Led technical workshops for 100+ students and organized campus hackathons.",
       "Serving as Core Member at Programmers' Paradise alongside leading Nextronix Robotics Club.",
@@ -101,7 +105,7 @@ export const achievementsData: AchievementItem[] = [
     category: "Research Fellowship",
     title: "Summer Research Fellow — IIT Ropar (2026)",
     description:
-    "Selected for IIT Ropar's Summership 2026 at Vicharanashala Lab; completed Applied AI and MERN coursework and contributed to open-source work.",
+      "Selected for IIT Ropar's Summership 2026 at Vicharanashala Lab; completed Applied AI and MERN coursework and contributed to open-source work.",
     tags: ["IIT Ropar", "Vicharanashala Lab", "Applied AI"],
   },
   {
@@ -111,13 +115,17 @@ export const achievementsData: AchievementItem[] = [
     description:
     "Published an open-source simulated-microgravity bioastronautics dataset in Python and automated academic literature extraction with n8n + Groq Llama-3.3-70B.",
     tags: ["NIT Raipur", "BioAstronautics-Dataset", "Groq + n8n"],
+    link: {
+      label: "View BioAstronautics-Dataset",
+      url: "https://github.com/Shreyansh4Ai/BioAstronautics-Dataset",
+    },
   },
   {
     id: "lenovo-leap-hackathon",
     category: "Hackathon Award",
     title: "7th Rank — Lenovo LEAP Hackathon (5+ Finalist)",
     description:
-    "Finalist in 5+ hackathons and ranked 7th at Lenovo LEAP Hackathon with FIND-MISSING-PEP—an edge SCRFD + ArcFace + FAISS missing-person detection system.",
+      "Finalist in 5+ hackathons and ranked 7th at Lenovo LEAP Hackathon with FIND-MISSING-PEP—an edge SCRFD + ArcFace + FAISS missing-person detection system.",
     tags: ["7th Rank", "Lenovo LEAP", "5+ Finalist"],
     image: "/images/achievements/lenovo-leap.jpg",
   },
@@ -142,7 +150,7 @@ export const achievementsData: AchievementItem[] = [
     category: "Engineering Breadth",
     title: "Voice AI, Edge Vision & Full-Stack Builds",
     description:
-    "Shipped projects spanning LiveKit WebRTC voice agents, Android Kotlin + TFLite vision companions, and React + FastAPI + PostgreSQL applications.",
+      "Shipped projects spanning LiveKit WebRTC voice agents, Android Kotlin + TFLite vision companions, and React + FastAPI + PostgreSQL applications.",
     tags: ["LiveKit", "TFLite / ArcFace", "FastAPI + React"],
   },
 ];

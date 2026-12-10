@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Award, Compass, Cpu, Expand, Layers, Trophy, X } from "lucide-react";
+import { Award, Compass, Cpu, Expand, ExternalLink, Layers, Trophy, X } from "lucide-react";
 import { achievementsData } from "@/data/experience";
 
 const icons = [Award, Trophy, Layers, Cpu, Compass];
@@ -54,9 +54,8 @@ export function AchievementsSection() {
                 <div>
                   <div className="flex items-center justify-between gap-3">
                     <span
-                      className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border-[1.5px] border-[#141414] text-[#141414] ${
-                        iconBgs[idx % iconBgs.length]
-                      }`}
+                      className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border-[1.5px] border-[#141414] text-[#141414] ${iconBgs[idx % iconBgs.length]
+                        }`}
                     >
                       <Icon className="h-4 w-4" />
                     </span>
@@ -92,6 +91,18 @@ export function AchievementsSection() {
                   <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
                     {item.description}
                   </p>
+
+                  {item.link && (
+                    <a
+                      href={item.link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="crayon-btn mt-4 inline-flex items-center gap-1.5 rounded-lg bg-[#B5E5CF] px-3 py-1.5 font-mono text-[11px] font-bold text-[#141414]"
+                    >
+                      <ExternalLink className="h-3 w-3" />
+                      {item.link.label}
+                    </a>
+                  )}
                 </div>
 
                 <div className="mt-5 flex flex-wrap gap-1.5 border-t border-[var(--border-subtle)] pt-4">

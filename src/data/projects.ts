@@ -161,7 +161,7 @@ export const projectsData: ProjectItem[] = [
     imagePath: "/images/projects/ai-avatar-counsellor.jpg",
     visualVariant: "mh2-vecna",
     githubUrl: "https://github.com/mksinha01/AI_AVATAR-XP",
-    demoUrl: "https://ai-avatar-xp.vercel.app",
+    demoUrl: "https://ai-avatar-xp.vercel.app/",
   },
   {
     slug: "find-missing-people",
