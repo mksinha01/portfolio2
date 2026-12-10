@@ -28,15 +28,20 @@ export interface ProjectItem {
   challenges: string[];
   stack: string[];
   imagePath: string | null;
+  isRealPhoto?: boolean;
+  gallery?: {
+    src: string;
+    caption: string;
+  }[];
   visualVariant:
-    | "smart-goggles"
+  | "smart-goggles"
   | "mh2-vecna"
   | "find-missing"
   | "test-checker"
   | "shorts-gen"
   | "line-follower";
-githubUrl: string | null;
-demoUrl: string | null;
+  githubUrl: string | null;
+  demoUrl: string | null;
 }
 
 export const projectCategories: ProjectCategory[] = [
@@ -59,11 +64,11 @@ export const projectsData: ProjectItem[] = [
     status: "Android + Edge Repo · 2025–2026",
     metricHighlight: "24/7 Foreground Service · Offline LocalTTS Safety Alerts",
     overview:
-    "A voice-first assistive companion for visually impaired users built as an Android Native (Kotlin) foreground service paired with a LiveKit Voice Agent, on-device TensorFlow Lite (YOLOv8n) obstacle detection, OCR reading mode, FallDetector, and optional ESP32-CAM Wi-Fi MJPEG streaming.",
+      "A voice-first assistive companion for visually impaired users built as an Android Native (Kotlin) foreground service paired with a LiveKit Voice Agent, on-device TensorFlow Lite (YOLOv8n) obstacle detection, OCR reading mode, FallDetector, and optional ESP32-CAM Wi-Fi MJPEG streaming.",
     problem:
-    "Visually impaired individuals need continuous obstacle awareness, scene Q&A, navigation cues, and printed text reading without relying purely on heavy cloud round-trips or manual screen taps.",
+      "Visually impaired individuals need continuous obstacle awareness, scene Q&A, navigation cues, and printed text reading without relying purely on heavy cloud round-trips or manual screen taps.",
     solution:
-    "Built an Android Kotlin client with CameraX / ESP32-CAM MJPEG ingestion, on-device TFLite YOLOv8n detection + LocalTTS for immediate offline safety alerts, and a LiveKit WebRTC agent (`livekit-agents` with OpenAI, Sarvam, Silero, Google, and Groq plugins) for conversational scene Q&A and navigation.",
+      "Built an Android Kotlin client with CameraX / ESP32-CAM MJPEG ingestion, on-device TFLite YOLOv8n detection + LocalTTS for immediate offline safety alerts, and a LiveKit WebRTC agent (`livekit-agents` with OpenAI, Sarvam, Silero, Google, and Groq plugins) for conversational scene Q&A and navigation.",
     architecture: [
       {
         layer: "01 / Capture",
@@ -91,7 +96,22 @@ export const projectsData: ProjectItem[] = [
       "Managing Android foreground service lifecycle, mode switching (Assistive, Navigation, Reading), and optional ESP32-CAM MJPEG streams cleanly.",
     ],
     stack: ["Kotlin (Android)", "LiveKit Agents", "TensorFlow Lite", "YOLOv8n", "ESP32-CAM", "Sarvam / Gemini / Groq"],
-    imagePath: "/images/projects/smart-goggles.jpg",
+    imagePath: "/images/projects/drishti-prototype.jpg",
+    isRealPhoto: true,
+    gallery: [
+      {
+        src: "/images/projects/drishti-prototype.jpg",
+        caption: "ESP32-CAM Smart Glasses hardware prototype tested live with the Android companion app",
+      },
+      {
+        src: "/images/projects/drishti-architecture.jpg",
+        caption: "Two-Brain Architecture: Phone Reflex Brain (offline warnings) + Cloud Friend Brain + Caregiver Dashboard",
+      },
+      {
+        src: "/images/projects/drishti-hackathon.jpg",
+        caption: "Build table (T40 Neurax) during live prototyping and hardware integration",
+      },
+    ],
     visualVariant: "smart-goggles",
     githubUrl: "https://github.com/mksinha01/DRISHTI",
     demoUrl: null,
@@ -106,11 +126,11 @@ export const projectsData: ProjectItem[] = [
     status: "Live Demo · 2025–2026",
     metricHighlight: "Sub-second LiveKit WebRTC Audio & Video Streaming",
     overview:
-    "Full-stack student counseling and wellness web platform built with React 18, TypeScript, Vite, Tailwind CSS, and shadcn/ui—connecting students to interactive 3D/video counselor personas powered by LiveKit WebRTC, Beyond Presence avatars, Firebase Auth, and n8n workflow automation.",
+      "Full-stack student counseling and wellness web platform built with React 18, TypeScript, Vite, Tailwind CSS, and shadcn/ui—connecting students to interactive 3D/video counselor personas powered by LiveKit WebRTC, Beyond Presence avatars, Firebase Auth, and n8n workflow automation.",
     problem:
-    "Over 80% of struggling students hesitate to visit campus counseling centers due to stigma and scheduling friction, while plain text chatbots feel impersonal during sensitive discussions.",
+      "Over 80% of struggling students hesitate to visit campus counseling centers due to stigma and scheduling friction, while plain text chatbots feel impersonal during sensitive discussions.",
     solution:
-    "Built a browser-based counseling portal featuring specialized AI counselor personas over LiveKit WebRTC and Beyond Presence interactive avatars, backed by Firebase Authentication, React Query state management, and n8n automation.",
+      "Built a browser-based counseling portal featuring specialized AI counselor personas over LiveKit WebRTC and Beyond Presence interactive avatars, backed by Firebase Authentication, React Query state management, and n8n automation.",
     architecture: [
       {
         layer: "01 / Frontend",
@@ -153,11 +173,11 @@ export const projectsData: ProjectItem[] = [
     status: "7th Rank · Lenovo LEAP Hackathon 2026",
     metricHighlight: "Microsecond FAISS IndexFlatIP Lookup · M-of-N Temporal Verification",
     overview:
-    "Edge-native missing-person detection and CCTV surveillance network deploying SCRFD face detection, ArcFace embeddings, and ByteTrack tracking on edge nodes—paired with FAISS (`IndexFlatIP`) similarity search, FastAPI, PostgreSQL, Redis, React, and an Android (Kotlin) app.",
+      "Edge-native missing-person detection and CCTV surveillance network deploying SCRFD face detection, ArcFace embeddings, and ByteTrack tracking on edge nodes—paired with FAISS (`IndexFlatIP`) similarity search, FastAPI, PostgreSQL, Redis, React, and an Android (Kotlin) app.",
     problem:
-    "Over 99% of urban CCTV footage goes unreviewed in real time, and streaming raw multi-camera RTSP video to cloud servers causes prohibitive bandwidth costs and single points of failure.",
+      "Over 99% of urban CCTV footage goes unreviewed in real time, and streaming raw multi-camera RTSP video to cloud servers causes prohibitive bandwidth costs and single points of failure.",
     solution:
-    "Designed an edge monitoring agent with a circular video ring buffer, M-of-N temporal verification to suppress false positives, an offline-first SQLite WAL queue, and a FastAPI + PostgreSQL + Redis + FAISS backend feeding a React dashboard and Jetpack Compose Android client.",
+      "Designed an edge monitoring agent with a circular video ring buffer, M-of-N temporal verification to suppress false positives, an offline-first SQLite WAL queue, and a FastAPI + PostgreSQL + Redis + FAISS backend feeding a React dashboard and Jetpack Compose Android client.",
     architecture: [
       {
         layer: "01 / Edge Node",
@@ -200,11 +220,11 @@ export const projectsData: ProjectItem[] = [
     status: "Built & Dockerised · 2025",
     metricHighlight: "4 Languages (EN / HI / TE / Hinglish) · Real-Time Data-Channel Transcripts",
     overview:
-    "An interactive, low-latency, full-duplex conversational voice application that pitches SaaS products, handles objections, and classifies call outcomes across English, Hindi, Hinglish, and Telugu—powered by LiveKit, Google Gemini 2.0 Flash, Deepgram, Cartesia, Edge TTS, Silero VAD, LangChain, and FastAPI.",
+      "An interactive, low-latency, full-duplex conversational voice application that pitches SaaS products, handles objections, and classifies call outcomes across English, Hindi, Hinglish, and Telugu—powered by LiveKit, Google Gemini 2.0 Flash, Deepgram, Cartesia, Edge TTS, Silero VAD, LangChain, and FastAPI.",
     problem:
-    "Traditional voice bots suffer from awkward turn pauses, lack live transcript visibility, and struggle to extract structured sales outcomes across multilingual customer calls.",
+      "Traditional voice bots suffer from awkward turn pauses, lack live transcript visibility, and struggle to extract structured sales outcomes across multilingual customer calls.",
     solution:
-    "Built a LiveKit WebRTC voice worker with Silero VAD, Deepgram STT, Cartesia / Edge TTS, and Gemini 2.0 Flash, streaming instant transcripts over WebRTC data channels while running LangChain post-call structured extraction into a FastAPI + SQLite dashboard.",
+      "Built a LiveKit WebRTC voice worker with Silero VAD, Deepgram STT, Cartesia / Edge TTS, and Gemini 2.0 Flash, streaming instant transcripts over WebRTC data channels while running LangChain post-call structured extraction into a FastAPI + SQLite dashboard.",
     architecture: [
       {
         layer: "01 / Transport",
@@ -328,11 +348,11 @@ export const projectsData: ProjectItem[] = [
     categories: ["Automation", "Generative AI & Agents", "Voice AI"],
     status: "Automation Workflow",
     overview:
-    "A Python content generation pipeline integrating OpenAI language models for concise scriptwriting with neural voice synthesis to automate short-form video narration production.",
+      "A Python content generation pipeline integrating OpenAI language models for concise scriptwriting with neural voice synthesis to automate short-form video narration production.",
     problem:
       "Producing frequent short-form educational or tech explainer videos requires repetitive scripting, pacing edits, and voiceover recording.",
     solution:
-    "Automated topic-to-script generation via the OpenAI API, followed by automated voiceover rendering and Python media assembly.",
+      "Automated topic-to-script generation via the OpenAI API, followed by automated voiceover rendering and Python media assembly.",
     architecture: [
       {
         layer: "01 / Scripting",

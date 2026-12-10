@@ -20,9 +20,12 @@ export function ProjectVisual({ project, compact = false }: ProjectVisualProps) 
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 420px"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        <span className="pointer-events-none absolute right-2.5 bottom-2 rounded border border-[#141414] bg-[#FAF9F6]/90 px-2 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-wider text-[#141414]">
-          Concept Visual
-        </span>
+          <span
+            className={`pointer-events-none absolute right-2.5 bottom-2 rounded border border-[#141414] px-2 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-wider text-[#141414] ${project.isRealPhoto ? "bg-[#B5E5CF]/95" : "bg-[#FAF9F6]/90"
+              }`}
+          >
+            {project.isRealPhoto ? "Real Prototype" : "Concept Visual"}
+          </span>
       </div>
     );
   }
@@ -40,9 +43,8 @@ export function ProjectVisual({ project, compact = false }: ProjectVisualProps) 
       />
 
       <div
-        className={`relative z-10 flex w-full max-w-[300px] items-center justify-between gap-2 rounded-xl border-[1.5px] border-[#141414] bg-white px-4 py-3 shadow-[3px_3px_0_#141414] ${
-          compact ? "text-[11px]" : "text-xs"
-        }`}
+        className={`relative z-10 flex w-full max-w-[300px] items-center justify-between gap-2 rounded-xl border-[1.5px] border-[#141414] bg-white px-4 py-3 shadow-[3px_3px_0_#141414] ${compact ? "text-[11px]" : "text-xs"
+          }`}
       >
         <div className="min-w-0">
           <span className="font-mono text-[10px] font-bold text-[#2563EB]">

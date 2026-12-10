@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { AlertTriangle, ArrowRight, CheckCircle2, ExternalLink, Layers, X } from "lucide-react";
 import { ProjectItem } from "@/data/projects";
@@ -14,6 +15,8 @@ interface ProjectModalProps {
 }
 
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
+  const [activeSlideIdx, setActiveSlideIdx] = useState(0);
+
   useEffect(() => {
     if (!project) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -26,6 +29,11 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [project, onClose]);
+
+  const activeSlide =
+    project?.gallery && project.gallery.length > 0
+      ? project.gallery[activeSlideIdx % project.gallery.length]
+      : null;
 
   return (
     <AnimatePresence>
@@ -81,10 +89,51 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
 
             <div className="space-y-7 p-6 sm:p-8">
-              {/* Visual banner */}
-              <div className="h-52 overflow-hidden rounded-xl border-[1.5px] border-[#141414] sm:h-60">
-                <ProjectVisual project={project} />
-              </div>
+              {/* Visual banner or multi-image gallery */}
+              {project.gallery && activeSlide ? (
+                <div className="space-y-3">
+                  <div className="relative h-64 overflow-hidden rounded-xl border-[1.5px] border-[#141414] bg-[#FAF9F6] sm:h-80">
+                    <Image
+                      src={activeSlide.src}
+                      alt={activeSlide.caption}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 820px"
+                      className="object-contain"
+                    />
+                  </div>
+                  <p className="font-mono text-xs text-[var(--text-muted)]">
+                    {activeSlide.caption}
+                  </p>
+                  <div className="grid grid-cols-3 gap-2.5">
+                    {project.gallery.map((item, idx) => {
+                      const selected = idx === activeSlideIdx % project.gallery!.length;
+                      return (
+                        <button
+                          key={item.src}
+                          type="button"
+                          onClick={() => setActiveSlideIdx(idx)}
+                          className={`relative h-16 overflow-hidden rounded-lg border-[1.5px] transition cursor-pointer sm:h-20 ${selected
+                              ? "border-[#141414] ring-2 ring-[#F6C846]"
+                              : "border-[var(--border-subtle)] opacity-75 hover:opacity-100"
+                            }`}
+                        >
+                          <Image
+                            src={item.src}
+                            alt={item.caption}
+                            fill
+                            sizes="240px"
+                            className="object-cover"
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : (
+                <div className="h-52 overflow-hidden rounded-xl border-[1.5px] border-[#141414] sm:h-60">
+                  <ProjectVisual project={project} />
+                </div>
+              )}
 
               {/* Overview */}
               <div>
