@@ -204,8 +204,27 @@ export const projectsData: ProjectItem[] = [
       "Eliminating single-frame false positives across low-resolution CCTV feeds via M-of-N temporal verification.",
       "Guaranteeing zero lost detections during network outages using an offline-first SQLite WAL queue on edge PCs.",
     ],
-    stack: ["Python", "FastAPI", "OpenCV", "SCRFD", "ArcFace", "ByteTrack", "FAISS", "PostgreSQL", "Redis", "React", "Android (Kotlin)", "Docker"],
-    imagePath: "/images/projects/find-missing-people.jpg",
+    stack: ["Python", "FastAPI", "PySide6", "OpenCV", "SCRFD", "ArcFace", "ByteTrack", "FAISS", "PostgreSQL", "Redis", "React", "Android (Kotlin)", "Docker"],
+    imagePath: "/images/projects/find-missing-edge-agent.jpg",
+    isRealPhoto: true,
+    gallery: [
+      {
+        src: "/images/projects/find-missing-edge-agent.jpg",
+        caption: "FIND-MISSING-PEP PySide6 Edge Agent monitoring 4 live camera feeds with face bounding boxes & FPS/CPU telemetry",
+      },
+      {
+        src: "/images/projects/find-missing-alert.jpg",
+        caption: "Biometric Alert Inspector showing registered photo vs. live CCTV detection & temporal verification score",
+      },
+      {
+        src: "/images/projects/find-missing-architecture.jpg",
+        caption: "System Architecture: Kotlin App, FastAPI + PostgreSQL + Redis Cloud Backend, and SCRFD -> ByteTrack -> ArcFace -> FAISS Edge Pipeline",
+      },
+      {
+        src: "/images/projects/find-missing-team.jpg",
+        caption: "Team building and presenting FIND-MISSING-PEP at the Lenovo LEAP Hackathon (7th Rank)",
+      },
+    ],
     visualVariant: "find-missing",
     githubUrl: "https://github.com/mksinha01/FIND--MISSING-PEP",
     demoUrl: null,
