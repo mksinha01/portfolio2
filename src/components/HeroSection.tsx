@@ -495,13 +495,10 @@ export function HeroSection() {
           <ResumeDownloadButton variant="hero" label="RESUME PDF" />
         </motion.div>
 
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-          <VisitorCounter />
-          <p className="font-mono text-[10px] uppercase tracking-widest text-[var(--text-muted)]">
-            Move cursor across &ldquo;MANOJ&rdquo; to slide the X-Ray box
-          </p>
+          <div className="mt-6 flex w-full items-center justify-center">
+            <VisitorCounter />
+          </div>
         </div>
-      </div>
     </section>
   );
 }
