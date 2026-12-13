@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 interface IntroSplashProps {
@@ -10,25 +10,30 @@ interface IntroSplashProps {
 
 export function IntroSplash({ visible, onFinish }: IntroSplashProps) {
   const [step, setStep] = useState<1 | 2>(1);
+  const onFinishRef = useRef(onFinish);
+
+  useEffect(() => {
+    onFinishRef.current = onFinish;
+  }, [onFinish]);
 
   useEffect(() => {
     if (!visible) return;
+    const finishNow = () => onFinishRef.current();
+
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) {
-      const quick = setTimeout(onFinish, 450);
+      const quick = setTimeout(finishNow, 450);
       return () => clearTimeout(quick);
     }
 
     const t1 = setTimeout(() => setStep(2), 850);
     const t2 = setTimeout(() => {
-      onFinish();
-      setStep(1);
+      finishNow();
     }, 1900);
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" || e.key === "Enter" || e.key === " ") {
-        onFinish();
-        setStep(1);
+        finishNow();
       }
     };
     window.addEventListener("keydown", onKey);
@@ -38,7 +43,7 @@ export function IntroSplash({ visible, onFinish }: IntroSplashProps) {
       clearTimeout(t2);
       window.removeEventListener("keydown", onKey);
     };
-  }, [visible, onFinish]);
+  }, [visible]);
 
   return (
     <AnimatePresence>

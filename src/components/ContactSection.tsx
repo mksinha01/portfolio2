@@ -194,7 +194,7 @@ export function ContactSection() {
                     <p className="font-mono text-[10px] uppercase text-[var(--text-muted)]">
                       LinkedIn
                     </p>
-                    <p className="text-xs font-bold text-[var(--text-primary)]">mksinnha</p>
+                    <p className="text-xs font-bold text-[var(--text-primary)]">mksinha01</p>
                   </div>
                 </a>
               </div>

@@ -41,9 +41,8 @@ export const experienceTimeline: TimelineItem[] = [
     summary:
       "Selected for IIT Ropar's Summership 2026 at Vicharanashala Lab—completed coursework in Applied AI and the MERN stack while contributing to an open-source project.",
     highlights: [
-      "Selected for IIT Ropar's competitive Summership 2026 cohort.",
-      "Completed Applied AI and MERN stack engineering coursework at Vicharanashala Lab.",
-      "Contributed to an open-source project during the fellowship.",
+      "Selected for IIT Ropar's Summership 2026 cohort (Aug – Sep 2026).",
+      "Pursued coursework in Applied AI and the MERN stack while contributing to an open-source project.",
     ],
   },
   {

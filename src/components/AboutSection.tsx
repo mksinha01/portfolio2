@@ -101,6 +101,12 @@ export function AboutSection() {
                   </span>
                 </div>
                 <div className="flex items-start justify-between gap-4">
+                  <span className="font-mono text-xs text-[var(--text-muted)]">CGPA</span>
+                  <span className="rounded border border-[#141414] bg-[#FEF3C7] px-2 py-0.5 font-mono text-xs font-bold text-[#141414]">
+                    {profileData.education.cgpa}
+                  </span>
+                </div>
+                <div className="flex items-start justify-between gap-4">
                   <span className="font-mono text-xs text-[var(--text-muted)]">Location</span>
                   <span className="text-right font-medium text-[var(--text-primary)]">
                     {profileData.location}

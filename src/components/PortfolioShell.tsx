@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
+import { IntroSplash } from "@/components/IntroSplash";
 import { CreativeCursorFX } from "@/components/CreativeCursorFX";
 import { MarqueeTape } from "@/components/MarqueeTape";
 import { Navbar } from "@/components/Navbar";
@@ -15,7 +16,12 @@ import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
 
 export function PortfolioShell() {
+  const [introVisible, setIntroVisible] = useState(true);
   const [selectedProjectSlug, setSelectedProjectSlug] = useState<string | null>(null);
+
+  const handleIntroFinish = useCallback(() => {
+    setIntroVisible(false);
+  }, []);
 
   const handleOpenProjectFromSkill = (slug: string) => {
     setSelectedProjectSlug(slug);
@@ -27,6 +33,7 @@ export function PortfolioShell() {
 
   return (
     <div className="relative min-h-screen bg-ruled-paper">
+      <IntroSplash visible={introVisible} onFinish={handleIntroFinish} />
       <CreativeCursorFX />
       <Navbar />
       <main>

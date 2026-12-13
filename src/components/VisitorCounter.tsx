@@ -14,6 +14,7 @@ function fetchVisitorCountOnce(): Promise<number | null> {
       const alreadyVisited = window.sessionStorage.getItem(SESSION_KEY) === "1";
       const res = await fetch("/api/visitors", {
         method: alreadyVisited ? "GET" : "POST",
+        cache: "no-store",
       });
       if (!res.ok) return null;
       const data = (await res.json()) as { count?: number };

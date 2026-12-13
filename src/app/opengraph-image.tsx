@@ -55,7 +55,7 @@ export default function OpenGraphImage() {
               fontWeight: 700,
             }}
           >
-            OPEN TO 6-MONTH INTERNSHIPS
+            GEN AI &amp; AGENTIC AI DEVELOPER
           </div>
         </div>
 
@@ -84,13 +84,13 @@ export default function OpenGraphImage() {
               fontWeight: 600,
             }}
           >
-            B.Tech CSE (Data Science), CSVTU Bhilai · IIT Ropar Summership 2026
+            B.Tech CSE (Data Science), CSVTU Bhilai (CGPA: 8.1/10) · IIT Ropar Summership 2026
           </div>
         </div>
 
         {/* Bottom Badges */}
         <div style={{ display: "flex", gap: "14px", alignItems: "center" }}>
-          {["Gen AI & LLMs", "AI Agents & RAG", "SCRFD + ArcFace + FAISS", "LiveKit + FastAPI"].map(
+          {["LangChain & LlamaIndex", "Voice Agents (LiveKit/Pipecat)", "YOLOv8 + ArcFace", "n8n + FastAPI"].map(
             (item) => (
               <div
                 key={item}

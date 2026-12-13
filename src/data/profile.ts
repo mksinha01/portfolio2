@@ -18,6 +18,7 @@ export interface ProfileData {
     shortInstitution: string;
     department: string;
     period: string;
+    cgpa: string;
   };
   leadershipRole: {
     role: string;
@@ -47,24 +48,25 @@ export const profileData: ProfileData = {
   name: "Manoj Kumar Sinha",
   shortName: "Manoj",
   brandMark: "MKS.",
-  title: "Generative AI Developer — AI Agents, RAG & Computer Vision",
-  positioningTags: ["Generative AI & LLMs", "AI Agents & RAG", "Computer Vision", "Real-Time Voice AI"],
-  heroHeadline: "I build Generative AI agents, RAG pipelines & vision systems.",
+  title: "Gen AI & Agentic AI Developer | Voice Agents | LLM Automation",
+  positioningTags: ["Gen AI & Agents", "RAG & LLMs", "Voice Agents", "Computer Vision"],
+  heroHeadline: "I build Generative AI agents, RAG & vision systems.",
   heroTagline:
-    "B.Tech CSE (Data Science), CSVTU Bhilai · IIT Ropar Summership 2026 · Open to 6-month internships",
+    "B.Tech (Hons.) CSE (Data Science), CSVTU Bhilai (CGPA: 8.1/10) · IIT Ropar Summership 2026 · NIT Raipur Research Intern",
   heroDescription:
-    "B.Tech CSE (Data Science) student at UTD, CSVTU Bhilai building LLM-powered applications, agentic RAG workflows, edge computer vision pipelines, and real-time multimodal voice interfaces. Completed IIT Ropar's Summership 2026 and Research Internship at NIT Raipur; President of Nextronix Robotics Club.",
-  availability: "OPEN TO 6-MONTH INTERNSHIPS · IIT ROPAR SUMMERSHIP '26",
+    "B.Tech CSE (Data Science) student building production-style Gen AI and computer vision products: real-time voice agents, RAG-based AI agents, and face-recognition and object-detection systems for real-world use.",
+  availability: "GEN AI & AGENTIC AI DEVELOPER · IIT ROPAR SUMMERSHIP '26",
   location: "Bhilai, India",
   profileImage: null,
   resumePdfUrl: "/MKSINHA_RESUME.pdf",
   resumeFileName: "MKSINHA_RESUME.pdf",
   education: {
     degree: "B.Tech (Hons.) CSE — Data Science",
-    institution: "Chhattisgarh Swami Vivekanand Technical University (CSVTU), Bhilai",
+    institution: "Chhattisgarh Swami Vivekanand Technical University (UTD), Bhilai",
     shortInstitution: "CSVTU Bhilai",
     department: "University Teaching Department (UTD)",
     period: "2024 – 2028",
+    cgpa: "8.1 / 10",
   },
   leadershipRole: {
     role: "President",
@@ -76,29 +78,29 @@ export const profileData: ProfileData = {
     collegeEmail: "manoj.300012824032@csvtu.ac.in",
     github: "https://github.com/mksinha01",
     githubHandle: "github.com/mksinha01",
-    linkedin: "https://www.linkedin.com/in/mksinnha/",
-    linkedinHandle: "linkedin.com/in/mksinnha",
+    linkedin: "https://www.linkedin.com/in/mksinha01",
+    linkedinHandle: "linkedin.com/in/mksinha01",
   },
   about: {
     eyebrow: "02 // my story",
-    headline: "From Robotics & Hardware Labs to Generative AI, Agents & Edge Computer Vision.",
+    headline: "From Robotics & Hardware Labs to Gen AI, Agentic Workflows & Edge Vision.",
     paragraphs: [
-      "I am a B.Tech (Hons.) CSE — Data Science student at UTD, CSVTU Bhilai (2024–2028) focused on Generative AI, autonomous agents, edge computer vision, and real-time voice interfaces. Working close to hardware and Android native services early on shaped how I think about latency, offline fallbacks, and reliability.",
-      "In 2026, I completed IIT Ropar's Summership 2026 as a Summer Research Fellow at Vicharanashala Lab (Applied AI, MERN stack, and open-source work) and served as a Research Intern at THINK Lab, NIT Raipur—where I published an open-source simulated-microgravity bioastronautics dataset and automated literature extraction with n8n, OpenAlex, Europe PMC, and Groq (Llama-3.3-70B).",
-      "My recent builds include Drishti (an Android Kotlin + LiveKit + TFLite YOLOv8n companion for the visually impaired), MindfulU / AI_AVATAR-XP (React + LiveKit + Beyond Presence avatars), FIND-MISSING-PEP (edge SCRFD + ArcFace + ByteTrack + FAISS surveillance, 7th at Lenovo LEAP Hackathon), a RAG Test Evaluator, TraceFlow AI, and a multilingual LiveKit AI Voice Sales Bot—alongside leading Nextronix Robotics Club.",
+      "I am a B.Tech (Hons.) CSE — Data Science student at UTD, CSVTU Bhilai (2024–2028, CGPA: 8.1/10) building production-style Gen AI and computer vision products: real-time voice agents, RAG-based AI agents, and face-recognition and object-detection systems for real-world use.",
+      "In 2026, I served as a Summer Research Fellow at Vicharanashala Lab, IIT Ropar (Aug – Sep 2026, Summership 2026)—pursuing coursework in Applied AI and the MERN stack while contributing to an open-source project—and as a Research Intern at THINK Lab, NIT Raipur (Jul 2026), building an open-source bioastronautics dataset from simulated-microgravity research and automating literature discovery with n8n, OpenAlex, Europe PMC, and Groq (Llama-3.3-70B).",
+      "My projects include Find Missing People (2026, 7th at Lenovo LEAP Hackathon), AI Avatar Counsellor for Students (MindfulU), Drishti AI – Smart Goggles, a RAG Agent for Automated Test Evaluation, AI-Voice-Sales-Bot, and TraceFlow AI (presented at CodeNicely Hackathon, Raipur)—alongside leading workshops for 100+ students and hackathons as President of Nextronix Robotics Club.",
     ],
     focusAreas: [
       {
-        title: "Generative AI & Agents",
-        detail: "LLM orchestration, RAG pipelines, LangChain, LlamaIndex, Groq, Gemini & tool-calling agents.",
+        title: "Gen AI & Agents",
+        detail: "LangChain, LlamaIndex, RAG, tool-calling agents, Agno, OpenAI / Gemini / Groq APIs, Hugging Face & ChromaDB.",
       },
       {
-        title: "Computer Vision & Voice",
-        detail: "On-device TFLite (YOLOv8n), SCRFD, ArcFace, ByteTrack, FAISS & LiveKit WebRTC agents.",
+        title: "Voice AI & Vision",
+        detail: "LiveKit, Pipecat, ElevenLabs, WebRTC, OpenCV, YOLOv8, ArcFace, SCRFD, FAISS & Pinecone.",
       },
       {
-        title: "Full-Stack & Automation",
-        detail: "FastAPI, React, TypeScript, Android Kotlin, PostgreSQL, Redis, Docker & n8n workflows.",
+        title: "Automation & DevOps",
+        detail: "n8n, Docker, REST APIs, FastAPI, React, PostgreSQL, Slack & Instagram Graph APIs, Azure & GCP.",
       },
     ],
   },

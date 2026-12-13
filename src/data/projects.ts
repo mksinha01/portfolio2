@@ -57,11 +57,11 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "smart-goggles",
     number: "01",
-    title: "Drishti AI – Voice & Vision Companion",
-    tagline: "Android Kotlin + LiveKit Voice Agent + On-device TFLite YOLOv8n & optional ESP32-CAM streaming",
+    title: "Drishti AI – Smart Goggles",
+    tagline: "Vision assistant for visually impaired users combining real-time object detection, OCR & audio feedback",
     tier: "flagship",
     categories: ["Computer Vision", "Voice AI", "Robotics & Embedded"],
-    status: "Android + Edge Repo · 2025–2026",
+    status: "2025 – 2026",
     metricHighlight: "24/7 Foreground Service · Offline LocalTTS Safety Alerts",
     overview:
       "A voice-first assistive companion for visually impaired users built as an Android Native (Kotlin) foreground service paired with a LiveKit Voice Agent, on-device TensorFlow Lite (YOLOv8n) obstacle detection, OCR reading mode, FallDetector, and optional ESP32-CAM Wi-Fi MJPEG streaming.",
@@ -95,7 +95,7 @@ export const projectsData: ProjectItem[] = [
       "Splitting urgent offline safety narration (LocalTTS + TFLite) from conversational WebRTC voice turns so obstacles are announced without cloud delay.",
       "Managing Android foreground service lifecycle, mode switching (Assistive, Navigation, Reading), and optional ESP32-CAM MJPEG streams cleanly.",
     ],
-    stack: ["Kotlin (Android)", "LiveKit Agents", "TensorFlow Lite", "YOLOv8n", "ESP32-CAM", "Sarvam / Gemini / Groq"],
+    stack: ["Python", "Raspberry Pi", "YOLOv8", "OpenCV", "OCR", "TTS", "Kotlin (Android)", "LiveKit Agents", "TensorFlow Lite"],
     imagePath: "/images/projects/drishti-prototype.jpg",
     isRealPhoto: true,
     gallery: [
@@ -119,14 +119,14 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "ai-avatar-counsellor",
     number: "02",
-    title: "AI Avatar Counsellor (MindfulU)",
-    tagline: "Interactive student wellness & career counseling platform with LiveKit WebRTC & Beyond Presence avatars",
+    title: "AI Avatar Counsellor for Students",
+    tagline: "Real-time voice avatar for career, academic and wellbeing guidance with context-aware LangChain memory",
     tier: "flagship",
     categories: ["Voice AI", "Generative AI & Agents"],
     status: "Live Demo · 2025–2026",
-    metricHighlight: "Sub-second LiveKit WebRTC Audio & Video Streaming",
+    metricHighlight: "Context-Aware LangChain Memory · Real-Time WebRTC Avatar",
     overview:
-      "Full-stack student counseling and wellness web platform built with React 18, TypeScript, Vite, Tailwind CSS, and shadcn/ui—connecting students to interactive 3D/video counselor personas powered by LiveKit WebRTC, Beyond Presence avatars, Firebase Auth, and n8n workflow automation.",
+      "Full-stack student counseling platform built with React 18, TypeScript, LangChain, Pipecat, LiveKit WebRTC, Beyond Presence avatars, OpenCV, and n8n—delivering real-time career, academic, and wellbeing guidance with context-aware conversational memory.",
     problem:
       "Over 80% of struggling students hesitate to visit campus counseling centers due to stigma and scheduling friction, while plain text chatbots feel impersonal during sensitive discussions.",
     solution:
@@ -157,7 +157,7 @@ export const projectsData: ProjectItem[] = [
       "Synchronizing LiveKit WebRTC media tracks cleanly with Beyond Presence avatar state inside React.",
       "Designing ephemeral stream processing and ethical guardrails for sensitive student wellbeing conversations.",
     ],
-    stack: ["React 18", "TypeScript", "Vite", "Tailwind CSS", "shadcn/ui", "LiveKit", "Beyond Presence", "Firebase", "n8n"],
+    stack: ["LangChain", "Pipecat", "OpenCV", "LiveKit", "Beyond Presence", "React 18", "TypeScript", "Firebase", "n8n"],
     imagePath: "/images/projects/ai-avatar-counsellor.jpg",
     visualVariant: "mh2-vecna",
     githubUrl: "https://github.com/mksinha01/AI_AVATAR-XP",
@@ -166,11 +166,11 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "find-missing-people",
     number: "03",
-    title: "Find Missing People (FIND-MISSING-PEP)",
-    tagline: "Edge-native missing-person CCTV detection using SCRFD, ArcFace, ByteTrack & FAISS (7th Rank, Lenovo LEAP)",
+    title: "Find Missing People",
+    tagline: "Face-recognition system matching reported identities against CCTV streams with automated last-seen alerts",
     tier: "flagship",
     categories: ["Computer Vision", "Generative AI & Agents"],
-    status: "7th Rank · Lenovo LEAP Hackathon 2026",
+    status: "2026 · 7th Rank, Lenovo LEAP",
     metricHighlight: "Microsecond FAISS IndexFlatIP Lookup · M-of-N Temporal Verification",
     overview:
       "Edge-native missing-person detection and CCTV surveillance network deploying SCRFD face detection, ArcFace embeddings, and ByteTrack tracking on edge nodes—paired with FAISS (`IndexFlatIP`) similarity search, FastAPI, PostgreSQL, Redis, React, and an Android (Kotlin) app.",
@@ -204,7 +204,7 @@ export const projectsData: ProjectItem[] = [
       "Eliminating single-frame false positives across low-resolution CCTV feeds via M-of-N temporal verification.",
       "Guaranteeing zero lost detections during network outages using an offline-first SQLite WAL queue on edge PCs.",
     ],
-    stack: ["Python", "FastAPI", "PySide6", "OpenCV", "SCRFD", "ArcFace", "ByteTrack", "FAISS", "PostgreSQL", "Redis", "React", "Android (Kotlin)", "Docker"],
+    stack: ["Python", "OpenCV", "ArcFace", "FastAPI", "React", "PostgreSQL", "Pinecone", "SCRFD", "ByteTrack", "FAISS", "Redis", "PySide6", "Docker"],
     imagePath: "/images/projects/find-missing-edge-agent.jpg",
     isRealPhoto: true,
     gallery: [
@@ -232,8 +232,8 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "livekit-voice-agent",
     number: "04",
-    title: "AI Voice Sales Bot (SaaS Closer)",
-    tagline: "Multilingual full-duplex WebRTC voice agent powered by LiveKit, Gemini 2.0 Flash, Deepgram, Cartesia & Edge TTS",
+    title: "AI-Voice-Sales-Bot",
+    tagline: "Built and Dockerised a real-time WebRTC voice agent supporting concurrent voice sessions",
     tier: "flagship",
     categories: ["Voice AI", "Generative AI & Agents"],
     status: "Built & Dockerised · 2025",
@@ -270,7 +270,7 @@ export const projectsData: ProjectItem[] = [
       "Coordinating zero-polling WebRTC data-channel transcripts with full-duplex barge-in across 4 languages.",
       "Enforcing strict 6-class structured post-call sales outcome extraction with LangChain + Pydantic.",
     ],
-    stack: ["LiveKit", "Gemini 2.0 Flash", "Deepgram", "Cartesia", "Edge TTS", "Silero VAD", "LangChain", "FastAPI", "Docker"],
+    stack: ["LiveKit", "Pipecat", "ElevenLabs", "Docker", "WebRTC", "Deepgram", "Cartesia", "Gemini 2.0 Flash", "LangChain", "FastAPI"],
     imagePath: "/images/projects/livekit-voice-agent.jpg",
     visualVariant: "mh2-vecna",
     githubUrl: "https://github.com/mksinha01/AI-Voice-Sales-Bot",
@@ -279,11 +279,11 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "ai-class-test-checker",
     number: "05",
-    title: "RAG-Based AI Agent for Automated Test Evaluation",
-    tagline: "Retrieval-augmented AI agent evaluating student answers against reference materials (2025 – 2026)",
+    title: "RAG Agent for Automated Test Evaluation",
+    tagline: "Evaluated student answers against reference material using semantic retrieval and LLM-generated feedback",
     tier: "engineering",
     categories: ["Generative AI & Agents", "Automation"],
-    status: "Built · 2025–2026",
+    status: "2025 – 2026",
     overview:
       "Retrieval-augmented AI agent built with LangChain, Python, Vector Databases, and n8n automation to evaluate student answers against reference course materials and generate contextual feedback.",
     problem:
@@ -311,7 +311,7 @@ export const projectsData: ProjectItem[] = [
       "Grounding LLM scoring strictly in retrieved reference material to prevent hallucinated deductions.",
       "Enforcing structured feedback schemas across varied descriptive answer lengths.",
     ],
-    stack: ["LangChain", "Python", "RAG", "Vector Database", "LLMs", "n8n"],
+    stack: ["LangChain", "Python", "Vector DB", "LLMs", "RAG", "n8n"],
     imagePath: "/images/projects/rag-test-evaluator.jpg",
     visualVariant: "test-checker",
     githubUrl: null,

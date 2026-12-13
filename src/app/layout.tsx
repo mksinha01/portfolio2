@@ -27,36 +27,39 @@ const caveat = Caveat({
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://manojsinha.cv"),
-  title: "Manoj Kumar Sinha — Generative AI Developer | AI Agents, RAG & Vision",
+  title: "Manoj Kumar Sinha — Gen AI & Agentic AI Developer | Voice Agents | LLM Automation",
   description:
-    "B.Tech CSE (Data Science), CSVTU Bhilai · IIT Ropar Summership 2026 · Open to 6-month internships. Building LLM applications, AI agents, RAG pipelines, real-time voice interfaces, and edge computer vision.",
+    "B.Tech (Hons.) CSE (Data Science), CSVTU Bhilai (CGPA: 8.1/10) · IIT Ropar Summership 2026 · NIT Raipur Research Intern. Building RAG-based AI agents, real-time voice agents, and computer vision products.",
   keywords: [
     "Manoj Kumar Sinha",
-    "Generative AI Developer",
-    "AI Agents",
+    "Gen AI & Agentic AI Developer",
+    "Voice Agents",
+    "LLM Automation",
+    "LangChain",
+    "LlamaIndex",
     "RAG",
-    "LLMs",
-    "Computer Vision",
     "LiveKit",
-    "TensorFlow Lite",
+    "Pipecat",
+    "Computer Vision",
     "ArcFace",
-    "FAISS",
+    "YOLOv8",
     "CSVTU Bhilai",
     "IIT Ropar",
+    "NIT Raipur",
     "Nextronix Robotics Club",
   ],
   authors: [{ name: "Manoj Kumar Sinha", url: "https://github.com/mksinha01" }],
   openGraph: {
-    title: "Manoj Kumar Sinha — Generative AI Developer | AI Agents, RAG & Vision",
+    title: "Manoj Kumar Sinha — Gen AI & Agentic AI Developer | Voice Agents | LLM Automation",
     description:
-      "B.Tech CSE (Data Science), CSVTU Bhilai · IIT Ropar Summership 2026 · Open to 6-month internships.",
+      "B.Tech (Hons.) CSE (Data Science), CSVTU Bhilai (CGPA: 8.1/10) · IIT Ropar Summership 2026 · NIT Raipur Research Intern.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Manoj Kumar Sinha — Generative AI Developer | AI Agents, RAG & Vision",
+    title: "Manoj Kumar Sinha — Gen AI & Agentic AI Developer | Voice Agents | LLM Automation",
     description:
-      "B.Tech CSE (Data Science), CSVTU Bhilai · IIT Ropar Summership 2026 · Open to 6-month internships.",
+      "B.Tech (Hons.) CSE (Data Science), CSVTU Bhilai (CGPA: 8.1/10) · IIT Ropar Summership 2026 · NIT Raipur Research Intern.",
   },
 };
 

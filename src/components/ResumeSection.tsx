@@ -35,8 +35,9 @@ export function ResumeSection() {
                 Want to know more about my technical journey?
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-[#27272A] sm:text-base">
-                Download or preview my resume covering IIT Ropar Summership 2026, NIT Raipur
-                THINK Lab, real-time voice agents, and Nextronix Robotics Club leadership.
+                Download or preview my latest resume covering IIT Ropar Summership 2026, NIT Raipur
+                THINK Lab, Gen AI &amp; agentic workflows, computer vision systems, and Nextronix
+                Robotics Club leadership.
               </p>
             </div>
 
