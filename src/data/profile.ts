@@ -58,7 +58,7 @@ export const profileData: ProfileData = {
   availability: "GEN AI & AGENTIC AI DEVELOPER · IIT ROPAR SUMMERSHIP '26",
   location: "Bhilai, India",
   profileImage: null,
-  resumePdfUrl: "/MKSINHA_RESUME.pdf",
+  resumePdfUrl: "/MKSINHA_RESUME.pdf?v=1ca2fe35",
   resumeFileName: "MKSINHA_RESUME.pdf",
   education: {
     degree: "B.Tech (Hons.) CSE — Data Science",

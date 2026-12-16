@@ -2,6 +2,7 @@ import React from "react";
 import { Mail } from "lucide-react";
 import { profileData } from "@/data/profile";
 import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
+import { ResumeDownloadButton } from "@/components/ResumeDownloadButton";
 import { VisitorCounter } from "@/components/VisitorCounter";
 
 export function Footer() {
@@ -33,6 +34,9 @@ export function Footer() {
           <a href="#experience" className="hover:underline">
             EXPERIENCE
           </a>
+          <a href="#resume" className="hover:underline">
+            RESUME
+          </a>
           <a href="#contact" className="hover:underline">
             CONTACT
           </a>
@@ -40,6 +44,7 @@ export function Footer() {
 
           <div className="flex flex-wrap items-center gap-2.5">
             <VisitorCounter />
+            <ResumeDownloadButton variant="icon" />
             <a
               href={profileData.contact.github}
               target="_blank"

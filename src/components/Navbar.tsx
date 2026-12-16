@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
-import { Award, Briefcase, Cpu, Home, Layers, LayoutGrid, Menu, Moon, Smile, Sun, User, X } from "lucide-react";
+import { Award, Briefcase, Cpu, FileText, Home, Layers, LayoutGrid, Menu, Moon, Smile, Sun, User, X } from "lucide-react";
 import { profileData } from "@/data/profile";
 import { useTheme } from "@/components/ThemeProvider";
 import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
@@ -225,9 +225,17 @@ const navItems = [
               );
             })}
             <a
+              href="#resume"
+              onClick={() => setMobileOpen(false)}
+              className="crayon-btn flex items-center gap-2 rounded-lg bg-[#B5E5CF] px-3 py-2.5 font-mono text-xs font-semibold text-[#141414]"
+            >
+              <FileText className="h-3.5 w-3.5" />
+              RESUME
+            </a>
+            <a
               href="#contact"
               onClick={() => setMobileOpen(false)}
-              className="crayon-btn col-span-2 flex items-center justify-center gap-2 rounded-lg bg-[#141414] px-3 py-2.5 font-mono text-xs font-bold text-white"
+              className="crayon-btn flex items-center justify-center gap-2 rounded-lg bg-[#141414] px-3 py-2.5 font-mono text-xs font-bold text-white"
             >
               CONTACT ME
             </a>
