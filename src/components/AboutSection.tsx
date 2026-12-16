@@ -8,7 +8,7 @@ import { profileData } from "@/data/profile";
 export function AboutSection() {
   return (
     <section id="about" className="relative py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-8">
+      <div className="sheet mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}

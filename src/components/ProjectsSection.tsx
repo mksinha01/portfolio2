@@ -45,7 +45,7 @@ export function ProjectsSection({
 
   return (
     <section id="projects" className="relative py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-8">
+      <div className="sheet mx-auto">
         <div>
           <span className="inline-block -rotate-1 border border-[#141414] bg-[#BAE6FD] px-3.5 py-1 font-hand text-xl font-bold text-[#141414] shadow-[2px_2px_0_#141414]">
             04 // case studies &amp; builds

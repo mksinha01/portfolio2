@@ -85,7 +85,7 @@ export function ContactSection() {
 
   return (
     <section id="contact" className="relative py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-8">
+      <div className="sheet mx-auto">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-10">
           {/* Left direct contact cards */}
           <div className="lg:col-span-5">

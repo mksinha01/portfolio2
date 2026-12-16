@@ -121,3 +121,165 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(20, 20, 20, 0.45);
 }
+
+/* Bound pages sit above the desk. Keep perspective off the sections themselves
+   so fixed dialogs remain relative to the viewport. */
+.portfolio-desk {
+  --desk: #aec8eb;
+  --edge: #cec6b8;
+  --paper: #fffdf6;
+  --cover: #2d55ca;
+  background-color: var(--desk);
+  background-image:
+    linear-gradient(90deg, #18365a18 1px, transparent 1px),
+    linear-gradient(#18365a18 1px, transparent 1px),
+    radial-gradient(ellipse at 34% 10%, #ffffff60, transparent 72%);
+  background-size: 28px 28px, 28px 28px, 100% 100vh;
+  background-attachment: fixed;
+  overflow: clip;
+}
+
+[data-theme="dark"] .portfolio-desk {
+  --desk: #080f22;
+  --edge: #394056;
+  --paper: #151c2c;
+  --cover: #4868b9;
+  background-image: linear-gradient(90deg, #ffffff0c 1px, transparent 1px),
+    linear-gradient(#ffffff0c 1px, transparent 1px);
+}
+
+.portfolio-desk main > section:not(#home) { padding-block: clamp(38px, 5vw, 68px); }
+.portfolio-desk #about { padding-top: 96px; }
+#about, #resume { --cover: #e99a2b; }
+#skills, #achievements { --cover: #399b7d; }
+#experience, #contact { --cover: #ec638a; }
+
+.sheet {
+  --margin: clamp(44px, 5vw, 72px);
+  position: relative;
+  width: min(90%, 1220px);
+  padding: clamp(32px, 4vw, 60px) var(--margin);
+  border-radius: 6px 20px 20px 6px;
+  border: 1px solid var(--edge);
+  background:
+    linear-gradient(90deg, #24180c24, transparent 3%, transparent 97%, #40190d0a),
+    linear-gradient(90deg, transparent calc(var(--margin) - 16px), #f76e6e80 calc(var(--margin) - 16px) calc(var(--margin) - 15px), transparent 0),
+    repeating-linear-gradient(transparent 0 39px, var(--grid-line) 39px 40px),
+    var(--paper);
+  box-shadow:
+    1px 2px var(--edge), 2px 4px var(--paper), 3px 5px var(--edge),
+    4px 7px var(--paper), 5px 9px var(--edge),
+    4px 10px 0 5px var(--cover), 5px 13px 0 5px #172039,
+    12px 25px 18px -8px #0b163659, 24px 46px 50px -18px #0b16364d;
+}
+
+/* Glints and shadows on the spiral binding repeat along the paper edge. */
+.sheet::before, .sheet::after {
+  content: "";
+  position: absolute;
+  inset: 20px auto 20px -18px;
+  width: 46px;
+  pointer-events: none;
+  background: radial-gradient(circle at 33px 28px, #111827 7px, #756c60 8px, transparent 9px) 0 0 / 100% 56px;
+}
+.sheet::after {
+  width: 37px;
+  background: repeating-linear-gradient(#192237 0, #929fb2 1px, white 3px, #8995a8 5px, #3a4559 7px, #111728 9px, transparent 10px 56px);
+  background-position-y: 22px;
+  filter: drop-shadow(1px 3px 1px #0b16363d);
+}
+.cover { perspective: 1250px; }
+.nameplate { transform-style: preserve-3d; }
+.nameplate > svg { filter: drop-shadow(3px 10px 5px #1b182526); }
+.nameplate > div { translate: 0 0 36px; }
+.cover h1, .sheet h2 { text-shadow: 0 2px var(--edge), 1px 4px 5px #1a192219; }
+.portfolio-desk header { box-shadow: 0 4px #1b2444, 0 9px 20px #09112836; }
+.portfolio-desk .crayon-btn {
+  box-shadow: 0 4px var(--border-ink), 1px 8px 8px #09112830;
+}
+.portfolio-desk .crayon-btn:active { translate: 0 3px; box-shadow: 0 1px var(--border-ink); }
+
+.stationery { position: absolute; inset: 0; pointer-events: none; }
+.pencil {
+  position: absolute;
+  top: 40%;
+  right: 7%;
+  width: 32px;
+  height: 260px;
+  border-radius: 6px 6px 0 0;
+  transform: rotate(23deg);
+  background:
+    linear-gradient(90deg,#0002, transparent 28%, #fff5 38%, transparent 55%, #0003),
+    linear-gradient(#f47987 27px, #526078 28px, #fafafa 30px, #8c93a0 32px, #e3e9f1 35px, #757d8b 46px, #fafafa 48px, #434754 50px, transparent 51px),
+    linear-gradient(90deg,#ffb21d 25%, #ffdc4f 25% 71%, #e98809 71%);
+  filter: drop-shadow(10px 14px 6px #36231245);
+}
+.pencil::after {
+  content:"";
+  position:absolute;
+  inset: 100% 0 auto;
+  height: 49px;
+  background: linear-gradient(transparent 70%, #242437 70%), linear-gradient(90deg,#c38359,#ffe0ac 42%,#b47546);
+  clip-path: polygon(0 0,100% 0,50% 100%);
+}
+.paperclip, .paperclip::after {
+  position: absolute;
+  width: 41px;
+  height: 114px;
+  border: 6px solid #fa526b;
+  box-shadow: inset 1px 2px #ffb0bc, 2px 2px #a41839, 5px 7px 5px #36112838;
+  border-radius: 36px;
+}
+.paperclip { left: 9%; top: -16px; transform: rotate(-22deg); }
+.paperclip::after { content:""; inset: 12px 0 0 6px; width: 21px; height: 74px; border-bottom-color: transparent; }
+
+@media (max-width: 1180px) { .pencil { display: none; } }
+@media (max-width: 700px) {
+  .sheet {
+    --margin: 16px;
+    width: calc(100% - 42px);
+    margin-left: 22px;
+    border-radius: 4px 12px 12px 4px;
+    overflow-wrap: anywhere;
+  }
+  .sheet::before, .sheet::after { transform-origin: left; scale: .53 1; left: -10px; }
+  .paperclip { scale: .55; transform-origin: top; }
+  .sheet .crayon-card:not(.overflow-hidden) { padding-inline: min(4vw, 20px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .sheet {
+      animation: turn-page linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+      transform-origin: 50% 12vh;
+    }
+    #home .sheet {
+      animation-name: lift-cover;
+      animation-range: exit 0% exit 100%;
+      transform-origin: 50% 80%;
+    }
+  }
+  @media (hover:hover) and (pointer:fine) {
+    .sheet :has(> .crayon-card) { perspective: 1200px; }
+    .crayon-card {
+      transition: rotate .22s ease-out, translate .22s, box-shadow .22s;
+    }
+    .crayon-card:hover {
+      transform: none;
+      rotate: var(--tilt, none);
+      translate: 0 -4px 8px;
+      box-shadow: 3px 6px var(--border-ink), 6px 17px 20px #1c23432e;
+    }
+  }
+}
+
+@keyframes turn-page {
+  from { transform: perspective(1500px) translateZ(-110px) rotateX(-12deg); }
+  to { transform: none; }
+}
+@keyframes lift-cover {
+  from { transform: none; }
+  to { transform: perspective(1500px) translateZ(-155px) rotateX(14deg); }
+}

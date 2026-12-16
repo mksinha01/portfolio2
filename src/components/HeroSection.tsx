@@ -3,7 +3,6 @@
 import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { ArrowUpRight, LayoutGrid } from "lucide-react";
-import { ProjectCube } from "./ProjectCube";
 import { profileData } from "@/data/profile";
 import { ResumeDownloadButton } from "@/components/ResumeDownloadButton";
 import { VisitorCounter } from "@/components/VisitorCounter";
@@ -60,7 +59,7 @@ function PixelWordmark({ fill }: { fill: string }) {
   );
 }
 
-export function HeroSection({ open }: { open: (slug: string) => void }) {
+export function HeroSection() {
   const mounted = useIsMounted();
   const stageRef = useRef<HTMLDivElement | null>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
@@ -79,6 +78,8 @@ export function HeroSection({ open }: { open: (slug: string) => void }) {
   // Normalized pointer (-1 to 1) for multi-layer sticker parallax
   const normX = useMotionValue(0);
   const normY = useMotionValue(0);
+  const rotateX = useSpring(useTransform(normY, [-1, 1], [7, -7]));
+  const rotateY = useSpring(useTransform(normX, [-1, 1], [-10, 10]));
   const parallaxXSlow = useSpring(useTransform(normX, [-1, 1], [-14, 14]), {
     stiffness: 120,
     damping: 20,
@@ -148,10 +149,14 @@ export function HeroSection({ open }: { open: (slug: string) => void }) {
       ref={stageRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden pt-24 pb-20 sm:pt-28 sm:pb-24"
+      className="relative flex min-h-svh flex-col items-center justify-center pt-24 pb-16 sm:pt-28"
     >
-      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-14 px-4 text-center sm:px-8 lg:grid-cols-[1.25fr_1fr]">
-        <div className="flex min-w-0 flex-col items-center">
+      <div className="sheet relative mx-auto w-full text-center">
+        <div aria-hidden="true" className="stationery">
+          <i className="pencil" />
+          <i className="paperclip" />
+        </div>
+        <div className="cover flex min-w-0 flex-col items-center">
           {/* Handwritten "my name is" + double underline */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -189,7 +194,8 @@ export function HeroSection({ open }: { open: (slug: string) => void }) {
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.55, delay: 0.15 }}
-            className="relative my-2 w-full max-w-[680px] select-none"
+            style={{ rotateX, rotateY }}
+            className="nameplate relative my-2 w-full max-w-[680px] select-none"
           >
             {/* Top-left parallax sticker pill: MADE THINGS */}
             <motion.div
@@ -234,6 +240,7 @@ export function HeroSection({ open }: { open: (slug: string) => void }) {
               aria-label="MANOJ — interactive pixel block nameplate with mouse-tracking X-ray selection box."
             >
               <defs>
+                <g id="manoj-letters"><PixelWordmark fill="currentColor" /></g>
                 <linearGradient id="sketchFrameGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                   <stop offset="0%" stopColor="#FF6B35" />
                   <stop offset="65%" stopColor="#FF6B35" />
@@ -253,7 +260,11 @@ export function HeroSection({ open }: { open: (slug: string) => void }) {
               />
 
               {/* Base MANOJ pixels */}
-              <PixelWordmark fill="var(--text-primary)" />
+              {[6, 5, 4, 3, 2, 1].map(depth => (
+                <use key={depth} href="#manoj-letters" x={depth * .7} y={depth}
+                  color={depth === 6 ? "#141414" : "#ff8a38"} />
+              ))}
+              <use href="#manoj-letters" color="var(--text-primary)" />
 
               {/* Mouse-reactive Black X-Ray Selection Box */}
               <rect
@@ -266,7 +277,8 @@ export function HeroSection({ open }: { open: (slug: string) => void }) {
 
               {/* White inverted MANOJ pixels inside the selection box */}
               <g clipPath="url(#xrayClip)">
-                <PixelWordmark fill="#FFFFFF" />
+                <use href="#manoj-letters" x="3" y="5" color="#426aff" />
+                <use href="#manoj-letters" color="#FFFFFF" />
               </g>
 
               {/* Live Figma-style coordinate readout inside box */}
@@ -451,7 +463,6 @@ export function HeroSection({ open }: { open: (slug: string) => void }) {
             <VisitorCounter />
           </div>
         </div>
-        <ProjectCube open={open} />
       </div>
     </section>
   );

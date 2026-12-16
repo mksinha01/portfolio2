@@ -23,7 +23,7 @@ export function ResumeSection() {
 
   return (
     <section id="resume" className="relative py-14 sm:py-16">
-      <div className="mx-auto max-w-6xl px-4 sm:px-8">
+      <div className="sheet mx-auto">
         <div className="rounded-2xl border-[2px] border-[#141414] bg-[#F6C846] p-7 text-[#141414] shadow-[6px_6px_0_#141414] sm:p-10">
           <div className="flex flex-col justify-between gap-7 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
