@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRight, MailCheck, MessageSquareText, Workflow } from "lucide-react";
 import React from "react";
 import Image from "next/image";
 import { ProjectItem } from "@/data/projects";
@@ -10,6 +11,33 @@ interface ProjectVisualProps {
 }
 
 export function ProjectVisual({ project, compact = false }: ProjectVisualProps) {
+  if (project.visualVariant === "resolveloop-ai") {
+    return (
+      <div
+        role="img"
+        aria-label="Feedback enters AI triage and the customer receives a resolution email after staff review"
+        className="flex h-full items-center justify-center gap-2 bg-[#152039] px-2 text-white"
+        style={{ backgroundImage: "radial-gradient(#ffffff24 1px, transparent 1px)", backgroundSize: "16px 16px" }}
+      >
+        {[
+          { label: "Feedback", Icon: MessageSquareText, color: "bg-[#BAE6FD]" },
+          { label: "AI triage", Icon: Workflow, color: "bg-[#F6C846]" },
+          { label: "Resolved", Icon: MailCheck, color: "bg-[#B5E5CF]" },
+        ].map(({ label, Icon, color }, index) => (
+          <React.Fragment key={label}>
+            {index > 0 && <ArrowRight className="mb-6 w-4 shrink" />}
+            <div className="flex flex-col items-center gap-3 font-mono text-[10px] font-bold">
+              <span className={`rounded-xl border-2 border-black p-3 text-[#141414] shadow-[3px_4px_0_#070d19] ${color}`}>
+                <Icon size={compact ? 22 : 28} />
+              </span>
+              {label}
+            </div>
+          </React.Fragment>
+        ))}
+      </div>
+    );
+  }
+
   if (project.imagePath) {
     return (
       <div className="relative h-full w-full overflow-hidden bg-[#F3F0E8]">

@@ -39,7 +39,8 @@ export interface ProjectItem {
   | "find-missing"
   | "test-checker"
   | "shorts-gen"
-  | "line-follower";
+  | "line-follower"
+  | "resolveloop-ai";
   githubUrl: string | null;
   demoUrl: string | null;
 }
@@ -439,5 +440,46 @@ export const projectsData: ProjectItem[] = [
     visualVariant: "line-follower",
     githubUrl: null,
     demoUrl: null,
+  },
+  {
+    slug: "resolveloop-ai",
+    number: "09",
+    title: "ResolveLoop AI",
+    tagline: "Routes customer feedback to the right team and emails the customer once a staff member confirms the fix.",
+    tier: "engineering",
+    categories: ["Generative AI & Agents", "Automation"],
+    status: "Open source",
+    overview:
+      "A customer submits a rating and a message. ResolveLoop AI sends the ticket to a billing, technical support, or general support group in Telegram. Staff can reply there to close the ticket and send the customer a resolution note.",
+    problem:
+      "When feedback arrives through a form and support teams work in chat, requests can get lost between inboxes. Customers often have to ask whether anyone fixed the issue.",
+    solution:
+      "I connected the feedback form, team chats, and customer email through n8n. AI sorts incoming tickets, while authorized staff decide when a case is resolved.",
+    architecture: [
+      {
+        layer: "01 / Intake",
+        title: "Validate and protect feedback",
+        detail: "A Vercel function validates submissions. n8n masks sensitive details and checks for duplicates in Supabase.",
+      },
+      {
+        layer: "02 / Routing",
+        title: "Classify the request",
+        detail: "Jev classifies each message. Groq handles uncertain results or errors. If both models fail, the general team reviews the ticket.",
+      },
+      {
+        layer: "03 / Resolution",
+        title: "Confirm the fix in Telegram",
+        detail: "A staff reply claims the ticket in PostgreSQL. The workflow emails the resolution via SMTP and confirms closure in chat.",
+      },
+    ],
+    challenges: [
+      "Preventing duplicate emails when two staff members resolve the same ticket at once.",
+      "Recovering from delivery failures with a retry job that runs every five minutes.",
+    ],
+    stack: ["n8n", "OpenRouter", "Groq", "Supabase", "PostgreSQL", "Telegram", "Vercel"],
+    imagePath: null,
+    visualVariant: "resolveloop-ai",
+    githubUrl: "https://github.com/mksinha01/ResolveLoop-AI",
+    demoUrl: "https://resolveai-ashy.vercel.app/",
   },
 ];
