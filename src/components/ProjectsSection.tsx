@@ -54,7 +54,7 @@ export function ProjectsSection({
             Flagship AI Case Studies &amp; Hardware Systems.
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-[var(--text-muted)] sm:text-base">
-            Three signature AI systems highlighted first, followed by robotics, local LLM, and
+            Four signature AI systems highlighted first, followed by robotics, local LLM, and
             automation prototypes. Click any card to inspect problem, solution, and architecture.
           </p>
         </div>

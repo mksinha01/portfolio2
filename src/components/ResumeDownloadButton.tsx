@@ -1,195 +1,111 @@
 "use client";
 
-import React, { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { Check, Download, FileCheck2 } from "lucide-react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { Download, X } from "lucide-react";
 import { profileData } from "@/data/profile";
+import { Hamster } from "./Hamster";
+import styles from "./Bookshop.module.css";
 
-interface ResumeDownloadButtonProps {
-  variant?: "hero" | "resume" | "icon";
+const variants = {
+  icon: "h-9 w-9 justify-center rounded-full bg-[#15803d] text-white",
+  hero: "bg-[var(--bg-secondary)] px-5 py-3 text-[var(--text-primary)]",
+  resume: "rounded-lg bg-[#141414] px-6 py-3.5 text-white",
+  preview: "rounded-lg bg-[#141414] px-3 py-1.5 text-white",
+};
+
+export function ResumeDownloadButton({variant="hero",label="RESUME PDF"}: {
+  variant?: keyof typeof variants;
   label?: string;
-}
+}) {
+  const [play, setPlay] = useState(0);
 
-const CONFETTI = [
-  { dx: -26, dy: -28, color: "#F6C846", rot: -25 },
-  { dx: 24, dy: -32, color: "#FF5D9E", rot: 35 },
-  { dx: -34, dy: 4, color: "#B5E5CF", rot: -45 },
-  { dx: 34, dy: -6, color: "#2563EB", rot: 20 },
-  { dx: -16, dy: 24, color: "#FF6B35", rot: 40 },
-  { dx: 20, dy: 24, color: "#F6C846", rot: -30 },
-];
-
-export function ResumeDownloadButton({
-  variant = "hero",
-  label = "RESUME PDF",
-}: ResumeDownloadButtonProps) {
-  const [stage, setStage] = useState<"idle" | "packing" | "done">("idle");
-
-  const handleDownload = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (stage !== "idle") {
-      e.preventDefault();
-      return;
+  useEffect(()=>{
+    if(!play) return;
+    const close = () => setPlay(0);
+    const timer = window.setTimeout(close, 5900);
+    function escape(e: KeyboardEvent) {
+      if(e.key==="Escape") {
+        e.stopPropagation();
+        close();
+      }
     }
+    window.addEventListener("keydown",escape,true);
+    return ()=>{
+      window.clearTimeout(timer);
+      window.removeEventListener("keydown",escape,true);
+    };
+  },[play]);
 
-    setStage("packing");
-    setTimeout(() => {
-      setStage("done");
-    }, 480);
-    setTimeout(() => {
-      setStage("idle");
-    }, 2600);
-  };
-
-  if (variant === "icon") {
-    return (
-      <div className="relative inline-flex">
-        <motion.a
-          href={profileData.resumePdfUrl}
-          download={profileData.resumeFileName}
-          onClick={handleDownload}
-          whileHover={{ scale: 1.08 }}
-          whileTap={{ scale: 0.9 }}
-          title="Download Resume PDF"
-          aria-label="Download Resume PDF"
-          className={`crayon-btn relative inline-flex h-9 w-9 items-center justify-center overflow-hidden rounded-full transition-colors ${
-            stage === "done"
-              ? "bg-[#B5E5CF] text-[#141414]"
-              : "bg-[#22C55E] text-white"
-          }`}
-        >
-          <AnimatePresence mode="wait">
-            {stage === "done" ? (
-              <motion.span
-                key="done-icon"
-                initial={{ scale: 0.4, rotate: -30 }}
-                animate={{ scale: 1, rotate: 0 }}
-                exit={{ scale: 0.5, opacity: 0 }}
-              >
-                <Check className="h-4 w-4" />
-              </motion.span>
-            ) : (
-              <motion.span
-                key="dl-icon"
-                animate={stage === "packing" ? { y: [0, 3, 0] } : {}}
-                transition={{ repeat: Infinity, duration: 0.35 }}
-              >
-                <Download className="h-4 w-4" />
-              </motion.span>
-            )}
-          </AnimatePresence>
-        </motion.a>
-
-        {stage === "done" && (
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-            {CONFETTI.map((c, i) => (
-              <motion.span
-                key={i}
-                initial={{ x: 14, y: 14, scale: 1, opacity: 1, rotate: 0 }}
-                animate={{ x: 14 + c.dx, y: 14 + c.dy, scale: 0.4, opacity: 0, rotate: c.rot }}
-                transition={{ duration: 0.55, ease: "easeOut" }}
-                style={{ backgroundColor: c.color }}
-                className="absolute h-2 w-2 rounded-[2px] border border-[#141414]"
-              />
-            ))}
-          </div>
-        )}
-      </div>
-    );
-  }
-
-  const isResumeBanner = variant === "resume";
-
-  return (
-    <div className="relative inline-flex">
-      <motion.a
-        href={profileData.resumePdfUrl}
-        download={profileData.resumeFileName}
-        onClick={handleDownload}
-        whileHover={{ y: -2 }}
-        whileTap={{ scale: 0.95 }}
-        className={`crayon-btn relative inline-flex items-center gap-2 overflow-hidden font-mono text-xs font-bold tracking-wider ${
-          isResumeBanner
-            ? stage === "done"
-              ? "rounded-lg bg-[#B5E5CF] px-6 py-3.5 text-[#141414]"
-              : "rounded-lg bg-[#141414] px-6 py-3.5 text-white"
-            : stage === "done"
-            ? "bg-[#B5E5CF] px-5 py-3 text-[#141414]"
-            : "bg-[var(--bg-secondary)] px-5 py-3 text-[var(--text-primary)]"
-        }`}
-      >
-        {/* Animated fill bar while packing */}
-        {stage === "packing" && (
-          <motion.span
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 0.45, ease: "easeInOut" }}
-            className="absolute inset-0 origin-left bg-[#2563EB]/25"
-          />
-        )}
-
-        <AnimatePresence mode="wait">
-          {stage === "idle" && (
-            <motion.span
-              key="idle"
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.15 }}
-              className="relative z-10 inline-flex items-center gap-2"
-            >
-              <Download
-                className={`h-4 w-4 ${isResumeBanner ? "text-[#F6C846]" : "text-[#2563EB]"}`}
-              />
-              <span>{label}</span>
-            </motion.span>
-          )}
-
-          {stage === "packing" && (
-            <motion.span
-              key="packing"
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.15 }}
-              className="relative z-10 inline-flex items-center gap-2"
-            >
-              <Download className="h-4 w-4 animate-bounce text-[#2563EB]" />
-              <span>SAVING PDF...</span>
-            </motion.span>
-          )}
-
-          {stage === "done" && (
-            <motion.span
-              key="done"
-              initial={{ opacity: 0, scale: 0.85 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              transition={{ type: "spring", stiffness: 360, damping: 18 }}
-              className="relative z-10 inline-flex items-center gap-2"
-            >
-              <FileCheck2 className="h-4 w-4 text-[#15803D]" />
-              <span>DOWNLOADED!</span>
-            </motion.span>
-          )}
-        </AnimatePresence>
-      </motion.a>
-
-      {/* Tactile confetti squares bursting out on save */}
-      {stage === "done" && (
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          {CONFETTI.map((c, i) => (
-            <motion.span
-              key={i}
-              initial={{ x: 0, y: 0, scale: 1, opacity: 1, rotate: 0 }}
-              animate={{ x: c.dx * 1.4, y: c.dy * 1.2, scale: 0.4, opacity: 0, rotate: c.rot }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
-              style={{ backgroundColor: c.color }}
-              className="absolute h-2.5 w-2.5 rounded-[2px] border border-[#141414]"
-            />
-          ))}
-        </div>
-      )}
-    </div>
-  );
+  return <>
+    <a href={profileData.resumePdfUrl} download={profileData.resumeFileName}
+      onClick={()=>setPlay(n=>n+1)}
+      aria-label={variant==="icon"?"Download Resume PDF":undefined}
+      title="Download Resume PDF"
+      className={`crayon-btn inline-flex items-center gap-2 font-mono text-xs font-bold tracking-wider ${variants[variant]}`}>
+      <Download size={16}/>{variant!=="icon" && label}
+    </a>
+    {play>0 && createPortal(<div key={play} className={styles.shop}>
+      <button onClick={()=>setPlay(0)} aria-label="Dismiss animation"><X size={19}/></button>
+      <Bookshop/>
+      <p role="status">Résumé PDF requested · Check your downloads</p>
+    </div>,document.body)}
+  </>;
 }
 
+function Copy() {
+  return <g>
+    <rect x="-23" y="-30" width="46" height="60" rx="3" fill="#fffefa"/>
+    <text y="-15" fontSize="10">MKS.</text>
+    <path stroke="#2563eb" d="M-15 -9h30"/>
+    <path d="M-15 -2h24M-15 5h30M-15 12h20M-15 19h27" strokeWidth="2"/>
+  </g>;
+}
+
+function Bookshop(){
+  return <svg viewBox="0 0 500 240" aria-label="A hamster fetches Manoj’s résumé from a bookstore shelf, prints it and hands you a copy." role="img">
+    <g stroke="#251829" strokeWidth="3" strokeLinejoin="round">
+      <path fill="#ffc887" d="M0 192h500v50H0z"/>
+      <path stroke="#dc935f" d="M0 207h500M0 226h500M90 207v19M379 226v14M194 193v14"/>
+      <rect x="17" y="43" width="129" height="163" rx="4" fill="#ae6747"/>
+      <rect x="25" y="55" width="113" height="141" fill="#643f39"/>
+      {[117,195].map(y=><g key={y}>
+        {["#ff768a","#ffc944","#b5e5cf","#648aff","#fc9965","#ffa5bd","#ffd248"].map((c,i)=>
+          y===117 && i>=4 ? null : <g key={c} transform={`translate(${28+i*15} ${y})`}>
+            <rect y={-45-i%3*6} width="15" height={45+i%3*6} rx="2" fill={c}/>
+            <path d="M4 -12h7M4 -18h7" strokeWidth="2"/>
+          </g>)}
+      </g>)}
+      <rect x="19" y="117" width="125" height="8" fill="#efaa76"/>
+      <rect x="12" y="13" width="139" height="35" rx="7" fill="#ffcf48"/>
+      <text x="82" y="36" fontSize="17">BOOKSTORE</text>
+      <path d="M179 0v28m-24 17q24-39 48 0z" fill="#ff8250"/>
+      <path d="M171 49q8 17 16 0" fill="#ffcf48"/>
+      <rect x="363" y="165" width="123" height="45" rx="5" fill="#b07a58"/>
+      <rect x="355" y="157" width="138" height="11" rx="3" fill="#ffbe86"/>
+      <rect x="381" y="84" width="85" height="29" fill="#33405f"/>
+      <g className={styles.runner}>
+        <ellipse cy="49" rx="42" ry="6" fill="#85432655" stroke="none"/>
+        <g className={styles.hop}><Hamster/></g>
+      </g>
+      <g className={styles.original}><Copy/></g>
+      <g className={styles.printer}>
+        <rect x="367" y="99" width="113" height="58" rx="11" fill="#7395ff"/>
+        <path d="M379 111h33" strokeWidth="5"/>
+        <circle cx="465" cy="113" r="5" fill="#74ffad"/>
+        <rect x="378" y="128" width="91" height="20" rx="5" fill="#25263e"/>
+      </g>
+      <g className={styles.copy}>
+        <Copy/>
+        <g fill="#ffc499" className={styles.paws}>
+          <ellipse cx="-23" cy="8" rx="6" ry="8"/>
+          <ellipse cx="23" cy="8" rx="6" ry="8"/>
+        </g>
+      </g>
+      <g className={styles.spark} fill="#ffce32">
+        <path d="M170 77l7 18 17 6-17 6-7 18-6-18-17-6 17-6ZM327 45l6 16 16 6-16 6-6 16-6-16-16-6 16-6Z"/>
+        <text x="257" y="37" fontSize="17">For you!</text>
+      </g>
+    </g>
+  </svg>;
+}

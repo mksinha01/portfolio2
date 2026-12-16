@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Download, ExternalLink, Eye, FileText, X } from "lucide-react";
+import { ExternalLink, Eye, FileText, X } from "lucide-react";
 import { profileData } from "@/data/profile";
 import { ResumeDownloadButton } from "@/components/ResumeDownloadButton";
 
@@ -70,8 +70,8 @@ export function ResumeSection() {
             className="absolute inset-0 bg-[#141414]/65 backdrop-blur-sm"
           />
           <div className="relative z-10 flex h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border-[2px] border-[#141414] bg-white shadow-[8px_8px_0_#141414]">
-            <div className="flex items-center justify-between gap-4 border-b-[1.5px] border-[#141414] bg-[#F6C846] px-6 py-3.5 text-[#141414]">
-              <div className="flex items-center gap-2.5">
+            <div className="flex items-center justify-between gap-4 border-b-[1.5px] border-[#141414] bg-[#F6C846] px-2 py-3.5 text-[#141414] sm:px-6">
+              <div className="hidden items-center gap-2.5 sm:flex">
                 <FileText className="h-4 w-4" />
                 <span className="font-mono text-xs font-bold sm:text-sm">
                   {profileData.resumeFileName}
@@ -87,14 +87,7 @@ export function ResumeSection() {
                   <ExternalLink className="h-3.5 w-3.5" />
                   Open Tab
                 </a>
-                <a
-                  href={profileData.resumePdfUrl}
-                  download={profileData.resumeFileName}
-                  className="crayon-btn inline-flex items-center gap-1.5 rounded-lg bg-[#141414] px-3 py-1.5 font-mono text-xs font-bold text-white"
-                >
-                  <Download className="h-3.5 w-3.5" />
-                  Download
-                </a>
+                <ResumeDownloadButton variant="preview" label="Download" />
                 <button
                   type="button"
                   onClick={() => setViewerOpen(false)}

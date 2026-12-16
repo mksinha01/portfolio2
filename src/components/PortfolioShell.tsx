@@ -37,7 +37,7 @@ export function PortfolioShell() {
       <CreativeCursorFX />
       <Navbar />
       <main>
-        <HeroSection />
+        <HeroSection open={setSelectedProjectSlug} />
         <MarqueeTape />
         <AboutSection />
         <SkillsSection onOpenProject={handleOpenProjectFromSkill} />

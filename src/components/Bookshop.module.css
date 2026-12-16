@@ -1,0 +1,64 @@
+﻿.shop {
+  position:fixed;
+  z-index:10000;
+  bottom:max(18px,env(safe-area-inset-bottom));
+  left:50%;
+  transform:translateX(-50%);
+  width:min(94vw,490px,125vh);
+  overflow:hidden;
+  background:#fff3d9;
+  border:3px solid #251829;
+  border-radius:18px;
+  box-shadow:5px 6px #251829,0 12px 60px #25182955;
+  color:#251829;
+  text-align:center;
+  font: bold clamp(10px,2.7vw,13px) monospace;
+  --duration:4.7s;
+}
+.shop p {padding:12px 3px;background:#b5e5cf}
+.shop button {
+  position:absolute;
+  top:6px;
+  right:6px;
+  padding:8px;
+  background:white;
+  border:2px solid;
+  border-radius:50%;
+  cursor:pointer;
+}
+.shop text {stroke:none;fill:#251829;text-anchor:middle;font-family:monospace;font-weight:bold}
+.runner {animation:run var(--duration) both}
+.hop {animation:hop .24s 9 alternate}
+.original {animation:fetchPage var(--duration) both}
+.printer {animation:print .12s 7 2.4s alternate}
+.copy {animation:deliver var(--duration) both}
+.paws,.spark {animation:reveal var(--duration) both}
+@keyframes run {
+  0% {transform:translate(251px,163px)}
+  15%,24% {transform:translate(160px,163px)}
+  44%,72% {transform:translate(332px,163px)}
+  90%,100% {transform:translate(250px,133px) scale(1.65)}
+}
+@keyframes hop {to {transform:translateY(-7px) rotate(5deg)}}
+@keyframes fetchPage {
+  0%,15% {transform:translate(112px,86px) scale(.85)}
+  24% {transform:translate(152px,183px) rotate(-9deg)}
+  44% {transform:translate(342px,183px) rotate(9deg)}
+  51% {transform:translate(423px,65px)}
+  61%,100% {transform:translate(423px,128px) scale(.8)}
+}
+@keyframes print {to {transform:translateY(-3px)}}
+@keyframes deliver {
+  0%,55% {transform:translate(423px,139px) scaleY(0)}
+  70% {transform:translate(423px,169px)}
+  76% {transform:translate(347px,183px)}
+  92% {transform:translate(250px,185px) scale(1.65)}
+  97%,100% {transform:translate(250px,185px) scale(1.48)}
+}
+@keyframes reveal {
+  0%,78% {opacity:0}
+  90%,100% {opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  .shop g {animation-duration:0s;animation-delay:0s}
+}
