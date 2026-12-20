@@ -10,7 +10,7 @@ export function ExperienceSection() {
     <section id="experience" className="relative py-20 sm:py-24">
       <div className="sheet mx-auto">
         <span className="inline-block rotate-1 border border-[#141414] bg-[#FBCFE8] px-3.5 py-1 font-hand text-xl font-bold text-[#141414] shadow-[2px_2px_0_#141414]">
-          05 // experience &amp; leadership
+          06 // experience &amp; leadership
         </span>
         <h2 className="mt-4 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
           Research Fellowships, Internships &amp; Robotics Leadership.

@@ -48,7 +48,7 @@ export function ProjectsSection({
       <div className="sheet mx-auto">
         <div>
           <span className="inline-block -rotate-1 border border-[#141414] bg-[#BAE6FD] px-3.5 py-1 font-hand text-xl font-bold text-[#141414] shadow-[2px_2px_0_#141414]">
-            04 // case studies &amp; builds
+            05 // case studies &amp; builds
           </span>
           <h2 className="mt-4 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
             Flagship AI Case Studies &amp; Hardware Systems.
@@ -179,40 +179,40 @@ export function ProjectsSection({
                         ))}
                       </div>
 
-                        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3.5 font-mono text-xs font-bold text-[var(--text-primary)]">
-                          <span className="inline-flex items-center gap-1">
-                            OPEN CASE STUDY
-                            <ArrowUpRight className="h-4 w-4 text-[#2563EB] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                          </span>
-                          <div className="flex items-center gap-2">
-                            {project.demoUrl && (
-                              <a
-                                href={project.demoUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={(e) => e.stopPropagation()}
-                                className="crayon-btn inline-flex items-center gap-1 rounded-md bg-[#B5E5CF] px-2.5 py-1 text-[10px] font-bold text-[#141414]"
-                              >
-                                <ExternalLink className="h-3 w-3" />
-                                DEMO
-                              </a>
-                            )}
-                            {project.githubUrl && (
-                              <a
-                                href={project.githubUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={(e) => e.stopPropagation()}
-                                className="crayon-btn inline-flex items-center gap-1.5 rounded-md bg-[#F6C846] px-2.5 py-1 text-[10px] font-bold text-[#141414]"
-                              >
-                                <GithubIcon className="h-3 w-3" />
-                                REPO
-                              </a>
-                            )}
-                          </div>
+                      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3.5 font-mono text-xs font-bold text-[var(--text-primary)]">
+                        <span className="inline-flex items-center gap-1">
+                          OPEN CASE STUDY
+                          <ArrowUpRight className="h-4 w-4 text-[#2563EB] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </span>
+                        <div className="flex items-center gap-2">
+                          {project.demoUrl && (
+                            <a
+                              href={project.demoUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              className="crayon-btn inline-flex items-center gap-1 rounded-md bg-[#B5E5CF] px-2.5 py-1 text-[10px] font-bold text-[#141414]"
+                            >
+                              <ExternalLink className="h-3 w-3" />
+                              DEMO
+                            </a>
+                          )}
+                          {project.githubUrl && (
+                            <a
+                              href={project.githubUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              className="crayon-btn inline-flex items-center gap-1.5 rounded-md bg-[#F6C846] px-2.5 py-1 text-[10px] font-bold text-[#141414]"
+                            >
+                              <GithubIcon className="h-3 w-3" />
+                              REPO
+                            </a>
+                          )}
                         </div>
                       </div>
                     </div>
+                  </div>
                 </motion.article>
               ))}
             </div>
@@ -282,26 +282,26 @@ export function ProjectsSection({
                           </span>
                         ))}
                       </div>
-                        <div className="mt-4 flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3 font-mono text-xs font-bold text-[var(--text-primary)]">
-                          <span className="inline-flex items-center gap-1">
-                            VIEW DETAILS
-                            <ArrowUpRight className="h-3.5 w-3.5 text-[#2563EB]" />
-                          </span>
-                          {project.githubUrl && (
-                            <a
-                              href={project.githubUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              onClick={(e) => e.stopPropagation()}
-                              className="crayon-btn inline-flex items-center gap-1.5 rounded-md bg-[#F6C846] px-2.5 py-1 text-[10px] font-bold text-[#141414]"
-                            >
-                              <GithubIcon className="h-3 w-3" />
-                              REPO
-                            </a>
-                          )}
-                        </div>
+                      <div className="mt-4 flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3 font-mono text-xs font-bold text-[var(--text-primary)]">
+                        <span className="inline-flex items-center gap-1">
+                          VIEW DETAILS
+                          <ArrowUpRight className="h-3.5 w-3.5 text-[#2563EB]" />
+                        </span>
+                        {project.githubUrl && (
+                          <a
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="crayon-btn inline-flex items-center gap-1.5 rounded-md bg-[#F6C846] px-2.5 py-1 text-[10px] font-bold text-[#141414]"
+                          >
+                            <GithubIcon className="h-3 w-3" />
+                            REPO
+                          </a>
+                        )}
                       </div>
                     </div>
+                  </div>
                 </motion.article>
               ))}
             </div>

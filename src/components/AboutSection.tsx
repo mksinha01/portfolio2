@@ -19,7 +19,7 @@ export function AboutSection() {
           {/* Left Story Column */}
           <div className="lg:col-span-7">
             <span className="inline-block -rotate-1 border border-[#141414] bg-[#B5E5CF] px-3.5 py-1 font-hand text-xl font-bold text-[#141414] shadow-[2px_2px_0_#141414]">
-              02 // my story
+              03 // my story
             </span>
 
             <h2 className="mt-4 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">

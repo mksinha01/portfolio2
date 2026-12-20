@@ -50,6 +50,7 @@ export function PortfolioShell() {
       <main onPointerMove={tiltCard}>
         <HeroSection />
         <MarqueeTape />
+        <AchievementsSection />
         <AboutSection />
         <SkillsSection onOpenProject={handleOpenProjectFromSkill} />
         <ProjectsSection
@@ -57,7 +58,6 @@ export function PortfolioShell() {
           onClearExternalSlug={() => setSelectedProjectSlug(null)}
         />
         <ExperienceSection />
-        <AchievementsSection />
         <ResumeSection />
         <ContactSection />
       </main>

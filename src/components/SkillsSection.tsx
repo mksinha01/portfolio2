@@ -36,7 +36,7 @@ export function SkillsSection({ onOpenProject }: SkillsSectionProps) {
       <div className="sheet mx-auto">
         <div>
           <span className="inline-block rotate-1 border border-[#141414] bg-[#F6C846] px-3.5 py-1 font-hand text-xl font-bold text-[#141414] shadow-[2px_2px_0_#141414]">
-            03 // playground &amp; stack
+            04 // playground &amp; stack
           </span>
           <h2 className="mt-4 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
             Technical Stack Linked to Real Builds.
@@ -90,9 +90,8 @@ export function SkillsSection({ onOpenProject }: SkillsSectionProps) {
               className="crayon-card flex flex-col overflow-hidden rounded-2xl"
             >
               <div
-                className={`border-b-[1.5px] border-[#141414] px-4 py-3 text-[#141414] ${
-                  headerPastels[idx % headerPastels.length]
-                }`}
+                className={`border-b-[1.5px] border-[#141414] px-4 py-3 text-[#141414] ${headerPastels[idx % headerPastels.length]
+                  }`}
               >
                 <h3 className="font-[family-name:var(--font-display)] text-sm font-bold">
                   {category.title}
@@ -115,11 +114,10 @@ export function SkillsSection({ onOpenProject }: SkillsSectionProps) {
                             active ? null : { name: skill.name, relatedProjects: skill.relatedProjects }
                           )
                         }
-                        className={`rounded-md border px-2.5 py-1 font-mono text-[11px] font-medium transition-colors cursor-pointer ${
-                          active
+                        className={`rounded-md border px-2.5 py-1 font-mono text-[11px] font-medium transition-colors cursor-pointer ${active
                             ? "border-[#141414] bg-[#141414] text-white"
                             : "border-[var(--border-ink)] bg-[var(--bg-primary)] text-[var(--text-primary)] hover:bg-[#F6C846] hover:text-[#141414]"
-                        }`}
+                          }`}
                       >
                         {skill.name}
                       </motion.button>
